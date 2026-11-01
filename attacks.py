@@ -10,6 +10,8 @@ C(x, y) assume con probabilità density:
 density è frazione di pixel totali da corrompere
 """
 def salt_and_pepper(img_c: numpy.ndarray, density: float) -> numpy.ndarray:
+    if density <= 0.0:
+        return img_c.copy()
     # 2D image
     noisy = img_c.copy()
     tot_pixel = img_c.size
@@ -19,12 +21,10 @@ def salt_and_pepper(img_c: numpy.ndarray, density: float) -> numpy.ndarray:
         return noisy
     # chooses random indexes to corrupt
     rand_index = numpy.random.choice(tot_pixel, corr, replace = False)
-    # takes coordinates
-    rows = rand_index // img_c.shape[1]
-    cols = rand_index % img_c.shape[1]
-    # set salt (255) or pepper (0) casually
-    s_p_values = numpy.random.choice([0,255], size = corr)
-    noisy[rows, cols] = s_p_values    
+    coords = np.unravel_index(rand_idx, img_c.shape)    
+    # generazione equiprobabile di sale (255) o pepe (0)
+    s_p_values = np.random.choice(np.array([0, 255], dtype=np.uint8), size=corr)
+    noisy[coords] = s_p_values    
     return noisy
     
 
@@ -38,6 +38,8 @@ mean: media della distribuzione normale
 z: varianza normalizzata rispetto all'intervallo [0, 1]
 """
 def gaussian(img_c: numpy.ndarray, mean: float, z: float, p: float) -> numpy.ndarray:
+    if p <= 0.0 or z <= 0.0:
+        return img_c.copy()
     noisy = img_c.copy().astype(numpy.float64)
     # frazione p di pixel da disturbare
     mask = numpy.random.rand(*img_c.shape) < p    
@@ -57,6 +59,8 @@ C'(x, y) = clip( C(x, y) + C(x, y) * n(x, y), 0, 255) dove n(x, y) è una variab
 z: varianza del rumore relativo (es. 0.02, 0.05)
 """
 def speckle(img_c: numpy.ndarray, z: float, p: float) -> numpy.ndarray:
+    if p <= 0.0 or z <= 0.0:
+        return img_c.copy()
     noisy = img_c.copy().astype(numpy.float64)
     # frazione p di pixel da disturbare
     mask = numpy.random.rand(*img_c.shape) < p    
@@ -65,17 +69,14 @@ def speckle(img_c: numpy.ndarray, z: float, p: float) -> numpy.ndarray:
     # disturbo solo sui pixel selezionati
     noisy[mask] += noisy[mask] * noise[mask]
     return numpy.clip(noisy, 0, 255).astype(numpy.uint8)
-    
-    
-##TEST------------------------
-if __name__ == "__main__":
-    DIM = 512
-    test = numpy.random.randint(0, 256, (DIM, DIM), dtype=numpy.uint8)
-    sp_out = salt_and_pepper(test, density=0.05)
-    gauss_out = gaussian(test, z=0.02)
-    speckle_out = speckle(test, z=0.04)
 
-    print(f"Dimensioni e tipi per test {DIM}x{DIM}:")
-    print("S&P:", sp_out.shape, sp_out.dtype)
-    print("Gauss:", gauss_out.shape, gauss_out.dtype)
-    print("Speckle:", speckle_out.shape, speckle_out.dtype)
+"""
+fonti:
+speckle
+J. W. Goodman, "Some fundamental properties of speckle",
+J. S. Lee, "Digital image enhancement and noise filtering by use of local statistics"
+gaussian
+R. C. Gonzalez & R. E. Woods, "Digital Image Processing"
+salt and pepper
+Cox et al., "Digital Watermarking and Steganography"
+"""
