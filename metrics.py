@@ -65,18 +65,18 @@ def entropy(img_c: numpy.ndarray) -> float:
 """
 fonti:
 npcr
-E. Biham, A. Shamir, "Differential Cryptanalysis of DES-like Cryptosystems"
-Y. Wu, J. P. Noonan, S. Agaian, "NPCR and UACI randomness tests for image encryption"
+    E. Biham, A. Shamir, "Differential Cryptanalysis of DES-like Cryptosystems"
+    Y. Wu, J. P. Noonan, S. Agaian, "NPCR and UACI randomness tests for image encryption"
 uaci
-Y. Wu, J. P. Noonan, S. Agaian, "NPCR and UACI randomness tests for image encryption"
-G. Chen, Y. Mao, C. K. Chui, "A symmetric image encryption scheme based on 3D chaotic cat maps"
+    Y. Wu, J. P. Noonan, S. Agaian, "NPCR and UACI randomness tests for image encryption"
+    G. Chen, Y. Mao, C. K. Chui, "A symmetric image encryption scheme based on 3D chaotic cat maps"
 mse
-R. C. Gonzalez, R. E. Woods, "Digital Image Processing"
-Standard IEEE
+    R. C. Gonzalez, R. E. Woods, "Digital Image Processing"
+    Standard IEEE
 psnr
-Z. Wang, A. C. Bovik, "Mean squared error: Love it or leave it? A new look at Signal Fidelity Measures"
-Raccomandazioni ITU-R
+    Z. Wang, A. C. Bovik, "Mean squared error: Love it or leave it? A new look at Signal Fidelity Measures"
+    Raccomandazioni ITU-R
 shannon's entropy
-C. E. Shannon, "A Mathematical Theory of Communication"
-C. E. Shannon, "Communication Theory of Secrecy Systems"
+    C. E. Shannon, "A Mathematical Theory of Communication"
+    C. E. Shannon, "Communication Theory of Secrecy Systems"
 """

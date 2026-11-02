@@ -198,3 +198,15 @@ class AES:
         else:
             valid_bytes = out
         return numpy.frombuffer(valid_bytes, dtype=numpy.uint8)
+
+
+"""
+fonti:
+sostituzione dinamica della S-Box tramite mappe caotiche
+    G. Chen, Y. Mao, C. K. Chui, "A symmetric image encryption scheme based on 3D chaotic cat maps"
+    A. Belazi, A. A. Abd El-Latif, S. Belghith, "A novel image encryption scheme based on substitution-permutation network and chaos"
+    I. Hussain et al., "An efficient method for designing secure S-boxes based on chaotic maps" --
+architettura confusione-diffusione (Shannon)
+    C. E. Shannon, "Communication Theory of Secrecy Systems"
+    J. Fridrich, "Symmetric ciphers based on two-dimensional chaotic maps" --
+"""

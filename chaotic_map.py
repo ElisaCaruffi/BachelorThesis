@@ -221,3 +221,28 @@ def rossler_system(a: float = 0.2, b: float = 0.2, c: float = 5.7, dt: float = 0
             sbox_set.add(val)
             sbox.append(val)            
     return sbox
+
+
+"""
+fonti:
+Logistic Map
+    Robert M. May, "Simple mathematical models with very complicated dynamics"
+Tent Map
+    A. Lasota, M. C. Mackey, "Chaos, Fractals, and Noise: Stochastic Aspects of Dynamics" --
+Chebyshev Map
+    L. Kocarev et al., "Chebyshev maps and chaos-based cryptography" --
+Sine Map
+    H. G. Schuster, "Deterministic Chaos: An Introduction" --
+Arnold Cat Map
+    V. I. Arnold, A. Avez, "Ergodic Problems of Classical Mechanics"
+Standard Map
+    B. V. Chirikov, "A universal instability of many-dimensional oscillator systems"
+Hénon Map
+    Michel Hénon, "A two-dimensional mapping with a strange attractor"
+Lorenz System
+    Edward N. Lorenz, "Deterministic Nonperiodic Flow"
+Chen System
+    G. Chen, T. Ueta, "Yet another chaotic attractor"
+Rössler System
+    Otto E. Rössler, "An Equation for Continuous Chaos"
+"""
