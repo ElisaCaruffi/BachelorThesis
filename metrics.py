@@ -1,8 +1,10 @@
 import numpy
 
-# Number of Pixels Change Rate
 """
+Number of Pixels Change Rate
 Indica la percentuale di pixel differenti tra due immagini.
+numero pixel diversi / totali tutto per 100
+non si sospettano attachi tra lo 0% e l'1%
 """
 def npcr(img_cb: numpy.ndarray, img_ca: numpy.ndarray) -> float:
     if img_cb.shape != img_ca.shape:
@@ -11,9 +13,11 @@ def npcr(img_cb: numpy.ndarray, img_ca: numpy.ndarray) -> float:
     return float((numpy.sum(diff) / img_cb.size) * 100.0)
 
 
-# Unified Average Changing Intensity
 """
+Unified Average Changing Intensity
 Misura la deviazione media assoluta di intensità tra due immagini.
+somma di tutte le deviazioni/ 255 tutto diviso pixel totali e poi per 100
+tra 3% e 7%, ma sempre meglio vicino allo 0%
 """
 def uaci(img_cb: numpy.ndarray, img_ca: numpy.ndarray) -> float:
     if img_cb.shape != img_ca.shape:
@@ -22,17 +26,20 @@ def uaci(img_cb: numpy.ndarray, img_ca: numpy.ndarray) -> float:
     return float((numpy.sum(abs_diff) / (img_cb.size * 255.0)) * 100.0)
 
 
-# Mean Squared Error
+"""
+Mean Squared Error
+tra 1000 e 8000 danno grave
+più vicina a 0 meglio è
+"""
 def mse(img_p: numpy.ndarray, img_r: numpy.ndarray) -> float:
     return float(numpy.mean((img_p.astype(numpy.float64) - img_r.astype(numpy.float64)) ** 2))
 
 
-# Peak Signal-to-Noise Ratio
 """
-Indica la fedeltà dell'immagine decifrata rispetto all'originale.
-- > 30 dB: buona qualità
-- 20-30 dB: visibile degradazione ma dettagli ancora riconoscibili
-- < 20 dB: severamente corrotta
+Peak Signal-to-Noise Ratio
+rapporto logaritmico in dB tra la potenza max del segnale e quella del rumore del disturbo
+usa mse
+tra 30 e 40 dB è fedele ma meglio sopra 40 dB
 """
 def psnr(img_p: numpy.ndarray, img_r: numpy.ndarray) -> float:
     err = mse(img_p, img_r)
@@ -42,9 +49,10 @@ def psnr(img_p: numpy.ndarray, img_r: numpy.ndarray) -> float:
     return float(20.0 * numpy.log10(max_pixel / numpy.sqrt(err)))
 
 
-# Shannon's entropy
 """
-Un testo cifrato ideale presenta distribuzione uniforme dei valori (entropia ~ 8.0).
+Shannon's entropy
+disordine delle informazione nel testo
+tra 7.990 e 7.999 va bene
 """
 def entropy(img_c: numpy.ndarray) -> float:
     # Calcolo dell'istogramma delle frequenze
@@ -54,15 +62,21 @@ def entropy(img_c: numpy.ndarray) -> float:
     return float(-numpy.sum(hist * numpy.log2(hist)))
     
     
-## TEST ------------------------
-if __name__ == "__main__":
-    DIM = 512 
-    test1 = numpy.random.randint(0, 256, (DIM, DIM), dtype=numpy.uint8)
-    test2 = test1.copy()    
-    test2[0, :100] = ((test2[0, :100].astype(numpy.int32) + 50) % 256).astype(numpy.uint8)
-
-    print(f"--- TEST METRICHE SU MATRICE {DIM}x{DIM} ---")
-    print(f"NPCR: {npcr(test1, test2):.4f}%")
-    print(f"UACI: {uaci(test1, test2):.4f}%")
-    print(f"PSNR: {psnr(test1, test2):.2f} dB")
-    print(f"Entropia test1: {entropy(test1):.4f}")
+"""
+fonti:
+npcr
+E. Biham, A. Shamir, "Differential Cryptanalysis of DES-like Cryptosystems"
+Y. Wu, J. P. Noonan, S. Agaian, "NPCR and UACI randomness tests for image encryption"
+uaci
+Y. Wu, J. P. Noonan, S. Agaian, "NPCR and UACI randomness tests for image encryption"
+G. Chen, Y. Mao, C. K. Chui, "A symmetric image encryption scheme based on 3D chaotic cat maps"
+mse
+R. C. Gonzalez, R. E. Woods, "Digital Image Processing"
+Standard IEEE
+psnr
+Z. Wang, A. C. Bovik, "Mean squared error: Love it or leave it? A new look at Signal Fidelity Measures"
+Raccomandazioni ITU-R
+shannon's entropy
+C. E. Shannon, "A Mathematical Theory of Communication"
+C. E. Shannon, "Communication Theory of Secrecy Systems"
+"""

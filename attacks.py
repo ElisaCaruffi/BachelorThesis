@@ -1,13 +1,9 @@
 import numpy
 
-# impulsive noise
 """
-C(x, y) assume con probabilità density:
-- 255 con probabilità p = density / 2
-- 0 con probabilità p = density / 2
-- inalterato con probabilità p = 1 - density
-
-density è frazione di pixel totali da corrompere
+impulsive noise
+pixel corrotti con x e y casuali = density/totali
+50% salt, 50% pepper
 """
 def salt_and_pepper(img_c: numpy.ndarray, density: float) -> numpy.ndarray:
     if density <= 0.0:
@@ -28,14 +24,10 @@ def salt_and_pepper(img_c: numpy.ndarray, density: float) -> numpy.ndarray:
     return noisy
     
 
-# additive noise
 """
+additive noise
 C'(x, y) = clip( C(x, y) + n(x, y), 0, 255) dove n(x, y) ~ N(mean, standard_deviation^2)
-deviazione sigma = sqrt(z) * 255
-modifica LSB
-
-mean: media della distribuzione normale
-z: varianza normalizzata rispetto all'intervallo [0, 1]
+p elementi dove ognuno ha associato un valore preso dall'equazione della gaussiana centrata su mean e ampiezza root of z * 255
 """
 def gaussian(img_c: numpy.ndarray, mean: float, z: float, p: float) -> numpy.ndarray:
     if p <= 0.0 or z <= 0.0:
@@ -50,11 +42,11 @@ def gaussian(img_c: numpy.ndarray, mean: float, z: float, p: float) -> numpy.nda
     return numpy.clip(noisy, 0, 255).astype(numpy.uint8)
     
     
-# multiplicative noise
 """
+multiplicative noise
 C'(x, y) = clip( C(x, y) + C(x, y) * n(x, y), 0, 255) dove n(x, y) è una variabile casuale gaussiana a media nulla: n(x, y) ~ N(0, z)
-- pixel con valore basso subiscono alterazioni minime sui bit
-- pixel con valore alto subiscono perturbazioni ampie che ribaltano anche i MSB
+per ogni p elemento prende n di x e y
+moltiplica n per C e poi la somma
 
 z: varianza del rumore relativo (es. 0.02, 0.05)
 """
