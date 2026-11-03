@@ -68,27 +68,27 @@ def inpaint_tiles_defense(img, missing_mask, tile_size):
     h, w = img.shape
     valid_mask = (missing_mask == 0)    
     # Se non c'è nessun pixel valido in tutta l'immagine (caso estremo), usa la media grezza
-    if not np.any(valid_mask):
-        return np.full((h, w), 128, dtype=np.uint8)
-    global_median = float(np.median(img[valid_mask]))
+    if not numpy.any(valid_mask):
+        return numpy.full((h, w), 128, dtype=numpy.uint8)
+    global_median = float(numpy.median(img[valid_mask]))
     for r in range(0, h, tile_size):
         for c in range(0, w, tile_size):
             r_end = min(r + tile_size, h)
             c_end = min(c + tile_size, w)
             # Se il tassello è corrotto/scartato
-            if np.any(missing_mask[r:r_end, c:c_end]):
+            if numpy.any(missing_mask[r:r_end, c:c_end]):
                 # Finestra di ricerca allargata per trovare tasselli sani circostanti
                 r0 = max(0, r - tile_size)
                 r1 = min(h, r_end + tile_size)
                 c0 = max(0, c - tile_size)
                 c1 = min(w, c_end + tile_size)
                 local_valid = valid_mask[r0:r1, c0:c1]
-                if np.any(local_valid):
-                    fill_val = np.mean(img[r0:r1, c0:c1][local_valid])
+                if numpy.any(local_valid):
+                    fill_val = numpy.mean(img[r0:r1, c0:c1][local_valid])
                 else:
                     fill_val = global_median
                 reconstructed[r:r_end, c:c_end] = fill_val
-    return np.clip(reconstructed, 0, 255).astype(np.uint8)
+    return numpy.clip(reconstructed, 0, 255).astype(numpy.uint8)
 
 
 """
