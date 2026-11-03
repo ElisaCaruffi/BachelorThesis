@@ -63,35 +63,32 @@ def bilateral_defense(img: numpy.ndarray, d: int = 5, sigma_s: float = 3.0, sigm
     return numpy.clip(out, 0, 255).astype(numpy.uint8)
 
 
-def inpaint_tiles_defense(partial_img: numpy.ndarray, missing_mask: numpy.ndarray, tile_size: int = 32) -> numpy.ndarray:
-    if not numpy.any(missing_mask):
-        return partial_img
-    reconstructed = partial_img.copy().astype(numpy.float64)
-    valid_pixels = reconstructed[~missing_mask]
-    global_mean = float(numpy.mean(valid_pixels)) if valid_pixels.size > 0 else 128.0
-    h, w = partial_img.shape
-    ts = tile_size
-    for r in range(0, h, ts):
-        for c in range(0, w, ts):
-            r_end = min(r + ts, h)
-            c_end = min(c + ts, w)
-            tile_mask = missing_mask[r:r_end, c:c_end]
-            if numpy.any(tile_mask):
-                neighbors = []
-                if r > 0 and not numpy.any(missing_mask[r - 1, c:c_end]):
-                    neighbors.append(reconstructed[r - 1, c:c_end])
-                if r_end < h and not numpy.any(missing_mask[r_end, c:c_end]):
-                    neighbors.append(reconstructed[r_end, c:c_end])
-                if c > 0 and not numpy.any(missing_mask[r:r_end, c - 1]):
-                    neighbors.append(reconstructed[r:r_end, c - 1])
-                if c_end < w and not numpy.any(missing_mask[r:r_end, c_end]):
-                    neighbors.append(reconstructed[r:r_end, c_end])
-                if neighbors:
-                    fill_val = numpy.mean([numpy.mean(n) for n in neighbors])
+def inpaint_tiles_defense(img, missing_mask, tile_size):
+    reconstructed = img.copy()
+    h, w = img.shape
+    valid_mask = (missing_mask == 0)    
+    # Se non c'è nessun pixel valido in tutta l'immagine (caso estremo), usa la media grezza
+    if not np.any(valid_mask):
+        return np.full((h, w), 128, dtype=np.uint8)
+    global_median = float(np.median(img[valid_mask]))
+    for r in range(0, h, tile_size):
+        for c in range(0, w, tile_size):
+            r_end = min(r + tile_size, h)
+            c_end = min(c + tile_size, w)
+            # Se il tassello è corrotto/scartato
+            if np.any(missing_mask[r:r_end, c:c_end]):
+                # Finestra di ricerca allargata per trovare tasselli sani circostanti
+                r0 = max(0, r - tile_size)
+                r1 = min(h, r_end + tile_size)
+                c0 = max(0, c - tile_size)
+                c1 = min(w, c_end + tile_size)
+                local_valid = valid_mask[r0:r1, c0:c1]
+                if np.any(local_valid):
+                    fill_val = np.mean(img[r0:r1, c0:c1][local_valid])
                 else:
-                    fill_val = global_mean
-                reconstructed[r:r_end, c:c_end][tile_mask] = fill_val
-    return numpy.clip(reconstructed, 0, 255).astype(numpy.uint8)
+                    fill_val = global_median
+                reconstructed[r:r_end, c:c_end] = fill_val
+    return np.clip(reconstructed, 0, 255).astype(np.uint8)
 
 
 """
