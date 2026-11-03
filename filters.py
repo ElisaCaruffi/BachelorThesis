@@ -63,7 +63,7 @@ def bilateral_defense(img: numpy.ndarray, d: int = 5, sigma_s: float = 3.0, sigm
     return numpy.clip(out, 0, 255).astype(numpy.uint8)
 
 
-def inumpyaint_tiles_defense(partial_img: numpy.ndarray, missing_mask: numpy.ndarray, tile_size: int = 32) -> numpy.ndarray:
+def inpaint_tiles_defense(partial_img: numpy.ndarray, missing_mask: numpy.ndarray, tile_size: int = 32) -> numpy.ndarray:
     if not numpy.any(missing_mask):
         return partial_img
     reconstructed = partial_img.copy().astype(numpy.float64)
@@ -126,8 +126,8 @@ median
     J. W. Tukey, "Exploratory Data Analysis"
     T. S. Huang, G. J. Yang e G. Y. Tang, "A fast two-dimensional median filtering algorithm"
     I. Pitas e A. N. Venetsanopoulos, "Nonlinear Digital Filters: Principles and Applications"
-inumpyaint tiles
-    M. Bertalmio, G. Sapiro, V. Caselles e C. Ballester, "Image Inumpyainting"
-    A. Criminisi, P. Pérez e K. Toyama, "Region filling and exemplar-based image inumpyainting"
+inpaint tiles
+    M. Bertalmio, G. Sapiro, V. Caselles e C. Ballester, "Image Inpainting"
+    A. Criminisi, P. Pérez e K. Toyama, "Region filling and exemplar-based image inpainting"
 
 """
