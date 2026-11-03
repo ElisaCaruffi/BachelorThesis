@@ -17,9 +17,9 @@ def salt_and_pepper(img_c: numpy.ndarray, density: float) -> numpy.ndarray:
         return noisy
     # chooses random indexes to corrupt
     rand_index = numpy.random.choice(tot_pixel, corr, replace = False)
-    coords = np.unravel_index(rand_idx, img_c.shape)    
+    coords = numpy.unravel_index(rand_idx, img_c.shape)    
     # generazione equiprobabile di sale (255) o pepe (0)
-    s_p_values = np.random.choice(np.array([0, 255], dtype=np.uint8), size=corr)
+    s_p_values = numpy.random.choice(numpy.array([0, 255], dtype=numpy.uint8), size=corr)
     noisy[coords] = s_p_values    
     return noisy
     
