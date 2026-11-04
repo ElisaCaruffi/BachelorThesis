@@ -24,7 +24,7 @@ OUTPUT_DIR = "risultati_benchmark"
 SUMMARY_IMG_DIR = f"{OUTPUT_DIR}/visual_summary"
 os.makedirs(SUMMARY_IMG_DIR, exist_ok=True)
 
-MAX_IMAGES_PER_DATASET = 400
+MAX_IMAGES_PER_DATASET = 100
 
 def apply_speckle(arr):
     return speckle(arr, 0.01, 0.003)

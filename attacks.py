@@ -8,18 +8,14 @@ pixel corrotti con x e y casuali = density/totali
 def salt_and_pepper(img_c: numpy.ndarray, density: float) -> numpy.ndarray:
     if density <= 0.0:
         return img_c.copy()
-    # 2D image
     noisy = img_c.copy()
     tot_pixel = img_c.size
-    # number of pixel that are going to be corrupted
     corr = int(density * tot_pixel)
     if corr == 0:
         return noisy
-    # chooses random indexes to corrupt
-    rand_index = numpy.random.choice(tot_pixel, corr, replace = False)
-    coords = numpy.unravel_index(rand_idx, img_c.shape)    
-    # generazione equiprobabile di sale (255) o pepe (0)
-    s_p_values = numpy.random.choice(numpy.array([0, 255], dtype=numpy.uint8), size=corr)
+    rand_index = numpy.random.choice(tot_pixel, corr, replace=False)
+    coords = numpy.unravel_index(rand_index, img_c.shape)
+    s_p_values = numpy.random.choice([0, 255], size=corr)
     noisy[coords] = s_p_values    
     return noisy
     
