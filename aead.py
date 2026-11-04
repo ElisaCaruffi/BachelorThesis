@@ -5,7 +5,7 @@ from typing import Tuple, List, Dict
 from aes import AES
 
 class TiledAEAD:
-    def __init__(self, master_key: bytes, sbox: list, tile_size: int = 32):
+    def __init__(self, master_key: bytes, sbox: list, tile_size: int = 16):
         kdf = hashlib.sha256(master_key).digest()
         self.k_enc = kdf[:16]
         self.k_mac = kdf[16:]

@@ -24,7 +24,7 @@ OUTPUT_DIR = "risultati_benchmark"
 SUMMARY_IMG_DIR = f"{OUTPUT_DIR}/visual_summary"
 os.makedirs(SUMMARY_IMG_DIR, exist_ok=True)
 
-MAX_IMAGES_PER_DATASET = 100
+MAX_IMAGES_PER_DATASET = 1000
 
 def apply_speckle(arr):
     return speckle(arr, 0.01, 0.003)
@@ -191,7 +191,7 @@ def main():
                     "ber": ber_p1
                 })
 
-                aead = TiledAEAD(key, sbox, 32)
+                aead = TiledAEAD(key, sbox, 16)
                 tiles, full_shape = aead.encrypt_and_tag(img_scrambled)
                 c_concat = np.frombuffer(b"".join([t["cipher_bytes"] for t in tiles]), dtype=np.uint8)
 
@@ -207,7 +207,7 @@ def main():
                     })
 
                 raw_decrypted, missing_mask, stats = aead.verify_and_decrypt(attacked_tiles, full_shape)
-                inpainted = filters.inpaint_tiles_defense(raw_decrypted, missing_mask, 32)
+                inpainted = filters.inpaint_tiles_defense(raw_decrypted, missing_mask, 16)
                 final_p2 = adv.chaotic_inverse_permute(inpainted, perm_idx)
 
                 ext_bits_p2 = wm.extract_robust(final_p2, img, 64)
