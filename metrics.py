@@ -60,7 +60,17 @@ def entropy(img_c: numpy.ndarray) -> float:
     # Rimuove i valori nulli per evitare log2(0)
     hist = hist[hist > 0]
     return float(-numpy.sum(hist * numpy.log2(hist)))
-    
+
+
+"""
+Bit Error Rate (BER)
+Misura la percentuale di bit errati tra il payload originale e quello estratto.
+"""
+def ber(original_bits: numpy.ndarray, extracted_bits: numpy.ndarray) -> float:
+    if original_bits.shape != extracted_bits.shape:
+        raise ValueError("I vettori dei bit devono avere la stessa lunghezza.")
+    errors = numpy.count_nonzero(original_bits != extracted_bits)
+    return float((errors / original_bits.size) * 100.0)
     
 """
 fonti:
@@ -79,4 +89,6 @@ psnr
 shannon's entropy
     C. E. Shannon, "A Mathematical Theory of Communication"
     C. E. Shannon, "Communication Theory of Secrecy Systems"
+ber
+
 """

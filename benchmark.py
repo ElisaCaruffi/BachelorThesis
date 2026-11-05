@@ -4,6 +4,7 @@ import json
 import secrets
 import gc
 import numpy as np
+import concurrent.futures
 
 import matplotlib
 matplotlib.use('Agg')
@@ -109,6 +110,140 @@ def save_pipeline_grid(rows_data, output_file, pipeline_name, attack_name):
     plt.close('all')
     gc.collect()
 
+def process_single_task(attack_key, att_cfg, map_name, map_fn, category, dataset, payload_bits):
+    """Funzione worker eseguita in parallelo su un singolo core."""
+    import secrets
+    import numpy as np
+    from aes import AES
+    from fec_channel import NativeSatFEC
+    from aead import TiledAEAD
+    from watermark import DualWatermark
+    from chaotic_advanced import ChaoticAdvancedCrypto
+    import filters
+    from metrics import entropy, psnr, mse, npcr, uaci
+
+    wm = DualWatermark(10.0)
+    adv = ChaoticAdvancedCrypto()
+    fec = NativeSatFEC(32)
+    
+    sbox = map_fn()
+    m1_list = []
+    m2_list = []
+    
+    p1_visual_rows = {}
+    p2_visual_rows = {}
+
+    for idx, (filename, img) in enumerate(dataset):
+        is_test_img = (idx == 22)
+
+        img_wm = wm.embed_dual(img, payload_bits)
+        img_scrambled, perm_idx = adv.chaotic_permute(img_wm, 12345)
+
+        key = secrets.token_bytes(16)
+        engine = AES(key, sbox)
+        c_arr, orig_shape = engine.encrypt_image(img_scrambled)
+        c_bytes = c_arr.tobytes()
+
+        # Pipeline 1 (FEC)
+        tx_fec = fec.encode(c_bytes)
+        tx_stream, orig_len, pad_len = fec.interleave(tx_fec)
+        tx_mat = np.frombuffer(tx_stream, dtype=np.uint8).reshape(-1, 16)
+        rx_mat_p1 = att_cfg["fn"](tx_mat)
+        rx_stream = rx_mat_p1.flatten().tobytes()
+        rx_deinterleaved = fec.deinterleave(rx_stream, orig_len, pad_len)
+        recovered_c_bytes = fec.decode(rx_deinterleaved)[:len(c_bytes)]
+
+        errors_rem = np.count_nonzero(
+            np.frombuffer(c_bytes, dtype=np.uint8) != np.frombuffer(recovered_c_bytes, dtype=np.uint8)
+        )
+        c_rec_arr = np.frombuffer(recovered_c_bytes, dtype=np.uint8)
+        dec_scrambled_p1 = engine.decrypt_image(c_rec_arr, orig_shape)
+        dec_raw_p1 = adv.chaotic_inverse_permute(dec_scrambled_p1, perm_idx)
+
+        if errors_rem > 0:
+            final_p1 = att_cfg["filter"](dec_raw_p1)
+        else:
+            final_p1 = dec_raw_p1.copy()
+
+        ext_bits_p1 = wm.extract_robust(final_p1, img, 64)
+        ber_p1 = float(np.count_nonzero(payload_bits != ext_bits_p1) / 64.0 * 100.0)
+
+        m1_list.append({
+            "entropy": entropy(c_arr),
+            "psnr": psnr(img, final_p1),
+            "mse": mse(img, final_p1),
+            "npcr": npcr(img, final_p1),
+            "uaci": uaci(img, final_p1),
+            "ber": ber_p1
+        })
+
+        # Pipeline 2 (AEAD + Inpainting)
+        aead = TiledAEAD(key, sbox, 16)
+        tiles, full_shape = aead.encrypt_and_tag(img_scrambled)
+        c_concat = np.frombuffer(b"".join([t["cipher_bytes"] for t in tiles]), dtype=np.uint8)
+
+        attacked_tiles = []
+        for t in tiles:
+            c_tile_arr = np.frombuffer(t["cipher_bytes"], dtype=np.uint8).reshape(-1, 16)
+            c_att = att_cfg["fn"](c_tile_arr).flatten().tobytes()
+            attacked_tiles.append({
+                "r_start": t["r_start"], "r_end": t["r_end"],
+                "c_start": t["c_start"], "c_end": t["c_end"],
+                "shape": t["shape"],
+                "cipher_bytes": c_att, "tag": t["tag"]
+            })
+
+        raw_decrypted, missing_mask, stats = aead.verify_and_decrypt(attacked_tiles, full_shape)
+        inpainted = filters.inpaint_tiles_defense(raw_decrypted, missing_mask, 16)
+        final_p2 = adv.chaotic_inverse_permute(inpainted, perm_idx)
+
+        ext_bits_p2 = wm.extract_robust(final_p2, img, 64)
+        ber_p2 = float(np.count_nonzero(payload_bits != ext_bits_p2) / 64.0 * 100.0)
+
+        m2_list.append({
+            "entropy": entropy(c_concat),
+            "psnr": psnr(img, final_p2),
+            "mse": mse(img, final_p2),
+            "npcr": npcr(img, final_p2),
+            "uaci": uaci(img, final_p2),
+            "ber": ber_p2,
+            "integrity_ratio": stats["integrity_ratio"]
+        })
+
+        if is_test_img:
+            c_vis = c_arr[:img.size].reshape(img.shape).copy()
+            rx_p1_vis = rx_mat_p1.flatten()[:img.size].reshape(img.shape).copy()
+            att_bytes = b"".join([at["cipher_bytes"] for at in attacked_tiles])
+            rx_p2_vis = np.frombuffer(att_bytes, dtype=np.uint8)[:img.size].reshape(img.shape).copy()
+
+            p1_visual_rows = [
+                ("Plaintext", img.copy()),
+                ("Watermark+Permutation", img_scrambled.copy()),
+                ("Ciphertext", c_vis),
+                ("Attacked", rx_p1_vis),
+                ("Recovered", final_p1.copy())
+            ]
+            p2_visual_rows = [
+                ("Plaintext", img.copy()),
+                ("Watermark+Permutation", img_scrambled.copy()),
+                ("Ciphertext", c_vis),
+                ("Attacked", rx_p2_vis),
+                ("Recovered", final_p2.copy())
+            ]
+
+    def mean_metric(lst):
+        keys = ["entropy", "psnr", "mse", "npcr", "uaci", "ber"]
+        return {k: float(np.mean([item[k] for item in lst])) for k in keys}
+
+    p1_avg = mean_metric(m1_list)
+    p1_avg["category"] = category
+    p2_avg = mean_metric(m2_list)
+    p2_avg["category"] = category
+    p2_avg["integrity_ratio"] = float(np.mean([item["integrity_ratio"] for item in m2_list]))
+
+    return attack_key, map_name, p1_avg, p2_avg, p1_visual_rows, p2_visual_rows
+
+
 def main():
     loaded_datasets = {}
     for attack_key, att_cfg in ATTACK_CONFIGS.items():
@@ -119,152 +254,50 @@ def main():
             ds = [("synthetic_test.png", synth)]
         loaded_datasets[attack_key] = ds
 
+    payload_bits = np.ones(64, dtype=np.uint8)
     all_results = {"pipeline_1_fec": {}, "pipeline_2_aead": {}}
     for attack_key in ATTACK_CONFIGS:
         all_results["pipeline_1_fec"][attack_key] = {}
         all_results["pipeline_2_aead"][attack_key] = {}
 
-    wm = DualWatermark(10.0)
-    adv = ChaoticAdvancedCrypto()
-    fec = NativeSatFEC(32)
-    payload_bits = np.ones(64, dtype=np.uint8)
-
-    total_tasks = len(ATTACK_CONFIGS) * len(MAPS)
-    completed_tasks = 0
-
+    # Preparazione dei task da eseguire in parallelo (3 attacchi x 10 mappe = 30 task)
+    tasks = []
     for attack_key, att_cfg in ATTACK_CONFIGS.items():
         dataset = loaded_datasets[attack_key]
-        p1_visual_rows = {}
-        p2_visual_rows = {}
-
         for map_name, (map_fn, category) in MAPS.items():
-            completed_tasks += 1
-            print(f"Task {completed_tasks:02d}/{total_tasks}: {att_cfg['name']} - {map_name}")
+            tasks.append((attack_key, att_cfg, map_name, map_fn, category, dataset, payload_bits))
 
-            sbox = map_fn()
-            m1_list = []
-            m2_list = []
+    print(f"Avvio del benchmark in parallelo su 4 core (Totale task: {len(tasks)})...")
+    
+    attack_visual_p1 = {k: {} for k in ATTACK_CONFIGS}
+    attack_visual_p2 = {k: {} for k in ATTACK_CONFIGS}
 
-            for idx, (filename, img) in enumerate(dataset):
-                if idx > 0 and idx % 100 == 0:
-                    print(f"  {idx}/{len(dataset)} immagini elaborate...")
-
-                is_test_img = (idx == 0)
-
-                img_wm = wm.embed_dual(img, payload_bits)
-                img_scrambled, perm_idx = adv.chaotic_permute(img_wm, 12345)
-
-                key = secrets.token_bytes(16)
-                engine = AES(key, sbox)
-                c_arr, orig_shape = engine.encrypt_image(img_scrambled)
-                c_bytes = c_arr.tobytes()
-
-                tx_fec = fec.encode(c_bytes)
-                tx_stream, orig_len, pad_len = fec.interleave(tx_fec)
-                tx_mat = np.frombuffer(tx_stream, dtype=np.uint8).reshape(-1, 16)
-                rx_mat_p1 = att_cfg["fn"](tx_mat)
-                rx_stream = rx_mat_p1.flatten().tobytes()
-                rx_deinterleaved = fec.deinterleave(rx_stream, orig_len, pad_len)
-                recovered_c_bytes = fec.decode(rx_deinterleaved)[:len(c_bytes)]
-
-                errors_rem = np.count_nonzero(
-                    np.frombuffer(c_bytes, dtype=np.uint8) != np.frombuffer(recovered_c_bytes, dtype=np.uint8)
-                )
-                c_rec_arr = np.frombuffer(recovered_c_bytes, dtype=np.uint8)
-                dec_scrambled_p1 = engine.decrypt_image(c_rec_arr, orig_shape)
-                dec_raw_p1 = adv.chaotic_inverse_permute(dec_scrambled_p1, perm_idx)
-
-                if errors_rem > 0:
-                    final_p1 = att_cfg["filter"](dec_raw_p1)
-                else:
-                    final_p1 = dec_raw_p1.copy()
-
-                ext_bits_p1 = wm.extract_robust(final_p1, img, 64)
-                ber_p1 = float(np.count_nonzero(payload_bits != ext_bits_p1) / 64.0 * 100.0)
-
-                m1_list.append({
-                    "entropy": entropy(c_arr),
-                    "psnr": psnr(img, final_p1),
-                    "mse": mse(img, final_p1),
-                    "npcr": npcr(img, final_p1),
-                    "uaci": uaci(img, final_p1),
-                    "ber": ber_p1
-                })
-
-                aead = TiledAEAD(key, sbox, 16)
-                tiles, full_shape = aead.encrypt_and_tag(img_scrambled)
-                c_concat = np.frombuffer(b"".join([t["cipher_bytes"] for t in tiles]), dtype=np.uint8)
-
-                attacked_tiles = []
-                for t in tiles:
-                    c_tile_arr = np.frombuffer(t["cipher_bytes"], dtype=np.uint8).reshape(-1, 16)
-                    c_att = att_cfg["fn"](c_tile_arr).flatten().tobytes()
-                    attacked_tiles.append({
-                        "r_start": t["r_start"], "r_end": t["r_end"],
-                        "c_start": t["c_start"], "c_end": t["c_end"],
-                        "shape": t["shape"],
-                        "cipher_bytes": c_att, "tag": t["tag"]
-                    })
-
-                raw_decrypted, missing_mask, stats = aead.verify_and_decrypt(attacked_tiles, full_shape)
-                inpainted = filters.inpaint_tiles_defense(raw_decrypted, missing_mask, 16)
-                final_p2 = adv.chaotic_inverse_permute(inpainted, perm_idx)
-
-                ext_bits_p2 = wm.extract_robust(final_p2, img, 64)
-                ber_p2 = float(np.count_nonzero(payload_bits != ext_bits_p2) / 64.0 * 100.0)
-
-                m2_list.append({
-                    "entropy": entropy(c_concat),
-                    "psnr": psnr(img, final_p2),
-                    "mse": mse(img, final_p2),
-                    "npcr": npcr(img, final_p2),
-                    "uaci": uaci(img, final_p2),
-                    "ber": ber_p2,
-                    "integrity_ratio": stats["integrity_ratio"]
-                })
-
-                if is_test_img:
-                    c_vis = c_arr[:img.size].reshape(img.shape).copy()
-                    rx_p1_vis = rx_mat_p1.flatten()[:img.size].reshape(img.shape).copy()
-                    
-                    att_bytes = b"".join([at["cipher_bytes"] for at in attacked_tiles])
-                    rx_p2_vis = np.frombuffer(att_bytes, dtype=np.uint8)[:img.size].reshape(img.shape).copy()
-
-                    p1_visual_rows[map_name] = [
-                        ("Plain", img.copy()),
-                        ("Watermark+Scramble", img_scrambled.copy()),
-                        ("Cifrata", c_vis),
-                        ("Attaccata (Canale)", rx_p1_vis),
-                        ("Decifrata", final_p1.copy())
-                    ]
-
-                    p2_visual_rows[map_name] = [
-                        ("Plain", img.copy()),
-                        ("Watermark+Scramble", img_scrambled.copy()),
-                        ("Cifrata", c_vis),
-                        ("Attaccata (Canale)", rx_p2_vis),
-                        ("Decifrata", final_p2.copy())
-                    ]
-
-            def mean_metric(lst):
-                keys = ["entropy", "psnr", "mse", "npcr", "uaci", "ber"]
-                return {k: float(np.mean([item[k] for item in lst])) for k in keys}
-
-            p1_avg = mean_metric(m1_list)
-            p1_avg["category"] = category
-            p2_avg = mean_metric(m2_list)
-            p2_avg["category"] = category
-            p2_avg["integrity_ratio"] = float(np.mean([item["integrity_ratio"] for item in m2_list]))
-
+    # Esecuzione parallela con 4 processi
+    with concurrent.futures.ProcessPoolExecutor(max_workers=4) as executor:
+        futures = [executor.submit(process_single_task, *t) for t in tasks]
+        
+        for future in concurrent.futures.as_completed(futures):
+            attack_key, map_name, p1_avg, p2_avg, p1_vrows, p2_vrows = future.result()
+            
             all_results["pipeline_1_fec"][attack_key][map_name] = p1_avg
             all_results["pipeline_2_aead"][attack_key][map_name] = p2_avg
-            gc.collect()
+            
+            if p1_vrows:
+                attack_visual_p1[attack_key][map_name] = p1_vrows
+                attack_visual_p2[attack_key][map_name] = p2_vrows
+            
+            print(f"Completato: {attack_key} - {map_name}")
 
-        save_pipeline_grid(p1_visual_rows, f"{SUMMARY_IMG_DIR}/p1_{attack_key}_summary_10x5.png", "Pipeline 1 (FEC)", att_cfg["name"])
-        save_pipeline_grid(p2_visual_rows, f"{SUMMARY_IMG_DIR}/p2_{attack_key}_summary_10x5.png", "Pipeline 2 (AEAD)", att_cfg["name"])
+    # Salvataggio dei summary visivi e del JSON finale
+    for attack_key, att_cfg in ATTACK_CONFIGS.items():
+        if attack_visual_p1[attack_key]:
+            save_pipeline_grid(attack_visual_p1[attack_key], f"{SUMMARY_IMG_DIR}/p1_{attack_key}_summary_10x5.png", "Pipeline 1 (FEC)", att_cfg["name"])
+        if attack_visual_p2[attack_key]:
+            save_pipeline_grid(attack_visual_p2[attack_key], f"{SUMMARY_IMG_DIR}/p2_{attack_key}_summary_10x5.png", "Pipeline 2 (AEAD)", att_cfg["name"])
 
     with open(f"{OUTPUT_DIR}/benchmark_summary.json", "w") as f:
         json.dump(all_results, f, indent=4)
+    print("Benchmark completato e salvato con successo!")
 
 if __name__ == "__main__":
     main()
