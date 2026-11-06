@@ -14,7 +14,8 @@ from aead import TiledAEAD
 import filters
 from attacks import speckle, salt_and_pepper, gaussian
 
-OUTPUT_DIR = "risultati_benchmark"
+# Organizzazione all'interno della cartella madre richiesta
+OUTPUT_DIR = "risultati_complessivi"
 ANALYSIS_DIR = f"{OUTPUT_DIR}/pixel_analysis"
 os.makedirs(ANALYSIS_DIR, exist_ok=True)
 
@@ -53,7 +54,6 @@ def load_sample_images(limit=10):
 
 def compute_adjacent_correlation(img, num_samples=3000):
     """Calcola il coefficiente di correlazione adiacente in direzione Orizzontale, Verticale e Diagonale."""
-    h, w = img.shape
     img_f = img.astype(np.float64)
     
     x1 = img_f[:, :-1].flatten()
@@ -134,28 +134,36 @@ def main():
     print(f"{'Diagonale':<15} | {mean_corr_plain['diagonal']:<18.4f} | {mean_corr_cipher['diagonal']:<18.4f}")
     print("="*50 + "\n")
 
-    # Salvataggio grafico barre correlazione
+    # Salvataggio grafico barre correlazione con etichette esatte
     dirs = ["Orizzontale", "Verticale", "Diagonale"]
     vals_p = [mean_corr_plain['horizontal'], mean_corr_plain['vertical'], mean_corr_plain['diagonal']]
     vals_c = [mean_corr_cipher['horizontal'], mean_corr_cipher['vertical'], mean_corr_cipher['diagonal']]
     
     x = np.arange(len(dirs))
     width = 0.35
-    plt.figure(figsize=(8, 4), dpi=120)
-    plt.bar(x - width/2, vals_p, width, label="Plaintext", color="#1f77b4")
-    plt.bar(x + width/2, vals_c, width, label="Ciphertext", color="#d62728")
+    
+    plt.figure(figsize=(9, 5), dpi=120)
+    bars_p = plt.bar(x - width/2, vals_p, width, label="Plaintext", color="#1f77b4")
+    bars_c = plt.bar(x + width/2, vals_c, width, label="Ciphertext", color="#d62728")
+    
     plt.xticks(x, dirs)
     plt.ylabel("Coefficiente di Correlazione Medio")
     plt.title("Confronto Correlazione Adiacente (Plaintext vs Ciphertext)")
-    plt.legend()
+    plt.legend(loc='upper right')
     plt.grid(True, linestyle="--", alpha=0.6)
+    
+    # Aggiunta delle etichette con i valori esatti sopra le barre
+    plt.bar_label(bars_p, fmt='%.3f', padding=3, fontsize=9)
+    plt.bar_label(bars_c, fmt='%.4f', padding=3, fontsize=8)
+    
+    plt.ylim(min(0, min(vals_c) - 0.05), 1.05)
     plt.tight_layout()
     plt.savefig(f"{ANALYSIS_DIR}/correlation_comparison.png")
     plt.close()
 
     # 3. Generazione dell'unica immagine con tutte e 6 le Heatmaps (3 attacchi x 2 pipeline)
     print("Generazione della griglia unificata con le 6 Heatmaps...")
-    img_name, test_img = dataset[0] # Usiamo la prima immagine per il riscontro visivo
+    img_name, test_img = dataset[0]
     
     attack_configs = {
         "Speckle Attack": lambda arr: speckle(arr, 0.01, 0.003),
@@ -163,7 +171,6 @@ def main():
         "Salt & Pepper Attack": lambda arr: salt_and_pepper(arr, 0.003)
     }
     
-    # Creazione della griglia 3 righe x 2 colonne
     fig, axes = plt.subplots(3, 2, figsize=(10, 14), dpi=120)
     fig.suptitle("Confronto Heatmaps di Residuo Errore (Tutte le Pipeline e Attacchi)", fontsize=14, y=0.98)
     
@@ -212,13 +219,13 @@ def main():
         diff_p2 = np.abs(test_img.astype(np.float32) - final_p2.astype(np.float32))
 
         # Plot Pipeline 1 (Colonna 0)
-        im1 = axes[idx, 0].imshow(diff_p1, cmap='hot', interpolation='nearest', vmin=0, vmax=255)
+        axes[idx, 0].imshow(diff_p1, cmap='hot', interpolation='nearest', vmin=0, vmax=255)
         axes[idx, 0].set_ylabel(att_name, fontsize=10, fontweight="bold")
         axes[idx, 0].set_xticks([])
         axes[idx, 0].set_yticks([])
         
         # Plot Pipeline 2 (Colonna 1)
-        im2 = axes[idx, 1].imshow(diff_p2, cmap='hot', interpolation='nearest', vmin=0, vmax=255)
+        axes[idx, 1].imshow(diff_p2, cmap='hot', interpolation='nearest', vmin=0, vmax=255)
         axes[idx, 1].set_xticks([])
         axes[idx, 1].set_yticks([])
 

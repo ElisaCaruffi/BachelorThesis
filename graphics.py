@@ -5,7 +5,11 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-OUTPUT_DIR = "risultati_benchmark"
+# Definizione delle directory di output e input sotto la cartella madre richiesta
+OUTPUT_DIR = "risultati_complessivi"
+SUMMARY_IMG_DIR = f"{OUTPUT_DIR}/visual_summary"
+os.makedirs(SUMMARY_IMG_DIR, exist_ok=True)
+
 SUMMARY_FILE = f"{OUTPUT_DIR}/benchmark_summary.json"
 
 if not os.path.exists(SUMMARY_FILE):
@@ -49,7 +53,7 @@ for att in attacks:
                         ha='center', va='bottom', fontsize=8)
                         
         plt.tight_layout()
-        plt.savefig(f"{OUTPUT_DIR}/istogramma_psnr_{pipe_key}_{att}.png")
+        plt.savefig(f"{SUMMARY_IMG_DIR}/istogramma_psnr_{pipe_key}_{att}.png")
         plt.close()
 
 # 2. ISTOGRAMMA COMPARATIVO: Quale pipeline è andata meglio per ogni attacco (PSNR medio)
@@ -67,7 +71,7 @@ plt.title("Confronto Prestazionale: Quale Pipeline performa meglio per ciascun a
 plt.legend()
 plt.grid(True, linestyle="--", alpha=0.6)
 plt.tight_layout()
-plt.savefig(f"{OUTPUT_DIR}/confronto_pipeline_per_attacco.png")
+plt.savefig(f"{SUMMARY_IMG_DIR}/confronto_pipeline_per_attacco.png")
 plt.close()
 
 # 3. ISTOGRAMMA GLOBALE DELLE METRICHE SIGNIFICATIVE (Senza tabelle)
@@ -91,7 +95,7 @@ plt.title("Confronto Globale delle Metriche di Qualità e Integrità")
 plt.legend()
 plt.grid(True, linestyle="--", alpha=0.6)
 plt.tight_layout()
-plt.savefig(f"{OUTPUT_DIR}/istogramma_metriche_globali.png")
+plt.savefig(f"{SUMMARY_IMG_DIR}/istogramma_metriche_globali.png")
 plt.close()
 
-print("Script graphics.py eseguito con successo: generati solo istogrammi.")
+print(f"Script graphics.py eseguito con successo: tutti i grafici sono stati salvati in {SUMMARY_IMG_DIR}")

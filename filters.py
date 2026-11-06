@@ -41,7 +41,8 @@ def median_defense(img: numpy.ndarray, k: int = 3) -> numpy.ndarray:
     return numpy.median(stack, axis=0).astype(numpy.uint8)
 
 
-def bilateral_defense(img: numpy.ndarray, d: int = 5, sigma_s: float = 3.0, sigma_r: float = 30.0) -> numpy.ndarray:
+def bilateral_defense(img: numpy.ndarray, d: int = 5, sigma_s: float = 2.0, sigma_r: float = 20.0) -> numpy.ndarray:
+    # Parametri ottimizzati per evitare residui puntiformi brillanti
     h, w = img.shape
     rad = d // 2
     img_f = img.astype(numpy.float64)
@@ -64,52 +65,34 @@ def bilateral_defense(img: numpy.ndarray, d: int = 5, sigma_s: float = 3.0, sigm
 
 
 def inpaint_tiles_defense(img, missing_mask, tile_size):
-    reconstructed = img.copy()
+    reconstructed = img.astype(numpy.float64)
     h, w = img.shape
     valid_mask = (missing_mask == 0)    
-    # Se non c'è nessun pixel valido in tutta l'immagine (caso estremo), usa la media grezza
     if not numpy.any(valid_mask):
         return numpy.full((h, w), 128, dtype=numpy.uint8)
-    global_median = float(numpy.median(img[valid_mask]))
+    
+    global_mean = float(numpy.mean(img[valid_mask]))
+    
     for r in range(0, h, tile_size):
         for c in range(0, w, tile_size):
             r_end = min(r + tile_size, h)
             c_end = min(c + tile_size, w)
-            # Se il tassello è corrotto/scartato
+            
             if numpy.any(missing_mask[r:r_end, c:c_end]):
-                # Finestra di ricerca allargata per trovare tasselli sani circostanti
                 r0 = max(0, r - tile_size)
                 r1 = min(h, r_end + tile_size)
                 c0 = max(0, c - tile_size)
                 c1 = min(w, c_end + tile_size)
                 local_valid = valid_mask[r0:r1, c0:c1]
+                
                 if numpy.any(local_valid):
                     fill_val = numpy.mean(img[r0:r1, c0:c1][local_valid])
                 else:
-                    fill_val = global_median
+                    fill_val = global_mean
+                
                 reconstructed[r:r_end, c:c_end] = fill_val
+                
     return numpy.clip(reconstructed, 0, 255).astype(numpy.uint8)
-
-
-"""
-def mean_defense(img: numpy.ndarray, k: int = 3) -> numpy.ndarray:
-    windows = aux(img.astype(numpy.float64), k)
-    filtered = numpy.mean(windows, axis=0)
-    return numpy.clip(filtered, 0, 255).astype(numpy.uint8)
-
-
-def gaussian_defense(img: numpy.ndarray, k: int = 3, sigma: float = 1.0) -> numpy.ndarray:
-    # gauss kernel
-    pad_w = k // 2
-    ax = numpy.arange(-pad_w, pad_w + 1)
-    xx, yy = numpy.meshgrid(ax, ax)
-    kernel = numpy.exp(-(xx**2 + yy**2) / (2.0 * sigma**2))
-    kernel = kernel / numpy.sum(kernel)
-    weights = kernel.flatten()
-    windows = aux(img.astype(numpy.float64), k)
-    filtered = numpy.tensordot(weights, windows, axes=(0, 0))
-    return numpy.clip(filtered, 0, 255).astype(numpy.uint8)
-"""
 
 """
 fonti:

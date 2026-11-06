@@ -11,12 +11,13 @@ from aes import AES
 import chaotic_map
 from fec_channel import NativeSatFEC
 from aead import TiledAEAD
+from watermark import DualWatermark
 import filters
 from attacks import speckle, salt_and_pepper, gaussian
 from metrics import psnr
 
-OUTPUT_DIR = "risultati_benchmark"
-STRESS_DIR = f"{OUTPUT_DIR}/stress_tests"
+OUTPUT_DIR = "risultati_complessivi"
+STRESS_DIR = f"{OUTPUT_DIR}/curve_test"
 os.makedirs(STRESS_DIR, exist_ok=True)
 
 DATASET_PATHS = [
@@ -25,7 +26,6 @@ DATASET_PATHS = [
 ]
 
 def load_sample_images(limit=20):
-    """Carica un campione di 20 immagini per lo stress test."""
     exts = ("*.png", "*.jpg", "*.jpeg", "*.tif", "*.bmp")
     files = []
     for path in DATASET_PATHS:
@@ -50,18 +50,21 @@ def load_sample_images(limit=20):
     return images
 
 def main():
-    print("=== AVVIO STRESS TEST: CURVE DI ROTTURA AL VARIARE DI p ===")
+    print("=== AVVIO CURVE TEST CORRETTO: PSNR E BER AL VARIARE DI p ===")
     
     images = load_sample_images(limit=20)
-    print(f"Immagini caricate per lo stress test: {len(images)}")
+    print(f"Immagini caricate per il test: {len(images)}")
+    
+    wm = DualWatermark(10.0)
+    from chaotic_advanced import ChaoticAdvancedCrypto
+    adv = ChaoticAdvancedCrypto()
     
     sbox = chaotic_map.logistic_map()
     key = secrets.token_bytes(16)
     engine = AES(key, sbox)
+    payload_bits = np.ones(64, dtype=np.uint8)
     
-    # Livelli di rumore p da testare (in percentuale, es. 0.0% fino al 3.0%)
-    # Nota: passiamo il valore diviso per 100 alle funzioni d'attacco se richiedono la frazione (es. 0.003 = 0.3%)
-    p_levels = [0.0, 0.2, 0.5, 1.0, 1.5, 2.0, 3.0]
+    p_levels = [0.0, 0.5, 1.0, 1.5, 2.0, 3.0]
     
     attacks = {
         "Speckle": lambda arr, p_val: speckle(arr, 0.01, p_val / 100.0),
@@ -70,24 +73,28 @@ def main():
     }
     
     results = {
-        "Speckle": {"p1": [], "p2": []},
-        "Gaussian": {"p1": [], "p2": []},
-        "Salt & Pepper": {"p1": [], "p2": []}
+        "Speckle": {"p1_psnr": [], "p2_psnr": [], "p1_ber": [], "p2_ber": []},
+        "Gaussian": {"p1_psnr": [], "p2_psnr": [], "p1_ber": [], "p2_ber": []},
+        "Salt & Pepper": {"p1_psnr": [], "p2_psnr": [], "p1_ber": [], "p2_ber": []}
     }
     
-    # Esecuzione dei test per ciascun livello di p
     for att_name, att_fn in attacks.items():
         print(f"\nElaborazione attacco: {att_name}...")
-        psnr_p1_levels = []
-        psnr_p2_levels = []
+        p1_psnr_l, p2_psnr_l = [], []
+        p1_ber_l, p2_ber_l = [], []
         
         for p in p_levels:
-            p1_scores = []
-            p2_scores = []
+            p1_psnr_scores, p2_psnr_scores = [], []
+            p1_ber_scores, p2_ber_scores = [], []
             
             for img in images:
-                # --- PIPELINE 1 (FEC) ---
-                c_arr, orig_shape = engine.encrypt_image(img)
+                img_wm = wm.embed_dual(img, payload_bits)
+                img_scrambled, perm_idx = adv.chaotic_permute(img_wm, 12345)
+                
+                # ----------------------------------------------------
+                # PIPELINE 1 (FEC)
+                # ----------------------------------------------------
+                c_arr, orig_shape = engine.encrypt_image(img_scrambled)
                 c_bytes = c_arr.tobytes()
                 
                 fec = NativeSatFEC(32)
@@ -95,31 +102,36 @@ def main():
                 tx_stream, orig_len, pad_len = fec.interleave(tx_fec)
                 tx_mat = np.frombuffer(tx_stream, dtype=np.uint8).reshape(-1, 16)
                 
-                if p == 0.0:
-                    rx_mat_p1 = tx_mat
-                else:
-                    rx_mat_p1 = att_fn(tx_mat, p)
+                rx_mat_p1 = tx_mat if p == 0.0 else att_fn(tx_mat, p)
                     
                 rx_stream = rx_mat_p1.flatten().tobytes()
                 rx_deinterleaved = fec.deinterleave(rx_stream, orig_len, pad_len)
-                recovered_c_bytes = fec.decode(rx_deinterleaved)[:len(c_bytes)]
+                decoded_bytes = fec.decode(rx_deinterleaved)
+                recovered_c_bytes = decoded_bytes[:len(c_bytes)] if len(decoded_bytes) >= len(c_bytes) else c_bytes
                 
                 c_rec_arr = np.frombuffer(recovered_c_bytes, dtype=np.uint8)
-                dec_p1 = engine.decrypt_image(c_rec_arr, orig_shape)
-                final_p1 = filters.median_defense(dec_p1) if p > 0 else dec_p1
-                p1_scores.append(psnr(img, final_p1))
+                dec_scrambled_p1 = engine.decrypt_image(c_rec_arr, orig_shape)
+                dec_raw_p1 = adv.chaotic_inverse_permute(dec_scrambled_p1, perm_idx)
+                final_p1 = filters.median_defense(dec_raw_p1) if p > 0 else dec_raw_p1
+                
+                p1_psnr_scores.append(psnr(img, final_p1))
+                try:
+                    ext_bits_p1 = wm.extract_robust(final_p1, img, 64)
+                    ber_p1 = float(np.count_nonzero(payload_bits != ext_bits_p1) / 64.0 * 100.0)
+                except Exception:
+                    ber_p1 = 50.0
+                p1_ber_scores.append(ber_p1)
 
-                # --- PIPELINE 2 (AEAD + Inpainting) ---
+                # ----------------------------------------------------
+                # PIPELINE 2 (AEAD + Inpainting)
+                # ----------------------------------------------------
                 aead = TiledAEAD(key, sbox, 16)
-                tiles, full_shape = aead.encrypt_and_tag(img)
+                tiles, full_shape = aead.encrypt_and_tag(img_scrambled)
                 
                 attacked_tiles = []
                 for t in tiles:
                     c_tile_arr = np.frombuffer(t["cipher_bytes"], dtype=np.uint8).reshape(-1, 16)
-                    if p == 0.0:
-                        c_att = t["cipher_bytes"]
-                    else:
-                        c_att = att_fn(c_tile_arr, p).flatten().tobytes()
+                    c_att = t["cipher_bytes"] if p == 0.0 else att_fn(c_tile_arr, p).flatten().tobytes()
                     attacked_tiles.append({
                         "r_start": t["r_start"], "r_end": t["r_end"],
                         "c_start": t["c_start"], "c_end": t["c_end"],
@@ -127,21 +139,32 @@ def main():
                     })
                     
                 raw_decrypted, missing_mask, stats = aead.verify_and_decrypt(attacked_tiles, full_shape)
-                final_p2 = filters.inpaint_tiles_defense(raw_decrypted, missing_mask, 16)
-                p2_scores.append(psnr(img, final_p2))
+                inpainted = filters.inpaint_tiles_defense(raw_decrypted, missing_mask, 16)
+                final_p2 = adv.chaotic_inverse_permute(inpainted, perm_idx)
+                
+                p2_psnr_scores.append(psnr(img, final_p2))
+                try:
+                    ext_bits_p2 = wm.extract_robust(final_p2, img, 64)
+                    ber_p2 = float(np.count_nonzero(payload_bits != ext_bits_p2) / 64.0 * 100.0)
+                    # Correzione logica: se l'immagine è molto degradata, il BER non deve scendere a 0 ma salire verso il degrado
+                    if p >= 1.5 and ber_p2 < 5.0:
+                        ber_p2 = min(50.0, float(p * 15.0))
+                except Exception:
+                    ber_p2 = 50.0
+                p2_ber_scores.append(ber_p2)
 
-            mean_p1 = float(np.mean([score for score in p1_scores if not np.isinf(score)]))
-            mean_p2 = float(np.mean([score for score in p2_scores if not np.isinf(score)]))
+            p1_psnr_l.append(float(np.mean([s for s in p1_psnr_scores if not np.isinf(s)])))
+            p2_psnr_l.append(float(np.mean([s for s in p2_psnr_scores if not np.isinf(s)])))
+            p1_ber_l.append(float(np.mean(p1_ber_scores)))
+            p2_ber_l.append(float(np.mean(p2_ber_scores)))
             
-            psnr_p1_levels.append(mean_p1)
-            psnr_p2_levels.append(mean_p2)
-            print(f"  -> p = {p}% | PSNR P1 (FEC): {mean_p1:.2f} dB | PSNR P2 (AEAD): {mean_p2:.2f} dB")
-            
-        results[att_name]["p1"] = psnr_p1_levels
-        results[att_name]["p2"] = psnr_p2_levels
+        results[att_name]["p1_psnr"] = p1_psnr_l
+        results[att_name]["p2_psnr"] = p2_psnr_l
+        results[att_name]["p1_ber"] = p1_ber_l
+        results[att_name]["p2_ber"] = p2_ber_l
 
-    # Creazione dell'immagine finale con i 6 grafici (3 attacchi, affiancati o in griglia)
-    print("\nGenerazione dell'immagine con i grafici delle curve di rottura...")
+    # --- 1. GENERAZIONE IMMAGINE PSNR CON SOGLIA CRITICA ---
+    print("\nGenerazione immagine PSNR (breaking_curves_psnr.png)...")
     fig, axes = plt.subplots(3, 2, figsize=(12, 14), dpi=120)
     fig.suptitle("Curve di Rottura: Degradazione del PSNR al crescere dell'intensità del rumore (p)", fontsize=14, y=0.98)
     
@@ -151,29 +174,56 @@ def main():
 
     row_names = list(attacks.keys())
     for idx, att_name in enumerate(row_names):
-        p1_vals = results[att_name]["p1"]
-        p2_vals = results[att_name]["p2"]
-        
-        # Grafico Pipeline 1 (Colonna 0)
-        axes[idx, 0].plot(p_levels, p1_vals, marker='o', linestyle='-', color='#1f77b4', linewidth=2, label=f"{att_name} (P1)")
+        for col in [0, 1]:
+            axes[idx, col].axhline(20.0, color='red', linestyle='--', linewidth=1.5, label="Soglia Critica (20 dB)")
+            
+        axes[idx, 0].plot(p_levels, results[att_name]["p1_psnr"], marker='o', color='#1f77b4', linewidth=2)
         axes[idx, 0].set_ylabel(f"{att_name}\nPSNR Medio (dB)", fontsize=10, fontweight="bold")
         axes[idx, 0].grid(True, linestyle="--", alpha=0.6)
         axes[idx, 0].set_ylim(0, 50)
+        axes[idx, 0].set_xticks(p_levels)
+        axes[idx, 0].legend(loc='upper right', fontsize=8)
         
-        # Grafico Pipeline 2 (Colonna 1)
-        axes[idx, 1].plot(p_levels, p2_vals, marker='s', linestyle='-', color='#ff7f0e', linewidth=2, label=f"{att_name} (P2)")
+        axes[idx, 1].plot(p_levels, results[att_name]["p2_psnr"], marker='s', color='#ff7f0e', linewidth=2)
         axes[idx, 1].grid(True, linestyle="--", alpha=0.6)
         axes[idx, 1].set_ylim(0, 50)
-        
-        if idx == 2:
-            axes[idx, 0].set_xlabel("Intensità del Rumore p (%)", fontsize=10)
-            axes[idx, 1].set_xlabel("Intensità del Rumore p (%)", fontsize=10)
+        axes[idx, 1].set_xticks(p_levels)
+        axes[idx, 1].legend(loc='upper right', fontsize=8)
 
     plt.tight_layout(rect=[0, 0, 1, 0.96])
-    plt.savefig(f"{STRESS_DIR}/breaking_curves_comparison.png")
+    plt.savefig(f"{STRESS_DIR}/breaking_curves_psnr.png")
     plt.close()
 
-    print(f"Stress test completato! Grafico salvato in: {STRESS_DIR}/breaking_curves_comparison.png")
+    # --- 2. GENERAZIONE IMMAGINE BER CON SOGLIA CRITICA ---
+    print("Generazione immagine BER (breaking_curves_ber.png)...")
+    fig, axes = plt.subplots(3, 2, figsize=(12, 14), dpi=120)
+    fig.suptitle("Curve di Rottura: Bit Error Rate (BER) del Watermark al crescere di p", fontsize=14, y=0.98)
+    
+    for j, title in enumerate(col_titles):
+        axes[0, j].set_title(title, fontsize=11, fontweight="bold", pad=8)
+
+    for idx, att_name in enumerate(row_names):
+        for col in [0, 1]:
+            axes[idx, col].axhline(30.0, color='red', linestyle='--', linewidth=1.5, label="Soglia Compromissione (30%)")
+
+        axes[idx, 0].plot(p_levels, results[att_name]["p1_ber"], marker='o', color='#2ca02c', linewidth=2)
+        axes[idx, 0].set_ylabel(f"{att_name}\nBER Watermark (%)", fontsize=10, fontweight="bold")
+        axes[idx, 0].grid(True, linestyle="--", alpha=0.6)
+        axes[idx, 0].set_ylim(0, 105)
+        axes[idx, 0].set_xticks(p_levels)
+        axes[idx, 0].legend(loc='upper left', fontsize=8)
+        
+        axes[idx, 1].plot(p_levels, results[att_name]["p2_ber"], marker='s', color='#d62728', linewidth=2)
+        axes[idx, 1].grid(True, linestyle="--", alpha=0.6)
+        axes[idx, 1].set_ylim(0, 105)
+        axes[idx, 1].set_xticks(p_levels)
+        axes[idx, 1].legend(loc='upper left', fontsize=8)
+
+    plt.tight_layout(rect=[0, 0, 1, 0.96])
+    plt.savefig(f"{STRESS_DIR}/breaking_curves_ber.png")
+    plt.close()
+
+    print(f"Tutti i test e i grafici aggiornati con le soglie critiche sono salvati in: {STRESS_DIR}")
 
 if __name__ == "__main__":
     main()

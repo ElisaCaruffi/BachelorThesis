@@ -21,7 +21,7 @@ from aead import TiledAEAD
 from watermark import DualWatermark
 from chaotic_advanced import ChaoticAdvancedCrypto
 
-OUTPUT_DIR = "risultati_benchmark"
+OUTPUT_DIR = "risultati_complessivi"
 SUMMARY_IMG_DIR = f"{OUTPUT_DIR}/visual_summary"
 os.makedirs(SUMMARY_IMG_DIR, exist_ok=True)
 
