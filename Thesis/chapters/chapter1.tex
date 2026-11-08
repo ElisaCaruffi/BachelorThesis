@@ -1,0 +1,32 @@
+\chapter{Introduction}
+
+\section{Context}
+
+  In this chapter, we are going to introduce and talk about the context  regarding the matters of this thesis, all the components involved in the project, and the motives of this study.
+
+\subsection{Need for security on channels for image transmission}
+
+In today’s world, global connectivity has become critical and fundamental; therefore, satellite communications are essential for all kinds of purposes. However, the adoption of this type of communication has brought to the surface a lot of threats to satellite systems, both in a cybersecurity and a political way, exploiting new vulnerabilities such as hacking, malware infections, data breaches and supply chain attacks.
+
+With the expanding threat surface area, it has become more and more challenging to secure satellite communications, in particular the data transmission process. The incorporation of robust encryption and authentication protocols is, in fact, essential for these communications systems: advanced encryption is expected to protect the confidentiality and integrity of the data that the satellites transmit; on the other hand, strong authentication needs to prevent unauthorized access from happening. 
+
+Since satellite communications are used for services such as climate change monitoring, military surveillance or real-time event broadcasting, the data gets transmitted in the form of images rather than text: as of today, the quantity of images among all the data is far superior to the text ones. The fact that these data are involved in so many contexts has increased the interest, not only from academia, but also from industry, in securing image transmission in satellite communication. Especially because of the fact that some services are used in a high-level context, such as the military, these transmission have caught a lot of attention: containing high-value data and sensitive informations, they are the prime attraction to cyber attacks.
+
+ Image data contains a set of unique features that make it incomparable to text data: its high redundancy, the scattered information, its large size, the strong correlation among adjacent pixels and its bulk data capacity. For this reason, even though satellite image encryption adopts the Advanced Encryption Standard (AES) in most cases, it requires study and exploration of distinct encryption algorithms that differ from the conventional ones to ensure efficiency and effectiveness of the encryption process. In recent years, several research works have been done to explore such algorithms; one of the many is the one treated in this project: chaos-based image encryption.
+
+
+\subsection{Noisy communication channels}
+
+Satellite networks contain multiple subsystems: communication modules, power units and navigation controls. Each one of them has its own vulnerabilities, which make them subject to different threats: there are security measures that vary depending on what needs to be defended and from what. Satellite communications are divided into three segments: space segment, ground segment, and user segment. Each of these requires a different level of security to operate securely. The kind of links involved in the space segment provide services such as navigation, data, mobile television, and radio broadcasting systems. The space segment also includes GEO (Geostationary Orbit), MEO (Medium Earth Orbit), and LEO satellites (Low Earth Orbit).
+
+In space, satellites are exposed to intense radiation that can cause several damages to on-board systems: these events are known as SEU (Single Event Upsets). In a cryptographic context, a single bit error, both on-board and during transmission, can propagate and corrupt the entirety of the cipher data. Therefore, images that travel from satellite to ground are transmitted through wireless channels which are always exposed to interference, packet loss, and physical disturbance: this channel is noisy and imperfect.
+
+During the transmission of the images, noise disturbance damages the cipher images: if the image receives alterations due to noise, the receiver could risk not being able to decipher it correctly, unless the system is resilient enough to bypass it. So, to avoid losing entire block data, it’s important to analyse robust algorithms or pipelines that can guarantee the conservation of most of the original data despite data loss.
+
+
+
+\subsection{Goals and thesis structure}
+
+In this thesis, we simulated a communication channel regarding LEO satellites: the segment considered is the space segment, specifically an SG (Satellite-to-Ground) link. We took advantage of two types of datasets: SSDD (SAR Ship Detection Dataset) and Sentinel-2, to have both SAR and optic sensors.
+The primary objective of this thesis is to design and optimize a cryptographic and defensive system in the scenario of image transmissions.
+
