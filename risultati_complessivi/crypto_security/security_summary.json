@@ -1,0 +1,64 @@
+{
+    "plaintext_sensitivity": {
+        "npcr_mean": 0.38910505836575876,
+        "uaci_mean": 0.1275463506579399
+    },
+    "key_sensitivity": {
+        "npcr_mean": 99.67655642023347,
+        "uaci_mean": 33.49162661173419
+    },
+    "sac_sbox": {
+        "Logistic": 0.493896484375,
+        "Tent": 0.50439453125,
+        "Chebyshev": 0.49853515625,
+        "Sine": 0.507568359375,
+        "ArnoldCat": 0.3359375,
+        "Standard": 0.50732421875,
+        "Henon": 0.497314453125,
+        "Lorenz": 0.491943359375,
+        "Chen": 0.500244140625,
+        "Rossler": 0.485107421875
+    },
+    "entropy": {
+        "Logistic": {
+            "plaintext": 5.880392822263187,
+            "ciphertext": 7.956365774010646
+        },
+        "Tent": {
+            "plaintext": 5.880392822263187,
+            "ciphertext": 7.959815443277369
+        },
+        "Chebyshev": {
+            "plaintext": 5.880392822263187,
+            "ciphertext": 7.958218715131229
+        },
+        "Sine": {
+            "plaintext": 5.880392822263187,
+            "ciphertext": 7.953004020040217
+        },
+        "ArnoldCat": {
+            "plaintext": 5.880392822263187,
+            "ciphertext": 7.9594686544727775
+        },
+        "Standard": {
+            "plaintext": 5.880392822263187,
+            "ciphertext": 7.946271461744944
+        },
+        "Henon": {
+            "plaintext": 5.880392822263187,
+            "ciphertext": 7.957857552014895
+        },
+        "Lorenz": {
+            "plaintext": 5.880392822263187,
+            "ciphertext": 7.955327483923552
+        },
+        "Chen": {
+            "plaintext": 5.880392822263187,
+            "ciphertext": 7.948865816081651
+        },
+        "Rossler": {
+            "plaintext": 5.880392822263187,
+            "ciphertext": 7.952789263317751
+        }
+    }
+}
