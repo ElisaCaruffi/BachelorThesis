@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  8 NOV 2026 18:50
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  8 NOV 2026 19:46
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1055,12 +1055,12 @@ Chapter 1.
 
 
 
-]) [2]
+] [2]) [3]
 \openout2 = `chapters/chapter2.aux'.
 
  (chapters/chapter2.tex
 Chapter 2.
-) [3
+) [4
 
 
 
@@ -1070,7 +1070,7 @@ Chapter 2.
 
  (chapters/chapter3.tex
 Chapter 3.
-) [4
+) [5
 
 
 
@@ -1080,7 +1080,7 @@ Chapter 3.
 
  (chapters/chapter4.tex
 Chapter 4.
-) [5
+) [6
 
 
 
@@ -1090,7 +1090,7 @@ Chapter 4.
 
  (chapters/chapter5.tex
 Chapter 5.
-) [6
+) [7
 
 
 
@@ -1100,7 +1100,7 @@ Chapter 5.
 
  (chapters/chapter6.tex
 Chapter 6.
-) [7
+) [8
 
 
 
@@ -1110,7 +1110,7 @@ Chapter 6.
 
  (chapters/chapter7.tex
 Chapter 7.
-) [8
+) [9
 
 
 
@@ -1122,17 +1122,17 @@ L3 programming layer <2025-12-24>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 15343 strings out of 467871
- 257599 string characters out of 5418376
- 705739 words of memory out of 5000000
+ 15346 strings out of 467871
+ 257627 string characters out of 5418376
+ 705740 words of memory out of 5000000
  43744 multiletter control sequences out of 15000+600000
- 704993 words of font info for 151 fonts, out of 8000000 for 9000
+ 705076 words of font info for 152 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,13n,131p,1072b,552s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss17.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb>
-Output written on main.pdf (12 pages, 242562 bytes).
+Output written on main.pdf (13 pages, 244929 bytes).
 PDF statistics:
- 321 PDF objects out of 1000 (max. 8388607)
- 58 named destinations out of 1000 (max. 500000)
+ 326 PDF objects out of 1000 (max. 8388607)
+ 59 named destinations out of 1000 (max. 500000)
  49478 words of extra memory for PDF output out of 51595 (max. 10000000)
 

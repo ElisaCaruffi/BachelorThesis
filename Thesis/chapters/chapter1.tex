@@ -17,12 +17,25 @@ Since satellite communications are used for services such as climate change moni
 
 \subsection{Noisy communication channels}
 
-Satellite networks contain multiple subsystems: communication modules, power units and navigation controls. Each one of them has its own vulnerabilities, which make them subject to different threats: there are security measures that vary depending on what needs to be defended and from what. Satellite communications are divided into three segments: space segment, ground segment, and user segment. Each of these requires a different level of security to operate securely. The kind of links involved in the space segment provide services such as navigation, data, mobile television, and radio broadcasting systems. The space segment also includes GEO (Geostationary Orbit), MEO (Medium Earth Orbit), and LEO satellites (Low Earth Orbit).
+Satellite networks contain multiple subsystems: communication modules, power units and navigation controls. Each one of them has its own vulnerabilities, which make them subject to different threats: there are security measures that vary depending on what needs to be defended and from what. Satellite communications are divided into three segments: 
+
+    \begin{itemize}
+    \item space segment includes the SS (Satellite to Satellite) link and the SG (Satellite to Ground) link. Used for navigation, data, mobile television, and radio broadcasting systems;
+    \item ground segment includes ground and network controllers, which comprise the GG (Ground to Ground) link and GS (Ground to Satellite) link. Enables communication between ground and satellites;
+    \item user segment comprises user terminals such as smartphones. Uses forward links to communicate with the satellite and ground segment.
+    \end{itemize}
+    
+Each of these requires a different level of security to operate securely. The kind of links involved in the space segment provide services such as navigation, data, mobile television, and radio broadcasting systems. The space segment also includes:
+
+    \begin{itemize}
+    \item LEO (Low Earth Orbit) satellites are closer to the Earth since they are positioned at an altitude of less than 1000 kms covering a large area of the Earth. They have lower latency and less coverage. Used for high-resolution Earth observations, remote sensing, communication systems, and scientific research due to the rapidity of data transmission;
+    \item MEO (Medium Earth Orbit) satellites are situated between 5000 and 20000 kms from the ground. They are mostly used for positioning services, such as GPS (Global Positioning System) or the European Galileo System;
+    \item GEO (Geostationary Equatorial Orbit) satellites reach an altitude of 36000 kms and remain placed in a position related to a determined surface of the Earth. Usefull for large-scale and long-term observations, they also contribute to TV and radio broadcast stations, weather forecasting, and collecting data for geological science. Also they permit the communication with other orbiting objects.
+    \end{itemize}
 
 In space, satellites are exposed to intense radiation that can cause several damages to on-board systems: these events are known as SEU (Single Event Upsets). In a cryptographic context, a single bit error, both on-board and during transmission, can propagate and corrupt the entirety of the cipher data. Therefore, images that travel from satellite to ground are transmitted through wireless channels which are always exposed to interference, packet loss, and physical disturbance: this channel is noisy and imperfect.
 
 During the transmission of the images, noise disturbance damages the cipher images: if the image receives alterations due to noise, the receiver could risk not being able to decipher it correctly, unless the system is resilient enough to bypass it. So, to avoid losing entire block data, it’s important to analyse robust algorithms or pipelines that can guarantee the conservation of most of the original data despite data loss.
-
 
 
 \subsection{Goals and thesis structure}
