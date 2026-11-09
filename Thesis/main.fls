@@ -278,6 +278,12 @@ INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx12
 INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr12.tfm
 INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx12.tfm
 INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ts1-lmr10.tfm
+INPUT .\img\..\img\links_img.png
+INPUT .\img\..\img\links_img.png
+INPUT .\img\..\img\links_img.png
+INPUT .\img\..\img\links_img.png
+INPUT .\img\..\img\links_img.png
+INPUT .\img\..\img\links_img.png
 INPUT .\chapters\chapter2.tex
 INPUT .\chapters\chapter2.tex
 OUTPUT chapters\chapter2.aux
