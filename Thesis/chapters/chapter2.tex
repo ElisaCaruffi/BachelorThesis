@@ -1,37 +1,84 @@
 \chapter{Chaotic cryptography and attacks}
 
+We are now going to describe the differences between the chaotic cryptography we implemented and the traditional one. We will talk about the instruments it uses and, at last, how the noise attacks are simulated.
+
 \section{Chaotic vs traditional cryptography}
+
+In the context of satellite image transmission, the traditional encryption algorithms used are 3DES, DES, IDEA, and RSA, but AES is the most used one cause of its more secure key size, which is longer compared to 3DES and DES.
+
+Needing to encrypt images means that there’s a process that is needed to convert the two-dimensional image into a one-dimensional data stream. After that, we can use text-based encryption: while normally it would be required to obtain the exact same text, when speaking of images, this requirement is not necessary anymore because, even if some of the pixels are different, that doesn’t mean the entire image is drastically degraded. However, the problem in this type of encryption presents mostly when we cipher pixels that have the same plaintext value: the result value of each one of them is determined by the key used, and if a pixel has the same value as another, then their ciphertext is going to be the same.
+
+In the design phase of a dedicated encryption algorithm for images, one should consider the different and unique characteristics of images themself:
+
+    \begin{itemize}
+    \item large capacity due to the substantial information. The algorithm needs to ensure an efficient process for both encryption and decryption;
+    \item high redundancy since the patterns, textures, or colors contained in the image may repeat themself more than once. These repetitions should be randomized to prevent plaintext attacks, where, if the attacker gets access to the plaintext and ciphertext, they could be able to notice the similarities between them to obtain the right key or the algorithm used, and differential attacks, where the attacker compares the ciphertext of two nearly similar images to find patterns that could let them know about the encryption process;
+    \item high correlation between pixels, based on the statistical relationship of dependence among the values of adjacent pixels. The correlation is high if the color/intensity between neighbour pixels is related: the encryption algorithm needs to disrupt and randomize this correlation by introducing the correct complexity. Otherwise, some attacks that analyse the frequency could discover some consistent patterns.
+    \end{itemize}
+
+These algorithms should also ensure confidentiality, integrity, and privacy of the data; they are helpful in mitigating security threats, but can’t block breaches or tampering.
+
+For this exact reason, in recent years, chaos-based image encryption has been studied, along with S-Box encryption. Chaos-based encryption has different advantages such as high flexibility, high security, less computational overhead, less computing power, and ease of implementation. By using this kind of approach, we are able to ensure that the images being transmitted can only be deciphered, when intercepted, with the correct key: this is caused by the chaotic nature of mathematical algorithms used to encrypt and decrypt images.
 
 \subsection{Chaotic systems fundamentals}
 
-\subsubsection{2.1.1.1 Discrete maps}
+Chaotic systems are divided into two main categories based on the evolution of the system: discrete chaotic or continuous chaotic. In the first one, evolution occurs in discrete time intervals, while in the second, it is a continuous variable that makes the evolution happen smoothly.
 
-    \paragraph{Monodimensional maps}
+Discrete chaotic systems distinguish themselves by being non-linear, sensitive to initial conditions, and exhibiting period multiplication. They are used in multiple applications such as digital signal processing, communication system modulators, and image encryption and compression.
 
-    \begin{itemize}
+Continuous chaotic systems employ distinct features such as displaying intricate and unpredictable behaviour over time. They are characterized by a collection of ordinary or partial differential equations that prescribe alterations in state variables with the passing of time. These variables denote measurable physical characteristics inherent to the system: pressure, temperature, position, and velocity. 
+
+\subsection{Monodimensional maps}
+
+\begin{itemize}
     \item Chebyshev map
-    \item Logistic map
-    \item Sine map
-    \item Tent map
-    \end{itemize}
+    \item Logistic map: a mathematical equation that exhibits chaotic behavior under certain conditions. $X_t$ is a variable in which the parameter $p$ is crucial in determining the behaviour of the chaotic map. The parameter $p$ needs to be between 0 and 4 in order to show some dynamics: when in the range from 3.74 to 4, it exhibits complex and chaotic behaviour. The equation is: 
+    
+        $$ X_{t+1} = f_1(X_t) = p X_t (1 - X_t) $$
 
-    \paragraph{Bidimensional maps}
+    \item Sine map: a one-dimensional system known for chaotic behaviours only with its parameters between some ranges of values. The parameter $\mu$ is kept between 0 and 2 to show chaotic dynamics. It is non-linear due to the sine function, resulting in piecewise continuous and oscillatory behaviour reminiscent of the sine curve. The equation is: 
+    
+        $$ X_{t+1} = f_1(X_t) = \mu \sin(\pi x_t) $$
 
-    \begin{itemize}
-    \item Arnold’s Cat map
-    \item Hénon map
+    \item Tent map: exhibits chaotic behaviour in one dimension under certain conditions. The parameter $p$ must have a value between 0 and 2 to show interesting dynamics. This map is piecewise linear with a tent-shaped form. The equation is:
+    
+        $$ X_{t+1} = f_1(X_t) = \begin{cases} p X_t & \text{if } X_t < \frac{1}{2} \\ p (1 - X_t) & \text{if } X_t \geq \frac{1}{2} \end{cases} $$
+\end{itemize}
+
+\subsection{Bidimensional maps}
+
+\begin{itemize}
+    \item Arnold’s Cat map:  a two-dimensional chaotic map that operates on the coordinates of a point in a square grid. It has a periodic behaviour that repeats after a certain number of iterations. Despite the periodicity, the map is chaotic due to the dependence on the initial conditions. The equations are:
+    
+        $$\begin{cases}
+            X_{t+1} = f_1(X_t, Y_t) = (2X_t + Y_t) \mod 1 \\
+            Y_{t+1} = f_2(X_t, Y_t) = (X_t + Y_t) \mod 1
+        \end{cases}$$
+
+    \item Hénon map: a two-dimensional, non-linear, and dissipative system. The variables $X$ and $Y$ represent a point in two-dimensional space at time $t$; $a$ and $b$ are parameters that influence the map behaviour. The equations are:
+    
+        $$\begin{cases}
+            X_{t+1} = f_1(X_t, Y_t) = 1 - a X_t^2 + Y_t \\
+            Y_{t+1} = f_2(X_t, Y_t) = b X_t
+        \end{cases}$$
+
     \item Standard map
-    \end{itemize}
+\end{itemize}
 
-\subsubsection{2.1.1.2 Continuous systems}
+\subsection{Tridimensional systems}
 
-    \paragraph{Tridimensional systems}
-
-    \begin{itemize}
+\begin{itemize}
     \item Chen system
-    \item Lorenz system
+    \item Lorenz equation: describes the rate of change of three quantities concerning time. These are: $x$, proportional to the rate of convection; $y$, horizontal temperature variation; and $z$, vertical temperature variation. All the other parameters are constants. The system stands as a highly examined instance of chaos for its deterministic and non-linear dynamic equations. The equations are:
+        
+        $$\begin{cases}
+            \frac{dx}{dt} = \sigma (y - x) \\
+            \frac{dy}{dt} = x (\rho - z) - y \\
+            \frac{dz}{dt} = xy - \beta z
+        \end{cases}$$
+
     \item Rössler system
-    \end{itemize}
+\end{itemize}
 
 \section{Attacks}
 

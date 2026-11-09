@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  9 NOV 2026 12:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  9 NOV 2026 19:56
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1056,7 +1056,7 @@ Chapter 1.
 
 
 ]
-<./img/../img/links_img.png, id=118, 422.7795pt x 265.59225pt>
+<./img/../img/links_img.png, id=124, 422.7795pt x 265.59225pt>
 File: ./img/../img/links_img.png Graphic file (type png)
 <use ./img/../img/links_img.png>
 Package pdftex.def Info: ./img/../img/links_img.png  used on input line 30.
@@ -1066,17 +1066,17 @@ Package pdftex.def Info: ./img/../img/links_img.png  used on input line 30.
 
  (chapters/chapter2.tex
 Chapter 2.
-) [5
+[5
 
 
 
 
-]
+] [6{C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}]) [7{C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
 \openout2 = `chapters/chapter3.aux'.
 
  (chapters/chapter3.tex
 Chapter 3.
-) [6
+) [8
 
 
 
@@ -1086,7 +1086,7 @@ Chapter 3.
 
  (chapters/chapter4.tex
 Chapter 4.
-) [7
+) [9
 
 
 
@@ -1096,7 +1096,7 @@ Chapter 4.
 
  (chapters/chapter5.tex
 Chapter 5.
-) [8
+) [10
 
 
 
@@ -1106,7 +1106,7 @@ Chapter 5.
 
  (chapters/chapter6.tex
 Chapter 6.
-) [9
+) [11
 
 
 
@@ -1116,7 +1116,7 @@ Chapter 6.
 
  (chapters/chapter7.tex
 Chapter 7.
-) [10
+) [12
 
 
 
@@ -1128,17 +1128,17 @@ L3 programming layer <2025-12-24>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 15378 strings out of 467871
- 258244 string characters out of 5418376
- 705841 words of memory out of 5000000
- 43762 multiletter control sequences out of 15000+600000
- 705574 words of font info for 158 fonts, out of 8000000 for 9000
+ 15409 strings out of 467871
+ 258618 string characters out of 5418376
+ 705843 words of memory out of 5000000
+ 43771 multiletter control sequences out of 15000+600000
+ 712212 words of font info for 168 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,13n,131p,1072b,553s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss17.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb>
-Output written on main.pdf (14 pages, 270528 bytes).
+ 84i,13n,131p,1072b,560s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss17.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb>
+Output written on main.pdf (16 pages, 328837 bytes).
 PDF statistics:
- 335 PDF objects out of 1000 (max. 8388607)
+ 385 PDF objects out of 1000 (max. 8388607)
  61 named destinations out of 1000 (max. 500000)
- 49483 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 53603 words of extra memory for PDF output out of 61914 (max. 10000000)
 
