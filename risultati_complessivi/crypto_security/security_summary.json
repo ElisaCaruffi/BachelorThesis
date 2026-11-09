@@ -1,11 +1,11 @@
 {
     "plaintext_sensitivity": {
-        "npcr_mean": 0.38910505836575876,
-        "uaci_mean": 0.1275463506579399
+        "npcr_mean": 99.56153100775194,
+        "uaci_mean": 33.451379388964895
     },
     "key_sensitivity": {
-        "npcr_mean": 99.67655642023347,
-        "uaci_mean": 33.49162661173419
+        "npcr_mean": 99.63178294573645,
+        "uaci_mean": 33.397172822617414
     },
     "sac_sbox": {
         "Logistic": 0.493896484375,
@@ -21,44 +21,44 @@
     },
     "entropy": {
         "Logistic": {
-            "plaintext": 5.880392822263187,
-            "ciphertext": 7.956365774010646
+            "plaintext": 5.886853815122068,
+            "ciphertext": 7.949308064912561
         },
         "Tent": {
-            "plaintext": 5.880392822263187,
-            "ciphertext": 7.959815443277369
+            "plaintext": 5.886853815122068,
+            "ciphertext": 7.949254941214583
         },
         "Chebyshev": {
-            "plaintext": 5.880392822263187,
-            "ciphertext": 7.958218715131229
+            "plaintext": 5.886853815122068,
+            "ciphertext": 7.956173756077857
         },
         "Sine": {
-            "plaintext": 5.880392822263187,
-            "ciphertext": 7.953004020040217
+            "plaintext": 5.886853815122068,
+            "ciphertext": 7.948246534213885
         },
         "ArnoldCat": {
-            "plaintext": 5.880392822263187,
-            "ciphertext": 7.9594686544727775
+            "plaintext": 5.886853815122068,
+            "ciphertext": 7.9600171282094445
         },
         "Standard": {
-            "plaintext": 5.880392822263187,
-            "ciphertext": 7.946271461744944
+            "plaintext": 5.886853815122068,
+            "ciphertext": 7.952157190281666
         },
         "Henon": {
-            "plaintext": 5.880392822263187,
-            "ciphertext": 7.957857552014895
+            "plaintext": 5.886853815122068,
+            "ciphertext": 7.960391101299375
         },
         "Lorenz": {
-            "plaintext": 5.880392822263187,
-            "ciphertext": 7.955327483923552
+            "plaintext": 5.886853815122068,
+            "ciphertext": 7.949583071708467
         },
         "Chen": {
-            "plaintext": 5.880392822263187,
-            "ciphertext": 7.948865816081651
+            "plaintext": 5.886853815122068,
+            "ciphertext": 7.952359080439641
         },
         "Rossler": {
-            "plaintext": 5.880392822263187,
-            "ciphertext": 7.952789263317751
+            "plaintext": 5.886853815122068,
+            "ciphertext": 7.950108789363002
         }
     }
 }

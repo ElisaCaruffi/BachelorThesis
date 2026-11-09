@@ -1,6 +1,7 @@
+import os
 import numpy
 
-# S-Box Rijndael
+# S-Box Rijndael (o caotica personalizzata)
 s_box = (
     0x63, 0x7C, 0x77, 0x7B, 0xF2, 0x6B, 0x6F, 0xC5, 0x30, 0x01, 0x67, 0x2B, 0xFE, 0xD7, 0xAB, 0x76,
     0xCA, 0x82, 0xC9, 0x7D, 0xFA, 0x59, 0x47, 0xF0, 0xAD, 0xD4, 0xA2, 0xAF, 0x9C, 0xA4, 0x72, 0xC0,
@@ -20,7 +21,7 @@ s_box = (
     0x8C, 0xA1, 0x89, 0x0D, 0xBF, 0xE6, 0x42, 0x68, 0x41, 0x99, 0x2D, 0x0F, 0xB0, 0x54, 0xBB, 0x16,
 )
 
-# Costanti di Round (Rcon) per eliminare simmetrie tra round
+# Costanti di Round (Rcon)
 k_round = (
     0x00, 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40,
     0x80, 0x1B, 0x36, 0x6C, 0xD8, 0xAB, 0x4D, 0x9A,
@@ -28,36 +29,30 @@ k_round = (
     0xD4, 0xB3, 0x7D, 0xFA, 0xEF, 0xC5, 0x91, 0x39,
 )
 
-# Moltiplicazione per 2 in GF(2^8) con riduzione modulo x^8 + x^4 + x^3 + x + 1
+# Moltiplicazione per 2 in GF(2^8)
 xtime = lambda a: (((a << 1) ^ 0x1B) & 0xFF) if (a & 0x80) else (a << 1)
 
-# Converte un blocco da 16 byte in matrice 4x4
 def bytes_matrix(text):
     return [list(text[i:i + 4]) for i in range(0, len(text), 4)]
 
-# Converte una matrice 4x4 in blocco da 16 byte
 def matrix_bytes(matrix):
     return bytes(sum(matrix, []))
 
-# Shift circolare delle righe verso sx
 def shift_rows(s):
     s[0][1], s[1][1], s[2][1], s[3][1] = s[1][1], s[2][1], s[3][1], s[0][1]
     s[0][2], s[1][2], s[2][2], s[3][2] = s[2][2], s[3][2], s[0][2], s[1][2]
     s[0][3], s[1][3], s[2][3], s[3][3] = s[3][3], s[0][3], s[1][3], s[2][3]
 
-# Shift circolare inverso verso dx
 def inv_shift_rows(s):
     s[0][1], s[1][1], s[2][1], s[3][1] = s[3][1], s[0][1], s[1][1], s[2][1]
     s[0][2], s[1][2], s[2][2], s[3][2] = s[2][2], s[3][2], s[0][2], s[1][2]
     s[0][3], s[1][3], s[2][3], s[3][3] = s[1][3], s[2][3], s[3][3], s[0][3]
 
-# XOR bit a bit tra state e subkey di round
 def add_round_key(s, k):
     for i in range(4):
         for j in range(4):
             s[i][j] ^= k[i][j]
 
-# Trasformazione MixColumns su una singola colonna
 def mix_single_column(a):
     t = a[0] ^ a[1] ^ a[2] ^ a[3]
     u = a[0]
@@ -66,12 +61,10 @@ def mix_single_column(a):
     a[2] ^= t ^ xtime(a[2] ^ a[3])
     a[3] ^= t ^ xtime(a[3] ^ u)
 
-# Diffusione lineare sull'intera matrice 4x4
 def mix_columns(s):
     for i in range(4):
         mix_single_column(s[i])
 
-# MixColumns inversa per decifratura
 def inv_mix_columns(s):
     for i in range(4):
         u = xtime(xtime(s[i][0] ^ s[i][2]))
@@ -82,36 +75,31 @@ def inv_mix_columns(s):
         s[i][3] ^= v
     mix_columns(s)
 
-# AES-128 con S-Box caotica dinamica
 class AES:
     def __init__(self, master_key: bytes, custom_sbox: list = None):
         assert len(master_key) == 16, "La master key deve essere di 16 byte."        
-        # c'è allora usa l'S-Box caotica passata come argomento, altrimenti quella di default
         if custom_sbox is not None:
             assert len(custom_sbox) == 256, "L'S-Box deve avere 256 elementi."
             self.s_box = list(custom_sbox)
         else:
             self.s_box = list(s_box)
-        # Calcolo inv S-Box
+            
         self.inv_s_box = [0] * 256
         for i, val in enumerate(self.s_box):
             self.inv_s_box[val] = i
         self.n_rounds = 10
         self._key_matrices = self._expand_key(master_key)
 
-    # Sostituzione non lineare tramite S-Box
     def _sub_bytes(self, s):
         for i in range(4):
             for j in range(4):
                 s[i][j] = self.s_box[s[i][j]]
 
-    # Sostituzione inversa
     def _inv_sub_bytes(self, s):
         for i in range(4):
             for j in range(4):
                 s[i][j] = self.inv_s_box[s[i][j]]
 
-    # Derivazione delle 11 subkey di round
     def _expand_key(self, master_key):
         key_columns = bytes_matrix(master_key)
         iteration_size = 4
@@ -119,94 +107,120 @@ class AES:
         while len(key_columns) < (self.n_rounds + 1) * 4:
             word = list(key_columns[-1])
             if len(key_columns) % iteration_size == 0:
-                word.append(word.pop(0))                   # RotWord
+                word.append(word.pop(0))                # RotWord
                 word = [self.s_box[b] for b in word]       # SubWord
-                word[0] ^= k_round[i]                      # XOR Rcon
+                word[0] ^= k_round[i]                     # XOR Rcon
                 i += 1
             word = [a ^ b for a, b in zip(word, key_columns[-iteration_size])]
             key_columns.append(word)
         return [key_columns[4 * idx : 4 * (idx + 1)] for idx in range(len(key_columns) // 4)]
 
-    # Cifra un blocco singolo da 16 byte
     def encrypt_block(self, plaintext: bytes) -> bytes:
         assert len(plaintext) == 16
         plain_state = bytes_matrix(plaintext)        
-        # Round 0
         add_round_key(plain_state, self._key_matrices[0])        
-        # Round 1 - 9
         for r in range(1, self.n_rounds):
             self._sub_bytes(plain_state)
             shift_rows(plain_state)
             mix_columns(plain_state)
             add_round_key(plain_state, self._key_matrices[r])            
-        # Round 10
         self._sub_bytes(plain_state)
         shift_rows(plain_state)
         add_round_key(plain_state, self._key_matrices[-1])
         return matrix_bytes(plain_state)
 
-    # Decifra un blocco singolo da 16 byte
     def decrypt_block(self, ciphertext: bytes) -> bytes:
         assert len(ciphertext) == 16
         cipher_state = bytes_matrix(ciphertext)        
-        # Inversione Round 10
         add_round_key(cipher_state, self._key_matrices[-1])
         inv_shift_rows(cipher_state)
         self._inv_sub_bytes(cipher_state)        
-        # Inversione Round 9 - 1
         for r in range(self.n_rounds - 1, 0, -1):
             add_round_key(cipher_state, self._key_matrices[r])
             inv_mix_columns(cipher_state)
             inv_shift_rows(cipher_state)
             self._inv_sub_bytes(cipher_state)            
-        # Inversione Round 0
         add_round_key(cipher_state, self._key_matrices[0])
         return matrix_bytes(cipher_state)
 
-    # Cifra una matrice
+    def encrypt_cfb(self, plaintext: bytes, iv: bytes) -> bytes:
+        """Cifra i byte in modalità CFB usando solo encrypt_block."""
+        assert len(iv) == 16, "L'IV deve essere di 16 byte."
+        ciphertext = bytearray(len(plaintext))
+        feedback = bytearray(iv)
+        block_size = 16
+        
+        for i in range(0, len(plaintext), block_size):
+            chunk = plaintext[i:i + block_size]
+            encrypted_feedback = self.encrypt_block(bytes(feedback))
+            cipher_chunk = bytes(b ^ encrypted_feedback[idx] for idx, b in enumerate(chunk))
+            ciphertext[i:i + len(chunk)] = cipher_chunk
+            feedback = bytearray(cipher_chunk + feedback[len(cipher_chunk):])
+            
+        return bytes(ciphertext)
+
+    def decrypt_cfb(self, ciphertext: bytes, iv: bytes) -> bytes:
+        """Decifra i byte in modalità CFB usando solo encrypt_block."""
+        assert len(iv) == 16, "L'IV deve essere di 16 byte."
+        plaintext = bytearray(len(ciphertext))
+        feedback = bytearray(iv)
+        block_size = 16
+        
+        for i in range(0, len(ciphertext), block_size):
+            chunk = ciphertext[i:i + block_size]
+            encrypted_feedback = self.encrypt_block(bytes(feedback))
+            plain_chunk = bytes(b ^ encrypted_feedback[idx] for idx, b in enumerate(chunk))
+            plaintext[i:i + len(chunk)] = plain_chunk
+            feedback = bytearray(chunk + feedback[len(chunk):])
+            
+        return bytes(plaintext)
+
     def encrypt_image(self, img_array: numpy.ndarray) -> tuple[numpy.ndarray, tuple]:
+        """Cifra un'immagine NumPy in modalità CFB generando un IV casuale."""
         flat = img_array.flatten()
         raw = flat.tobytes()
         orig_shape = img_array.shape        
-        # gestione padding
+        
+        # Genera un IV casuale di 16 byte
+        iv = os.urandom(16)
+        
+        # Padding PKCS#7 o padding standard a zeri/byte di lunghezza
         pad_len = 16 - (len(raw) % 16)
         padded_raw = raw + bytes([pad_len] * pad_len)        
-        out = bytearray(len(padded_raw))
-        for idx in range(0, len(padded_raw), 16):
-            out[idx : idx + 16] = self.encrypt_block(padded_raw[idx : idx + 16])            
-        cipher_array = numpy.frombuffer(out, dtype=numpy.uint8)
+        
+        # Cifratura in CFB
+        encrypted_bytes = self.encrypt_cfb(padded_raw, iv)
+        
+        # Prepariamo l'array finale salvando l'IV in testa (16 byte + dati cifrati)
+        full_payload = iv + encrypted_bytes
+        cipher_array = numpy.frombuffer(full_payload, dtype=numpy.uint8)
+        
         self._last_shape = orig_shape
         return cipher_array, orig_shape
 
-    # decifra
     def decrypt_image(self, cipher_array: numpy.ndarray, original_shape: tuple = None) -> numpy.ndarray:
-        flat = cipher_array.flatten()
-        assert len(flat) % 16 == 0, "I byte cifrati devono essere multipli di 16."        
+        """Decifra un'immagine cifrata in CFB estraendo l'IV dalla testa dell'array."""
+        raw_payload = cipher_array.flatten().tobytes()
+        
+        # Estrai l'IV (primi 16 byte) e il ciphertext vero e proprio
+        iv = raw_payload[:16]
+        ciphertext = raw_payload[16:]
+        
+        assert len(ciphertext) % 16 == 0, "I byte cifrati devono essere multipli di 16."        
         shape_to_restore = original_shape if original_shape is not None else getattr(self, "_last_shape", None)        
-        out = bytearray(len(flat))
-        raw = flat.tobytes()
-        for idx in range(0, len(raw), 16):
-            out[idx : idx + 16] = self.decrypt_block(raw[idx : idx + 16]) 
+        
+        # Decifratura in CFB
+        out = bytearray(self.decrypt_cfb(ciphertext, iv))
+        
         if shape_to_restore is not None:
             expected_bytes = int(numpy.prod(shape_to_restore))
             valid_bytes = out[:expected_bytes]
             return numpy.frombuffer(valid_bytes, dtype=numpy.uint8).reshape(shape_to_restore)        
-        # gestione padding
+        
+        # Gestione del padding se non viene passata la shape
         pad_len = out[-1]
         if 1 <= pad_len <= 16:
             valid_bytes = out[:-pad_len]
         else:
             valid_bytes = out
         return numpy.frombuffer(valid_bytes, dtype=numpy.uint8)
-
-
-"""
-fonti:
-sostituzione dinamica della S-Box tramite mappe caotiche
-    G. Chen, Y. Mao, C. K. Chui, "A symmetric image encryption scheme based on 3D chaotic cat maps"
-    A. Belazi, A. A. Abd El-Latif, S. Belghith, "A novel image encryption scheme based on substitution-permutation network and chaos"
-    I. Hussain et al., "An efficient method for designing secure S-boxes based on chaotic maps" --
-architettura confusione-diffusione (Shannon)
-    C. E. Shannon, "Communication Theory of Secrecy Systems"
-    J. Fridrich, "Symmetric ciphers based on two-dimensional chaotic maps" --
-"""
