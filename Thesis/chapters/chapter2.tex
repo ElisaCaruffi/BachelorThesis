@@ -68,7 +68,14 @@ Continuous chaotic systems employ distinct features such as displaying intricate
 \subsection{Tridimensional systems}
 
 \begin{itemize}
-    \item Chen system
+    \item Chen system: a chaotic system that exhibits rich and dynamic behavior despite its relatively simple structure. The parameters $a$, $b$, and $c$ give structure to the system’s behavior: changing their values can lead to diverse dynamics. The equations are:
+    
+        $$\begin{cases}
+            \frac{dx}{dt} = a (y - x) \\
+            \frac{dy}{dt} = (c - a) x - x z + c y \\
+            \frac{dz}{dt} = xy - b z
+        \end{cases}$$    
+
     \item Lorenz equation: describes the rate of change of three quantities concerning time. These are: $x$, proportional to the rate of convection; $y$, horizontal temperature variation; and $z$, vertical temperature variation. All the other parameters are constants. The system stands as a highly examined instance of chaos for its deterministic and non-linear dynamic equations. The equations are:
         
         $$\begin{cases}
@@ -77,7 +84,13 @@ Continuous chaotic systems employ distinct features such as displaying intricate
             \frac{dz}{dt} = xy - \beta z
         \end{cases}$$
 
-    \item Rössler system
+    \item Rössler system: initially devised as a mathematical model for chemical reactions and known for its spiral nature. The equations are:
+    
+        $$\begin{cases}
+            \frac{dx}{dt} = -(y + z) \\
+            \frac{dy}{dt} = x + a y \\
+            \frac{dz}{dt} = b + z (x - c)
+        \end{cases}$$
 \end{itemize}
 
 \section{Attacks}
