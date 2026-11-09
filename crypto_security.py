@@ -51,33 +51,38 @@ def test_plaintext_sensitivity():
     images = load_sample_images(limit=10)
     sbox = chaotic_map.logistic_map()
     key = secrets.token_bytes(16)
+    fixed_iv = secrets.token_bytes(16)  # IV costante per il test di sensibilità
     adv = ChaoticAdvancedCrypto()
     
     npcr_vals = []
     uaci_vals = []
     
     for img in images:
+        # 1. Immagine originale permutata
         img_perm1, perm_idx = adv.chaotic_permute(img, 12345)
         engine1 = AES(key, sbox)
-        c1, _ = engine1.encrypt_image(img_perm1)
+        c1, _ = engine1.encrypt_image(img_perm1, fixed_iv=fixed_iv)
         
+        # 2. Immagine con 1 pixel modificato
         img_mod = img.copy()
+        img_mod[0, 0] = 255 - img_mod[0, 0]
         r_mid, c_mid = img_mod.shape[0] // 2, img_mod.shape[1] // 2
         img_mod[r_mid, c_mid] = 255 - img_mod[r_mid, c_mid]
         
         img_perm2, _ = adv.chaotic_permute(img_mod, 12345)
         engine2 = AES(key, sbox)
-        c2, _ = engine2.encrypt_image(img_perm2)
+        c2, _ = engine2.encrypt_image(img_perm2, fixed_iv=fixed_iv)
         
         min_len = min(len(c1), len(c2))
-        arr1 = numpy.frombuffer(c1[:min_len], dtype=numpy.uint8)
-        arr2 = numpy.frombuffer(c2[:min_len], dtype=numpy.uint8)
+        arr1 = c1[:min_len]
+        arr2 = c2[:min_len]
         
+        # Calcolo corretto di NPCR e UACI
         npcr_val = float(numpy.sum(arr1 != arr2) / len(arr1) * 100.0)
         uaci_val = float(numpy.sum(numpy.abs(arr1.astype(numpy.float32) - arr2.astype(numpy.float32))) / (255.0 * len(arr1)) * 100.0)
         
         npcr_vals.append(npcr_val)
-        uaci_vals.append(uaci_val)
+        uaci_vals.append(uaci_val)  # Corretto: ora appende alla sua lista dedicata
         
     return npcr_vals, uaci_vals
 

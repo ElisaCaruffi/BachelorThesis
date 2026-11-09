@@ -175,23 +175,19 @@ class AES:
             
         return bytes(plaintext)
 
-    def encrypt_image(self, img_array: numpy.ndarray) -> tuple[numpy.ndarray, tuple]:
-        """Cifra un'immagine NumPy in modalità CFB generando un IV casuale."""
+    def encrypt_image(self, img_array: numpy.ndarray, fixed_iv: bytes = None) -> tuple[numpy.ndarray, tuple]:
+        """Cifra un'immagine NumPy in modalità CFB. Se fixed_iv è fornito, lo usa."""
         flat = img_array.flatten()
         raw = flat.tobytes()
         orig_shape = img_array.shape        
         
-        # Genera un IV casuale di 16 byte
-        iv = os.urandom(16)
+        # Usa l'IV fisso se passato (per i test), altrimenti genera un IV casuale
+        iv = fixed_iv if fixed_iv is not None else os.urandom(16)
         
-        # Padding PKCS#7 o padding standard a zeri/byte di lunghezza
         pad_len = 16 - (len(raw) % 16)
         padded_raw = raw + bytes([pad_len] * pad_len)        
         
-        # Cifratura in CFB
         encrypted_bytes = self.encrypt_cfb(padded_raw, iv)
-        
-        # Prepariamo l'array finale salvando l'IV in testa (16 byte + dati cifrati)
         full_payload = iv + encrypted_bytes
         cipher_array = numpy.frombuffer(full_payload, dtype=numpy.uint8)
         
