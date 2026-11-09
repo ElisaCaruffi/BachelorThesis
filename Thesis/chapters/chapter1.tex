@@ -37,16 +37,23 @@ Each of these requires a different level of security to operate securely. The ki
     \begin{itemize}
     \item LEO (Low Earth Orbit) satellites are closer to the Earth since they are positioned at an altitude of less than 1000 kms covering a large area of the Earth. They have lower latency and less coverage. Used for high-resolution Earth observations, remote sensing, communication systems, and scientific research due to the rapidity of data transmission;
     \item MEO (Medium Earth Orbit) satellites are situated between 5000 and 20000 kms from the ground. They are mostly used for positioning services, such as GPS (Global Positioning System) or the European Galileo System;
-    \item GEO (Geostationary Equatorial Orbit) satellites reach an altitude of 36000 kms and remain placed in a position related to a determined surface of the Earth. Usefull for large-scale and long-term observations, they also contribute to TV and radio broadcast stations, weather forecasting, and collecting data for geological science. Also they permit the communication with other orbiting objects.
+    \item GEO (Geostationary Equatorial Orbit) satellites reach an altitude of 36000 kms and remain placed in a position related to a determined surface of the Earth. Useful for large-scale and long-term observations, they also contribute to TV and radio broadcast stations, weather forecasting, and collecting data for geological science. Also, they permit communication with other orbiting objects.
     \end{itemize}
 
 In space, satellites are exposed to intense radiation that can cause several damages to on-board systems: these events are known as SEU (Single Event Upsets). In a cryptographic context, a single bit error, both on-board and during transmission, can propagate and corrupt the entirety of the cipher data. Therefore, images that travel from satellite to ground are transmitted through wireless channels which are always exposed to interference, packet loss, and physical disturbance: this channel is noisy and imperfect.
 
 During the transmission of the images, noise disturbance damages the cipher images: if the image receives alterations due to noise, the receiver could risk not being able to decipher it correctly, unless the system is resilient enough to bypass it. So, to avoid losing entire block data, it’s important to analyse robust algorithms or pipelines that can guarantee the conservation of most of the original data despite data loss.
 
-
+ 
 \subsection{Goals and thesis structure}
 
-In this thesis, we simulated a communication channel regarding LEO satellites: the segment considered is the space segment, specifically an SG (Satellite-to-Ground) link. We took advantage of two types of datasets: SSDD (SAR Ship Detection Dataset) and Sentinel-2, to have both SAR and optic sensors.
-The primary objective of this thesis is to design and optimize a cryptographic and defensive system in the scenario of image transmissions.
+In this thesis, we simulated a communication channel regarding LEO satellites: the segment considered is the space one. Implementing an SG (Satellite-to-Ground) link, we took advantage of two types of datasets: SSDD (SAR Ship Detection Dataset) and Sentinel-2 (Copernicus), to have images from both:
 
+    \begin{itemize}
+    \item SAR (Synthetic Aperture Radar) sensors work using the microwave bands; they simulate an antenna through the movement of the satellite;
+    \item optic sensors take advantage of the light reflected from Earth. Not available during the night since there is no visible light.
+    \end{itemize}
+
+The primary objective of this thesis is to design and optimize a cryptographic and defensive system in the scenario of image transmissions: combining the chaotic-injected AES with other defensive measures, we were able to create two blockchain procedures that process images from the dataset. In the end, we had a chance to observe the differences, limits, and capabilities of each chain. With the use of the different chaotic maps implemented, it was possible to understand the performance of each one and make a comparison.
+
+The topics of this thesis were divided amongst all the chapters in the following way: in Chapter 2, it is described how chaotic cryptography works compared to traditional cryptography, the fundamentals it is based on, and how the noise attacks work; in Chapter 3, it is described how every step of the blockchain works in detail, starting from all the elements og the cryptographic system all the way to the recovery of the images; in Chapter 4, we show the security and the cryptographic properties of the system implemented and how they work; in Chapter 5, we see how each blockchain impacts the recovered image at the end and during the cipher phase; in Chapter 6, we analyse the limits of our defence system and the computation complexity of each phase of the chain; in Chapter 7, we discuss the conclusion we were able to obtain with this project.
