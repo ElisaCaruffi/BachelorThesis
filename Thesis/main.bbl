@@ -73,6 +73,70 @@
       \verb https://arxiv.org/abs/2410.21177
       \endverb
     \endentry
+    \entry{sar_and_optic}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=3a8b82af134fb6bdaae57d392d6ae5cb}{%
+           family={{Off-Nadir}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{fullhash}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{fullhashraw}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{bibnamehash}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{authorbibnamehash}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{authornamehash}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{authorfullhash}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{authorfullhashraw}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{SAR vs Optical: When to Use Which}
+      \field{urlday}{7}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://offnadir-delta.com/blog/sar-vs-optical-when-to-use-which
+      \endverb
+      \verb{url}
+      \verb https://offnadir-delta.com/blog/sar-vs-optical-when-to-use-which
+      \endverb
+    \endentry
+    \entry{course_book}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=0599c551bf066f66e0e9c44815384cb4}{%
+           family={Stallings},
+           familyi={S\bibinitperiod},
+           given={William},
+           giveni={W\bibinitperiod}}}%
+        {{hash=799a1a1bd63edd9a4cbd81f42cedda25}{%
+           family={Brown},
+           familyi={B\bibinitperiod},
+           given={Lawrie},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Pearson Education}%
+      }
+      \strng{namehash}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{fullhash}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{fullhashraw}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{bibnamehash}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{authorbibnamehash}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{authornamehash}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{authorfullhash}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{authorfullhashraw}{d75106fc6a036d6e44ae165bb1771fa6}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{5th}
+      \field{isbn}{9780138091675}
+      \field{title}{Computer Security: Principles and Practice}
+      \field{year}{2023}
+    \endentry
     \entry{chaotic_aes}{article}{}{}
       \name{author}{7}{}{%
         {{hash=044aa2387565d6d8aec479ba113e242d}{%
@@ -119,8 +183,8 @@
       \strng{authornamehash}{3b1391f2129e2ebe835f78093a41f61a}
       \strng{authorfullhash}{9f4c9a2f6cfaa2ee249a96e0293d3a4b}
       \strng{authorfullhashraw}{9f4c9a2f6cfaa2ee249a96e0293d3a4b}
-      \field{sortinit}{4}
-      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{International Journal of Satellite Communications and Networking}
@@ -139,6 +203,247 @@
       \verb{url}
       \verb https://onlinelibrary.wiley.com/doi/10.1002/sat.70009
       \endverb
+    \endentry
+    \entry{chebyshev}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=5b5dff0221d3863cc7592cd66f93f581}{%
+           family={Geisel},
+           familyi={G\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=525cc630030f4a119c5f6b1e28f7627d}{%
+           family={Fairen},
+           familyi={F\bibinitperiod},
+           given={V.},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{9363a351d414a9565daa4185365211f2}
+      \strng{fullhash}{9363a351d414a9565daa4185365211f2}
+      \strng{fullhashraw}{9363a351d414a9565daa4185365211f2}
+      \strng{bibnamehash}{9363a351d414a9565daa4185365211f2}
+      \strng{authorbibnamehash}{9363a351d414a9565daa4185365211f2}
+      \strng{authornamehash}{9363a351d414a9565daa4185365211f2}
+      \strng{authorfullhash}{9363a351d414a9565daa4185365211f2}
+      \strng{authorfullhashraw}{9363a351d414a9565daa4185365211f2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Statistical properties of fully developed chaotic maps in the form of Chebyshev polynomials are calculated exactly. We derive analytic expressions for characteristic functions, moments, and moment functions and mention a number of other properties. We also determine higher-order moment functions, which are important for a characterization of the non-gaussian processes exhibited by many maps.}
+      \field{issn}{0375-9601}
+      \field{journaltitle}{Physics Letters A}
+      \field{number}{6}
+      \field{title}{Statistical properties of chaos in Chebyshev maps}
+      \field{volume}{105}
+      \field{year}{1984}
+      \field{pages}{263\bibrangedash 266}
+      \range{pages}{4}
+      \verb{doi}
+      \verb https://doi.org/10.1016/0375-9601(84)90993-9
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/0375960184909939
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/0375960184909939
+      \endverb
+    \endentry
+    \entry{logistic}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=46f392962803b157f2a2666260d8c593}{%
+           family={May},
+           familyi={M\bibinitperiod},
+           given={Robert\bibnamedelima M.},
+           giveni={R\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{46f392962803b157f2a2666260d8c593}
+      \strng{fullhash}{46f392962803b157f2a2666260d8c593}
+      \strng{fullhashraw}{46f392962803b157f2a2666260d8c593}
+      \strng{bibnamehash}{46f392962803b157f2a2666260d8c593}
+      \strng{authorbibnamehash}{46f392962803b157f2a2666260d8c593}
+      \strng{authornamehash}{46f392962803b157f2a2666260d8c593}
+      \strng{authorfullhash}{46f392962803b157f2a2666260d8c593}
+      \strng{authorfullhashraw}{46f392962803b157f2a2666260d8c593}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nature}
+      \field{number}{5560}
+      \field{title}{Simple mathematical models with very complicated dynamics}
+      \field{volume}{261}
+      \field{year}{1976}
+      \field{pages}{459\bibrangedash 467}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1038/261459a0
+      \endverb
+    \endentry
+    \entry{sine}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=3bc4686bf9753b6082676f1f3fb8c527}{%
+           family={Lalescu},
+           familyi={L\bibinitperiod},
+           given={Cristian\bibnamedelima Constantin},
+           giveni={C\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \strng{namehash}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{fullhash}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{fullhashraw}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{bibnamehash}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{authorbibnamehash}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{authornamehash}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{authorfullhash}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{authorfullhashraw}{3bc4686bf9753b6082676f1f3fb8c527}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{math.DS}
+      \field{journaltitle}{arXiv preprint arXiv:1011.6552}
+      \field{title}{Patterns in the sine map bifurcation diagram}
+      \field{year}{2010}
+    \endentry
+    \entry{tent}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{hash=3bb138d3ca80efa07baabefc1591e8ea}{%
+           family={Harten},
+           familyi={H\bibinitperiod},
+           given={Marijke},
+           giveni={M\bibinitperiod},
+           prefix={van},
+           prefixi={v\bibinitperiod}}}%
+      }
+      \list{institution}{2}{%
+        {Faculty of Science}%
+        {Engineering, University of Groningen}%
+      }
+      \strng{namehash}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{fullhash}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{fullhashraw}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{bibnamehash}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{authorbibnamehash}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{authornamehash}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{authorfullhash}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{authorfullhashraw}{3bb138d3ca80efa07baabefc1591e8ea}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{The Dynamics of the One-Dimensional Tent Map Family and Quadratic Family}
+      \field{type}{Bachelor's thesis}
+      \field{year}{2018}
+      \verb{urlraw}
+      \verb https://fse.studenttheses.ub.rug.nl/17847/
+      \endverb
+      \verb{url}
+      \verb https://fse.studenttheses.ub.rug.nl/17847/
+      \endverb
+    \endentry
+    \entry{arnold}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=3c90ff8d364a5a582f42a929cef48db3}{%
+           family={Turan},
+           familyi={T\bibinitperiod},
+           given={Mehmet},
+           giveni={M\bibinitperiod}}}%
+        {{hash=da54e864bb63c9539b8666a2e45611be}{%
+           family={Gökçay},
+           familyi={G\bibinitperiod},
+           given={Erhan},
+           giveni={E\bibinitperiod}}}%
+        {{hash=46b190eafd5fd1c4da824a7f984ed92e}{%
+           family={Tora},
+           familyi={T\bibinitperiod},
+           given={Hakan},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{fullhash}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{fullhashraw}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{bibnamehash}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{authorbibnamehash}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{authornamehash}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{authorfullhash}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{authorfullhashraw}{334936d47b694a96b4b37f9b5b9ff312}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Multimedia Tools and Applications}
+      \field{title}{An unrestricted Arnold's cat map transformation}
+      \field{volume}{83}
+      \field{year}{2024}
+      \field{pages}{70921\bibrangedash 70935}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1007/s11042-024-18411-9
+      \endverb
+    \endentry
+    \entry{henon_and_standard}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=c6b186cdd6fc661bfb29ebbf3ba8d64b}{%
+           family={Ott},
+           familyi={O\bibinitperiod},
+           given={Edward},
+           giveni={E\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cambridge, UK}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{fullhash}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{fullhashraw}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{bibnamehash}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{authorbibnamehash}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{authornamehash}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{authorfullhash}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{authorfullhashraw}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{isbn}{978-0521811967}
+      \field{title}{Chaos in Dynamical Systems}
+      \field{year}{2002}
+    \endentry
+    \entry{lorenz}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=b3eeab11b971bbf5ed269c4f19465b91}{%
+           family={Lorenz},
+           familyi={L\bibinitperiod},
+           given={Edward\bibnamedelima N.},
+           giveni={E\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Meteorological Society}%
+      }
+      \strng{namehash}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{fullhash}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{fullhashraw}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{bibnamehash}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{authorbibnamehash}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{authornamehash}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{authorfullhash}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{authorfullhashraw}{b3eeab11b971bbf5ed269c4f19465b91}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the Atmospheric Sciences}
+      \field{number}{2}
+      \field{title}{Deterministic Nonperiodic Flow}
+      \field{volume}{20}
+      \field{year}{1963}
+      \field{pages}{130\bibrangedash 141}
+      \range{pages}{12}
     \endentry
   \enddatalist
 \endrefsection

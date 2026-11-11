@@ -4,7 +4,7 @@ We are now going to describe the differences between the chaotic cryptography we
 
 \section{Chaotic vs traditional cryptography}
 
-Needing to encrypt images means that there’s a process that is needed to convert the two-dimensional image into a one-dimensional data stream. After that, we can use text-based encryption: while normally it would be required to obtain the exact same text, when speaking of images, this requirement is not necessary anymore because, even if some of the pixels are different, that doesn’t mean the entire image is drastically degraded. However, the problem in this type of encryption presents mostly when we cipher pixels that have the same plaintext value: the result value of each one of them is determined by the key used, and if a pixel has the same value as another, then their ciphertext is going to be the same.
+As explained in \cite{intro_and_aes}, needing to encrypt images means that there’s a process that is needed to convert the two-dimensional image into a one-dimensional data stream. After that, we can use text-based encryption: while normally it would be required to obtain the exact same text, when speaking of images, this requirement is not necessary anymore because, even if some of the pixels are different, that doesn’t mean the entire image is drastically degraded. However, the problem in this type of encryption presents mostly when we cipher pixels that have the same plaintext value: the result value of each one of them is determined by the key used, and if a pixel has the same value as another, then their ciphertext is going to be the same.
 
 In the design phase of a dedicated encryption algorithm for images, one should consider the different and unique characteristics of images themself:
 
@@ -20,7 +20,7 @@ For this exact reason, in recent years, chaos-based image encryption has been st
 
 \subsection{Traditional vs chaotic-injected AES}
 
-In the context of satellite image transmission, the traditional encryption algorithms used are 3DES, DES, IDEA, and RSA, but AES is the most used one cause of its more secure key size, which is longer compared to 3DES and DES. 
+As described in \cite{course_book}, in the context of satellite image transmission, the traditional encryption algorithms used are 3DES, DES, IDEA, and RSA, but AES is the most used one cause of its more secure key size, which is longer compared to 3DES and DES. 
 
 The traditional AES algorithm represents bytes as elements in a finite field, where operations such as addition and multiplication are different from the arithmetical standard: the addition is performed using XOR, and the multiplication follows the Galois field rules. The algorithm uses blocks of 128 bits that are visualized as a square matrix of bytes; the matrix is then copied into the State array, which is modified at each stage, and at the end copied into the output matrix. Even the key gets copied into a square matrix of bytes and then into an array of key-scheduled words, the W matrix: each word has 4 bytes, for a total of 44 words. The process happens in parallel and only after the stages take place. There are four types of stages, one for permutation and the other for substitution:
 
@@ -42,7 +42,7 @@ The algorithm that expands the key takes its 16 bytes and creates an array of 15
     \label{fig:mia_immagine2}
     \end{figure}
 
-Using traditional AES, we can see that confusion is obtained using non-linear substitution and rigid cycles of SubBytes and ShiftRows; this process guarantees a complex relationship between the key and the ciphertext. Meanwhile, diffusion uses the MixColumns function and cipher block modes.
+As shown in \cite{chaotic_aes}, while using traditional AES, we can see that confusion is obtained using non-linear substitution and rigid cycles of SubBytes and ShiftRows; this process guarantees a complex relationship between the key and the ciphertext. Meanwhile, diffusion uses the MixColumns function and cipher block modes.
 
 In the chaotic-injected AES, the confusion phase is also known as the pixel permutation phase: the pixel’s position is changed, but nothing modifies its values, so that the format obtained is unidentifiable. The diffusion phase is executed with the use of a chaotic map that tightens the security of the encryption process: the pixel values are sequentially modified by the sequence generated from the chaotic system, so that even the slightest change in the pixel is going to affect the major part of the image. Both phases are iteratively performed multiple times until a satisfactory level of security can be achieved.
 
@@ -64,42 +64,61 @@ Continuous chaotic systems employ distinct features such as displaying intricate
 
 \subsection{Monodimensional maps}
 
+To adapt the continuous chaotic sequences for cryptographic purposes, a discretization and rejection sampling mechanism is applied. After a warm-up phase to eliminate transient states, the continuous state variables $x_t$ are scaled by a magnification factor and reduced mod 256. A strict duplicate-rejection check ensures that the resulting S-Box contains a valid, non-repeating permutation of all integers from 0 to 255.
+
 \begin{description}
-    \item [Chebyshev map] - 
-    \item [Logistic map] - A mathematical equation that exhibits chaotic behavior under certain conditions. $X_t$ is a variable in which the parameter $p$ is crucial in determining the behaviour of the chaotic map. The parameter $p$ needs to be between 0 and 4 in order to show some dynamics: when in the range from 3.74 to 4, it exhibits complex and chaotic behaviour. The equation is: 
+    \item [Chebyshev map] - As said in \cite{chebyshev}, the map can be defined as polynomials with the equation:
+        $$ x_{t+1} = T_k(x_t) $$
+        They map the range [-1, 1] into the polynomial itself $k$ times. It can be expressed in a compact way through the trigonometric relationship:
+        $$ T_k(x) = \cos(k \arccos x), \quad \text{for } x \in [-1, 1] $$
+        so that we can compute the $x_t$ orbit in function of $t$ time ad $x_0$ initial condition. Through the linear transformation 
+        $y = \frac{1}{2}(1-x)$
+        we demonstrate that the logistic map, set with its parameter $\mu$ at 4, is topologically conjugate to the Chebyshev map for $k = 2$. The map shows that it has highly ergodic and highly mixing properties when the value of $k$ is at least 2. When $k$ is equal to or greater than 2, the map possesses an invariant density.
     
-        $$ X_{t+1} = f_1(X_t) = p X_t (1 - X_t) $$
+    \item [Logistic map] - The article \cite{logistic} states that the map was originally used to describe the growth of biological populations. The canonical form of the equation we now know:        
+        $$ X_{t+1} = a X_t (1 - X_t) $$        
+        was at the beginning written as        
+        $$ N_{t+1} = N_t(a-bN_t) $$        
+        To have meaning, the variable $X$ should be confined between 0 and 1, while the parameter $a$ is between 1 and 4. In detail, when $a$ is less than 3, the trajectories converge to a stable point of equilibrium; meanwhile, when $a$ is greater than 3, that point becomes unstable, and a bifurcation is created along with cycles of different periods. When $a = 4$, the map shows ergodicity and unpredictability.
 
-    \item [Sine map] - A one-dimensional system known for chaotic behaviours only with its parameters between some ranges of values. The parameter $\mu$ is kept between 0 and 2 to show chaotic dynamics. It is non-linear due to the sine function, resulting in piecewise continuous and oscillatory behaviour reminiscent of the sine curve. The equation is: 
-    
-        $$ X_{t+1} = f_1(X_t) = \mu \sin(\pi x_t) $$
+    \item [Sine map] - It's stated in \cite{sine} that this map is a one-dimensional system known for chaotic behaviours. It is defined by the equation:         
+        $$ X_{t+1} = \frac{\mu}{4} \sin(\pi x_t) $$
+        where $\mu$ controls the non-linear oscillation of the system, achieving full chaotic mixing when set to 4.
 
-    \item [Tent map] - Exhibits chaotic behaviour in one dimension under certain conditions. The parameter $p$ must have a value between 0 and 2 to show interesting dynamics. This map is piecewise linear with a tent-shaped form. The equation is:
-    
-        $$ X_{t+1} = f_1(X_t) = \begin{cases} p X_t & \text{if } X_t < \frac{1}{2} \\ p (1 - X_t) & \text{if } X_t \geq \frac{1}{2} \end{cases} $$
+    \item [Tent map] - As shown in \cite{tent}, the map is defined in some points as a function of a parameter c greater than 0, with the equation:
+        $$ X_c(x) = \begin{cases} c x & \text{if } 0 \leq x < \frac{1}{2} \\ c (1 - x) & \text{if } \frac{1}{2} \leq x \leq 1 \end{cases} $$
+        The graph assumes a symmetric tent form. When $c$ is greater than 1, the map shows chaotic behaviour: there is major sensitivity to the initial conditions. The map is chaotic on the set $\Lambda_T$, which is Cantor’s set. There exists a topological conjugacy for which the tent map in $c = 2$ equals the logistic map with the function 
+        $$ k(x) = \frac{2}{\pi} \arcsin(\sqrt{x}) \quad \text{for } \mu = 4 $$
 \end{description}
 
 \subsection{Bidimensional maps}
 
+In the two-dimensional maps, the continuous phase space coordinates are mapped onto a discrete coordinate grid or quantized into integer values. For instance, Arnold's Cat Map leverages integer modular arithmetic over discrete rings to perform bijective pixel scrambling, ensuring exact reversibility during decryption while preserving spatial diffusion.
+
 \begin{description}
-    \item [Arnold’s Cat map] - A two-dimensional chaotic map that operates on the coordinates of a point in a square grid. It has a periodic behaviour that repeats after a certain number of iterations. Despite the periodicity, the map is chaotic due to the dependence on the initial conditions. The equations are:
-    
+    \item [Arnold’s Cat map] - The article \cite{arnold} describes the map as a two-dimensional chaotic map that operates on the coordinates of a point in a square grid. It has a periodic behaviour that repeats after a certain number of iterations. Despite the periodicity, the map is chaotic due to the dependence on the initial conditions. The equations are:
         $$\begin{cases}
-            X_{t+1} = f_1(X_t, Y_t) = (2X_t + Y_t) \mod 1 \\
-            Y_{t+1} = f_2(X_t, Y_t) = (X_t + Y_t) \mod 1
+            X_{t+1} = (2X_t + Y_t) \mod 1 \\
+            Y_{t+1} = (X_t + Y_t) \mod 1
         \end{cases}$$
+        In practical image encryption implementations, this transformation is mapped into integer modular arithmetic using unimodular transformation matrices to ensure bijectivity and exact reversibility during the decryption phase.
 
-    \item [Hénon map] - A two-dimensional, non-linear, and dissipative system. The variables $X$ and $Y$ represent a point in two-dimensional space at time $t$; $a$ and $b$ are parameters that influence the map behaviour. The equations are:
-    
+    \item [Hénon map] - As discussed in the article \cite{henon_and_standard}, the map can be defined as: 
         $$\begin{cases}
-            X_{t+1} = f_1(X_t, Y_t) = 1 - a X_t^2 + Y_t \\
-            Y_{t+1} = f_2(X_t, Y_t) = b X_t
+            x^1_{n+1} = A-(x^1_n)^2+Bx^2_n \\ x^2_{n+1} = x^1_n
         \end{cases}$$
+        $A$ and $B$ are usually equal to 1.4 and 0.3. The map has a detailed geometric structure. It is sensitive to initial conditions and, with the passing of time, it’s impossible to predict in chaotic systems.
 
-    \item [Standard map] - 
+    \item [Standard map] - In the same article \cite{henon_and_standard}, we read that the standard map is a conservative system, while the Hénon one isn’t: it preserves the area and describes the motion of objects subject to perturbation in time. In space, the variables $P$ and $X$ evolve through the system 
+        $$\begin{cases}
+            P_{t+1} = (P_t+K \sin(X_t)) \mod 2\pi \\ X_{t+1} = (X_t + P_{t+1}) \mod 2\pi
+        \end{cases}$$
+        $K$ controls the intensity of the nonlinearity: if it’s 0, the system forms regular curves. When it reaches 3.5, the system enters a state of global chaos.
 \end{description}
 
 \subsection{Tridimensional systems}
+
+To model continuous chaotic dynamics in three-dimensional phase space, tridimensional non-linear flow systems are integrated using numerical methods such as the RK4 algorithm with a fixed time step $dt$. After discarding a transient warm-up phase to ensure trajectories have reached their asymptotic regime, the continuous state coordinates are sampled and scaled to generate pseudo-random integer values, ensuring a uniform distribution across the 8-bit S-Box range.
 
 \begin{description}
     \item [Chen system] - A chaotic system that exhibits rich and dynamic behavior despite its relatively simple structure. The parameters $a$, $b$, and $c$ give structure to the system’s behavior: changing their values can lead to diverse dynamics. The equations are:
@@ -110,13 +129,13 @@ Continuous chaotic systems employ distinct features such as displaying intricate
             \frac{dz}{dt} = xy - b z
         \end{cases}$$    
 
-    \item [Lorenz equation] - Describes the rate of change of three quantities concerning time. These are: $x$, proportional to the rate of convection; $y$, horizontal temperature variation; and $z$, vertical temperature variation. All the other parameters are constants. The system stands as a highly examined instance of chaos for its deterministic and non-linear dynamic equations. The equations are:
-        
+    \item [Lorenz system] - As the article \cite{lorenz} describes, the system is a paradigm of deterministic non-periodic flow. The continuous dynamics are governed by a set of three coupled, non-linear ordinary differential equations:
         $$\begin{cases}
             \frac{dx}{dt} = \sigma (y - x) \\
             \frac{dy}{dt} = x (\rho - z) - y \\
             \frac{dz}{dt} = xy - \beta z
         \end{cases}$$
+        where $x$ is proportional to the intensity of convective motion, $y$ represents horizontal temperature variations, and $z$ accounts for the vertical thermal profile distortion. The parameters are conventionally set to $\sigma = 10$, $\beta = 8/3$, and $\rho = 28$.
 
     \item [Rössler system] - Initially devised as a mathematical model for chemical reactions and known for its spiral nature. The equations are:
     
