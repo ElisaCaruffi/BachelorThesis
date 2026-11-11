@@ -1,0 +1,146 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{intro_and_aes}{misc}{}{}
+      \name{author}{5}{}{%
+        {{hash=a4e3a45dc9e7d8801138131bf3223ef3}{%
+           family={Rashid},
+           familyi={R\bibinitperiod},
+           given={Farrukh\bibnamedelima Bin},
+           giveni={F\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=2270ca80ee132d170e836b6d3371c4fb}{%
+           family={Rankothge},
+           familyi={R\bibinitperiod},
+           given={Windhya},
+           giveni={W\bibinitperiod}}}%
+        {{hash=c1132381ce39fc29fb90f4e69ee993e4}{%
+           family={Sadeghi},
+           familyi={S\bibinitperiod},
+           given={Somayeh},
+           giveni={S\bibinitperiod}}}%
+        {{hash=54c30062a9a6568cf16a044c5dfb185c}{%
+           family={Mohammadian},
+           familyi={M\bibinitperiod},
+           given={Hesamodin},
+           giveni={H\bibinitperiod}}}%
+        {{hash=53b45fdb7a7170a99803956eff9656e4}{%
+           family={Ghorbani},
+           familyi={G\bibinitperiod},
+           given={Ali},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{f86afe845857536ea4883bbd03763188}
+      \strng{fullhash}{2faf90f548d35c01c126d76bd17e9382}
+      \strng{fullhashraw}{2faf90f548d35c01c126d76bd17e9382}
+      \strng{bibnamehash}{f86afe845857536ea4883bbd03763188}
+      \strng{authorbibnamehash}{f86afe845857536ea4883bbd03763188}
+      \strng{authornamehash}{f86afe845857536ea4883bbd03763188}
+      \strng{authorfullhash}{2faf90f548d35c01c126d76bd17e9382}
+      \strng{authorfullhashraw}{2faf90f548d35c01c126d76bd17e9382}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.CR}
+      \field{eprinttype}{arXiv}
+      \field{title}{Privacy-Preserving for Images in Satellite Communications: A Comprehensive Review of Chaos-Based Encryption}
+      \field{year}{2024}
+      \verb{eprint}
+      \verb 2410.21177
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2410.21177
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2410.21177
+      \endverb
+    \endentry
+    \entry{chaotic_aes}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=044aa2387565d6d8aec479ba113e242d}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={Amit\bibnamedelima Krishan},
+           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=fc09c3b0823f92f9cd133fb6df0e5b69}{%
+           family={Quan},
+           familyi={Q\bibinitperiod},
+           given={Craig},
+           giveni={C\bibinitperiod}}}%
+        {{hash=7111cc3c1b7fb78907e4a93cc58aac9e}{%
+           family={Houniola},
+           familyi={H\bibinitperiod},
+           given={Maximillan},
+           giveni={M\bibinitperiod}}}%
+        {{hash=67ffcfb856f5e615226641d8a21d1843}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Satyanand\bibnamedelima S.},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=796d9f081943d2b83b2de5f3dbc3040c}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={Rahul\bibnamedelima R.},
+           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=85d2f2b20b900e90d5a2d81c2100c503}{%
+           family={Assaf},
+           familyi={A\bibinitperiod},
+           given={Mansour\bibnamedelima H.},
+           giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=7e3576ffe8b83100181050ed0a37722e}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={Sushil},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{3b1391f2129e2ebe835f78093a41f61a}
+      \strng{fullhash}{9f4c9a2f6cfaa2ee249a96e0293d3a4b}
+      \strng{fullhashraw}{9f4c9a2f6cfaa2ee249a96e0293d3a4b}
+      \strng{bibnamehash}{3b1391f2129e2ebe835f78093a41f61a}
+      \strng{authorbibnamehash}{3b1391f2129e2ebe835f78093a41f61a}
+      \strng{authornamehash}{3b1391f2129e2ebe835f78093a41f61a}
+      \strng{authorfullhash}{9f4c9a2f6cfaa2ee249a96e0293d3a4b}
+      \strng{authorfullhashraw}{9f4c9a2f6cfaa2ee249a96e0293d3a4b}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Satellite Communications and Networking}
+      \field{number}{2}
+      \field{title}{Advanced Encryption Techniques in Satellite Communications With Chaotic Injection and Quantum Collapse for Enhanced Security}
+      \field{volume}{44}
+      \field{year}{2025}
+      \field{pages}{158\bibrangedash 170}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1002/sat.70009
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/10.1002/sat.70009
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/10.1002/sat.70009
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

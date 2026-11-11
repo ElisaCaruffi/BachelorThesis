@@ -18,11 +18,13 @@ These algorithms should also ensure confidentiality, integrity, and privacy of t
 
 For this exact reason, in recent years, chaos-based image encryption has been studied, along with S-Box encryption. Chaos-based encryption has different advantages such as high flexibility, high security, less computational overhead, less computing power, and ease of implementation. By using this kind of approach, we are able to ensure that the images being transmitted can only be deciphered, when intercepted, with the correct key: this is caused by the chaotic nature of mathematical algorithms used to encrypt and decrypt images.
 
+\subsection{Traditional vs chaotic-injected AES}
+
 In the context of satellite image transmission, the traditional encryption algorithms used are 3DES, DES, IDEA, and RSA, but AES is the most used one cause of its more secure key size, which is longer compared to 3DES and DES. 
 
 The traditional AES algorithm represents bytes as elements in a finite field, where operations such as addition and multiplication are different from the arithmetical standard: the addition is performed using XOR, and the multiplication follows the Galois field rules. The algorithm uses blocks of 128 bits that are visualized as a square matrix of bytes; the matrix is then copied into the State array, which is modified at each stage, and at the end copied into the output matrix. Even the key gets copied into a square matrix of bytes and then into an array of key-scheduled words, the W matrix: each word has 4 bytes, for a total of 44 words. The process happens in parallel and only after the stages take place. There are four types of stages, one for permutation and the other for substitution:
 
-    \begin{enumerate}[label=\alph*)]
+    \begin{enumerate}
     \item SubBytes uses the S-Box table to substitute the block byte by byte. It works as a lookup table: the S-Box is a 16x16 byte matrix that contains all the 256 permutations of 8 bits. At the end, each byte of the State array changes into a new one: to choose the new value, the 4 MSBs (Most Significant Bits) indicate the row and the 4 LSBs (Least Significant Bits) the column of the cell with the value in the S-Box. To reverse the operation in the function InvSubBytes, the reverse S-Box needs to be used, which is resistant to cryptanalysis;
     \item ShiftRows permutes each row: it doesn’t affect the first row of the State array. All the other n rows are shifted left by n+1 bytes. To reverse the operation, we use InvShiftRows, which shifts right by n+1 bytes. The State array is seen as an array of 4 columns, each of 4 bytes. The round key is applied to each column;
     \item MixColumns operates on the single columns: the 4 bytes of each of them are mapped into a value calculated with a function that considers the bytes themselves. This operation is done with the use of finite field equations;
@@ -36,13 +38,15 @@ The algorithm that expands the key takes its 16 bytes and creates an array of 15
     \begin{figure}[htbp]
     \centering
     \includegraphics[width=1.0\textwidth]{../img/chaotic_aes.png}
-    \caption{Flow diagram of traditional AES and chaotic-injected AES.}
+    \caption{Flow diagram of traditional AES and chaotic-injected AES \cite{chaotic_aes}.}
     \label{fig:mia_immagine2}
     \end{figure}
 
 Using traditional AES, we can see that confusion is obtained using non-linear substitution and rigid cycles of SubBytes and ShiftRows; this process guarantees a complex relationship between the key and the ciphertext. Meanwhile, diffusion uses the MixColumns function and cipher block modes.
 
 In the chaotic-injected AES, the confusion phase is also known as the pixel permutation phase: the pixel’s position is changed, but nothing modifies its values, so that the format obtained is unidentifiable. The diffusion phase is executed with the use of a chaotic map that tightens the security of the encryption process: the pixel values are sequentially modified by the sequence generated from the chaotic system, so that even the slightest change in the pixel is going to affect the major part of the image. Both phases are iteratively performed multiple times until a satisfactory level of security can be achieved.
+
+\subsection{Chaotic systems fundamentals}
 
 Chaotic systems are more suitable when encrypting images for various reasons:
 
@@ -51,8 +55,6 @@ Chaotic systems are more suitable when encrypting images for various reasons:
     \item pseudo-randomness, which means being able to generate sequences of numbers or patterns that are not truly random, but still possess random characteristics. Useful for the algorithm;
     \item determinism, which is the predictability of a system's future given its current state. Chaotic systems are highly sensitive to small changes in the initial value because their evolution is strongly dictated by the initial conditions and parameters. They use deterministic rules to generate sequences, which introduces complexity that makes it harder for the attacker to decipher the image.
     \end{itemize}
-
-\subsection{Chaotic systems fundamentals}
 
 Chaotic systems are divided into two main categories based on the evolution of the system: discrete chaotic or continuous chaotic. In the first one, evolution occurs in discrete time intervals, while in the second, it is a continuous variable that makes the evolution happen smoothly.
 
@@ -63,7 +65,7 @@ Continuous chaotic systems employ distinct features such as displaying intricate
 \subsection{Monodimensional maps}
 
 \begin{description}
-    \item [Chebyshev map]
+    \item [Chebyshev map] - 
     \item [Logistic map] - A mathematical equation that exhibits chaotic behavior under certain conditions. $X_t$ is a variable in which the parameter $p$ is crucial in determining the behaviour of the chaotic map. The parameter $p$ needs to be between 0 and 4 in order to show some dynamics: when in the range from 3.74 to 4, it exhibits complex and chaotic behaviour. The equation is: 
     
         $$ X_{t+1} = f_1(X_t) = p X_t (1 - X_t) $$
@@ -94,7 +96,7 @@ Continuous chaotic systems employ distinct features such as displaying intricate
             Y_{t+1} = f_2(X_t, Y_t) = b X_t
         \end{cases}$$
 
-    \item [Standard map]
+    \item [Standard map] - 
 \end{description}
 
 \subsection{Tridimensional systems}

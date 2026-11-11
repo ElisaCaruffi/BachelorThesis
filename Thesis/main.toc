@@ -5,39 +5,45 @@
 \contentsline {subsection}{\numberline {1.1.3}Goals and thesis structure}{3}{subsection.1.1.3}%
 \contentsline {chapter}{\numberline {2}Chaotic cryptography and attacks}{5}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Chaotic vs traditional cryptography}{5}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Chaotic systems fundamentals}{8}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.1.2}Monodimensional maps}{8}{subsection.2.1.2}%
-\contentsline {subsection}{\numberline {2.1.3}Bidimensional maps}{8}{subsection.2.1.3}%
-\contentsline {subsection}{\numberline {2.1.4}Tridimensional systems}{9}{subsection.2.1.4}%
-\contentsline {section}{\numberline {2.2}Attacks}{9}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Gaussian attack}{9}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Salt \& Pepper attack}{9}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.2.3}Speckle attack}{9}{subsection.2.2.3}%
-\contentsline {chapter}{\numberline {3}System's architecture}{10}{chapter.3}%
-\contentsline {section}{\numberline {3.1}General architecture}{10}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Block chian system}{10}{subsection.3.1.1}%
-\contentsline {section}{\numberline {3.2}Cryptographic system}{10}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Watermark}{10}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Chaotic advanced}{10}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Key generation and maps}{10}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}S-Box implementation}{10}{subsection.3.2.4}%
-\contentsline {section}{\numberline {3.3}Pipeline 1}{10}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}FEC \& interleaving}{10}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Filters}{10}{subsection.3.3.2}%
-\contentsline {section}{\numberline {3.4}Pipeline 2}{10}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}AEAD \& HMAC}{10}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Inpainting}{10}{subsection.3.4.2}%
-\contentsline {chapter}{\numberline {4}Security and cryptographic properties}{11}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Metrics}{11}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Plaintext sensibility}{11}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Key sensibility}{11}{section.4.3}%
-\contentsline {section}{\numberline {4.4}SAC on S-Boxes}{11}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Data analysis}{12}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Spacial correlation between pixels}{12}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Heatmaps}{12}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Noise comparison between pipeline}{12}{subsection.5.2.1}%
-\contentsline {chapter}{\numberline {6}Performance and noise immunity}{13}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Performance Degradation Curves}{13}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Computational Complexity}{13}{section.6.2}%
-\contentsline {chapter}{\numberline {7}Conclusions}{14}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Result summary}{14}{section.7.1}%
+\contentsline {subsection}{\numberline {2.1.1}Traditional vs chaotic-injected AES}{6}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Chaotic systems fundamentals}{7}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Monodimensional maps}{8}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Bidimensional maps}{9}{subsection.2.1.4}%
+\contentsline {subsection}{\numberline {2.1.5}Tridimensional systems}{9}{subsection.2.1.5}%
+\contentsline {section}{\numberline {2.2}Attacks}{10}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Gaussian attack}{10}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Salt \& Pepper attack}{10}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Speckle attack}{10}{subsection.2.2.3}%
+\contentsline {chapter}{\numberline {3}System's architecture}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}General architecture}{11}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Block chain system}{11}{subsection.3.1.1}%
+\contentsline {section}{\numberline {3.2}Cryptographic system}{11}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Dual watermark}{11}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Chaotic advanced}{11}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Key generation and maps}{11}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}S-Box implementation}{11}{subsection.3.2.4}%
+\contentsline {section}{\numberline {3.3}Pipeline 1}{11}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}FEC \& interleaving}{11}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Filters}{11}{subsection.3.3.2}%
+\contentsline {section}{\numberline {3.4}Pipeline 2}{11}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Tiled AEAD \& HMAC}{11}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Inpainting}{11}{subsection.3.4.2}%
+\contentsline {chapter}{\numberline {4}Security and cryptographic properties}{12}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Metrics}{12}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Plaintext sensibility}{12}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}NPCR and UACI}{12}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Shannon's entropy}{12}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}Key sensibility}{12}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}NPCR and UACI}{12}{subsection.4.3.1}%
+\contentsline {section}{\numberline {4.4}SAC on S-Boxes}{12}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Data analysis}{13}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Spacial correlation between pixels}{13}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Heatmaps}{13}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Noise comparison between pipelines}{13}{subsection.5.2.1}%
+\contentsline {chapter}{\numberline {6}Performance and noise immunity}{14}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Performance Degradation Curves}{14}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Breakpoint analysis}{14}{subsection.6.1.1}%
+\contentsline {section}{\numberline {6.2}Computational Complexity}{14}{section.6.2}%
+\contentsline {chapter}{\numberline {7}Conclusions}{15}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Results' summary}{15}{section.7.1}%
+\contentsline {chapter}{Bibliography}{16}{chapter*.4}%

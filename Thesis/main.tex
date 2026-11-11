@@ -26,17 +26,26 @@
 \usepackage[nottoc, notlof, notlot]{tocbibind}
 %\onehalfspacing
 %\counterwithout{footnote}{chapter}
+\usepackage[hidelinks]{hyperref}
+% Allows links for the bibliography
+\usepackage{xcolor}
 \usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=blue!70!black, 
+    urlcolor=blue!80!black
+}
 \usepackage{bookmark}
 \hypersetup{
 			colorlinks=true,
-			linkcolor=red,
+			linkcolor=blue,
                         linktoc=page,
 			anchorcolor=black,
-			citecolor=red,
+			citecolor=blue,
 			urlcolor=blue,
-			pdftitle={A sample Bachelor's thesis for Sapienza Università di Roma},
-			pdfauthor={FirstName LastName},
+			pdftitle={Elisa Caruffi - Bachelor's thesis for Sapienza Università di Roma},
+			pdfauthor={Elisa Caruffi},
 			pdfkeywords={thesis, sapienza, roma, university}
  }
 
@@ -53,6 +62,10 @@ Bachelor’s Degree in Computer Science}
 
 %we refer to http://ctan.mirrorcatalogs.com/macros/latex/contrib/sapthesis/sapthesis-doc.pdf for an exhaustive description of the sapthesis documentclass.
 
+% Bibliography management with biblatex
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\usepackage{xurl} % Allows line breaks in URLs in the bibliography
+\addbibresource{bibliography.bib}
 
 \begin{document}
 
@@ -71,6 +84,7 @@ Bachelor’s Degree in Computer Science}
 \include{chapters/chapter6}
 \include{chapters/chapter7}
 
-\backmatter
+\newpage
+\printbibliography[heading=bibintoc, title={Bibliography}]
 
 \end{document}
