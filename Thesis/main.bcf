@@ -2389,7 +2389,9 @@
     <bcf:citekey order="14" intorder="1">arnold</bcf:citekey>
     <bcf:citekey order="15" intorder="1">henon_and_standard</bcf:citekey>
     <bcf:citekey order="16" intorder="1">henon_and_standard</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">lorenz</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">chen</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">lorenz</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">rossler</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

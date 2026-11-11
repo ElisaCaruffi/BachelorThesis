@@ -1,71 +1,59 @@
-\documentclass[english, oneside]{sapthesis}%remove "english" for a thesis written in Italian
-%Bachelor's (laurea triennale) thesis : Lau 
-%Master's (laurea specialistica) thesis: LaM 
-%PhD's thesis: PhD 
-%\usepackage[italian]{babel} %use this package for a thesis written in Italian
-\usepackage[utf8]{inputenx}
+\documentclass[english, oneside]{sapthesis}
+
+% 1. Codifica e pacchetti base
+\usepackage[utf8]{inputenc}
 \usepackage{indentfirst}
 \usepackage{microtype}
-%\usepackage{chemformula}
-%\usepackage{setspace}
-%\usepackage{yfonts,color}
-%\usepackage{siunitx}
-%\usepackage{comment}
-%\usepackage{multirow}
-%\usepackage{varioref}
-%\usepackage[bottom]{footmisc}
-%\usepackage{wrapfig}
-%\usepackage{float}
-%\usepackage{type1cm}
 \usepackage{lettrine}
 \usepackage{graphicx}
 \usepackage{enumitem}
 \graphicspath{{../img/}{./img/}{img/}}
 \linespread{0.9}
-%\usepackage{chngcntr}
 \usepackage[nottoc, notlof, notlot]{tocbibind}
-%\onehalfspacing
-%\counterwithout{footnote}{chapter}
-\usepackage[hidelinks]{hyperref}
-% Allows links for the bibliography
+
+% 2. Configurazione intestazione
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\makeatletter
+\let\ps@plain\ps@fancy
+\makeatother
+
+% 3. Link, colori e metadati PDF
 \usepackage{xcolor}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \hypersetup{
     colorlinks=true,
-    linkcolor=black,
-    citecolor=blue!70!black, 
-    urlcolor=blue!80!black
+    linkcolor=blue,
+    linktoc=page,
+    anchorcolor=black,
+    citecolor=blue!70!black,
+    urlcolor=blue!80!black,
+    pdftitle={Elisa Caruffi - Bachelor's thesis for Sapienza Università di Roma},
+    pdfauthor={Elisa Caruffi},
+    pdfkeywords={thesis, sapienza, roma, university}
 }
 \usepackage{bookmark}
-\hypersetup{
-			colorlinks=true,
-			linkcolor=blue,
-                        linktoc=page,
-			anchorcolor=black,
-			citecolor=blue,
-			urlcolor=blue,
-			pdftitle={Elisa Caruffi - Bachelor's thesis for Sapienza Università di Roma},
-			pdfauthor={Elisa Caruffi},
-			pdfkeywords={thesis, sapienza, roma, university}
- }
 
+% 4. Gestione bibliografia con Biblatex
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\usepackage{xurl}
+\addbibresource{bibliography.bib}
+
+% --- METADATI DELLA TESI ---
 \title{Secure end-to-end communication in satellite downlinks: optimization of chaotic-injected AES, channel encoding, and multilevel defense techniques for SAR and optic images}
 \author{Elisa Caruffi}
 \IDnumber{2135669}
 \course{Computer Science}
-\courseorganizer{Faculty of Information Engineering, Computer Science and Statistics
+\courseorganizer{Faculty of Information Engineering, Computer Science and Statistics\\
 Bachelor’s Degree in Computer Science}
 \submitdate{2025/2026}
 \copyyear{2026}
 \advisor{Emiliano Casalicchio}
 \authoremail{caruffi.2135669@studenti.uniroma1.it}
-
-%we refer to http://ctan.mirrorcatalogs.com/macros/latex/contrib/sapthesis/sapthesis-doc.pdf for an exhaustive description of the sapthesis documentclass.
-
-% Bibliography management with biblatex
-\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
-\usepackage{xurl} % Allows line breaks in URLs in the bibliography
-\addbibresource{bibliography.bib}
 
 \begin{document}
 
@@ -83,6 +71,8 @@ Bachelor’s Degree in Computer Science}
 \include{chapters/chapter5}
 \include{chapters/chapter6}
 \include{chapters/chapter7}
+
+\backmatter
 
 \newpage
 \printbibliography[heading=bibintoc, title={Bibliography}]

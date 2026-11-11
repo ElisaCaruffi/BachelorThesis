@@ -414,6 +414,42 @@
       \field{title}{Chaos in Dynamical Systems}
       \field{year}{2002}
     \endentry
+    \entry{chen}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=c2465aadc98c418b040e810d4f8c1b79}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Guanrong},
+           giveni={G\bibinitperiod}}}%
+        {{hash=c6c339eff0dc26e0b2624ae7b7bf9ecb}{%
+           family={Ueta},
+           familyi={U\bibinitperiod},
+           given={Tetsushi},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{fullhash}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{fullhashraw}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{bibnamehash}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{authorbibnamehash}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{authornamehash}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{authorfullhash}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{authorfullhashraw}{0d54d13ffd2639799396b032c92b1a87}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Bifurcation and Chaos - IJBC}
+      \field{month}{07}
+      \field{title}{Yet Another Chaotic Attractor}
+      \field{volume}{9}
+      \field{year}{1999}
+      \field{pages}{1465\bibrangedash 1466}
+      \range{pages}{2}
+      \verb{doi}
+      \verb 10.1142/S0218127499001024
+      \endverb
+    \endentry
     \entry{lorenz}{article}{}{}
       \name{author}{1}{}{%
         {{hash=b3eeab11b971bbf5ed269c4f19465b91}{%
@@ -444,6 +480,45 @@
       \field{year}{1963}
       \field{pages}{130\bibrangedash 141}
       \range{pages}{12}
+    \endentry
+    \entry{rossler}{misc}{}{}
+      \name{author}{2}{}{%
+        {{hash=acc7bd80f82fa2058ddebe1d476c7e3a}{%
+           family={Kuznetsov},
+           familyi={K\bibinitperiod},
+           given={N.\bibnamedelimi V.},
+           giveni={N\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=db71822d94a7910695dca809c5a5578b}{%
+           family={Mokaev},
+           familyi={M\bibinitperiod},
+           given={T.\bibnamedelimi N.},
+           giveni={T\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
+      \strng{namehash}{13515060287f672b9be9ac6bdd58f567}
+      \strng{fullhash}{13515060287f672b9be9ac6bdd58f567}
+      \strng{fullhashraw}{13515060287f672b9be9ac6bdd58f567}
+      \strng{bibnamehash}{13515060287f672b9be9ac6bdd58f567}
+      \strng{authorbibnamehash}{13515060287f672b9be9ac6bdd58f567}
+      \strng{authornamehash}{13515060287f672b9be9ac6bdd58f567}
+      \strng{authorfullhash}{13515060287f672b9be9ac6bdd58f567}
+      \strng{authorfullhashraw}{13515060287f672b9be9ac6bdd58f567}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{nlin.CD}
+      \field{eprinttype}{arXiv}
+      \field{title}{A note on finite-time Lyapunov dimension of the Rossler attractor}
+      \field{year}{2018}
+      \verb{eprint}
+      \verb 1807.00235
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1807.00235
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1807.00235
+      \endverb
     \endentry
   \enddatalist
 \endrefsection

@@ -121,13 +121,13 @@ In the two-dimensional maps, the continuous phase space coordinates are mapped o
 To model continuous chaotic dynamics in three-dimensional phase space, tridimensional non-linear flow systems are integrated using numerical methods such as the RK4 algorithm with a fixed time step $dt$. After discarding a transient warm-up phase to ensure trajectories have reached their asymptotic regime, the continuous state coordinates are sampled and scaled to generate pseudo-random integer values, ensuring a uniform distribution across the 8-bit S-Box range.
 
 \begin{description}
-    \item [Chen system] - A chaotic system that exhibits rich and dynamic behavior despite its relatively simple structure. The parameters $a$, $b$, and $c$ give structure to the system’s behavior: changing their values can lead to diverse dynamics. The equations are:
-    
+    \item [Chen system] -  As said in \cite{chen}, the system is formed by the equations
         $$\begin{cases}
             \frac{dx}{dt} = a (y - x) \\
             \frac{dy}{dt} = (c - a) x - x z + c y \\
             \frac{dz}{dt} = xy - b z
-        \end{cases}$$    
+        \end{cases}$$
+        Even though similar, the Chen system and the Lorenz system have no equal topological conjugate.
 
     \item [Lorenz system] - As the article \cite{lorenz} describes, the system is a paradigm of deterministic non-periodic flow. The continuous dynamics are governed by a set of three coupled, non-linear ordinary differential equations:
         $$\begin{cases}
@@ -137,13 +137,13 @@ To model continuous chaotic dynamics in three-dimensional phase space, tridimens
         \end{cases}$$
         where $x$ is proportional to the intensity of convective motion, $y$ represents horizontal temperature variations, and $z$ accounts for the vertical thermal profile distortion. The parameters are conventionally set to $\sigma = 10$, $\beta = 8/3$, and $\rho = 28$.
 
-    \item [Rössler system] - Initially devised as a mathematical model for chemical reactions and known for its spiral nature. The equations are:
-    
+    \item [Rössler system] - As we can read in \cite{rossler}, the system is dictated by the equations
         $$\begin{cases}
             \frac{dx}{dt} = -(y + z) \\
             \frac{dy}{dt} = x + a y \\
             \frac{dz}{dt} = b + z (x - c)
         \end{cases}$$
+        With $a = 0.2$, $b = 0.2$, and $c = 5.7$, the system is considered a chaotic attractor with a spiral form. 
 \end{description}
 
 \section{Attacks}
