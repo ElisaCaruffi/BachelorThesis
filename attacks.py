@@ -57,13 +57,3 @@ def speckle(img_c: numpy.ndarray, z: float, p: float) -> numpy.ndarray:
     # disturbo solo sui pixel selezionati
     noisy[mask] += noisy[mask] * noise[mask]
     return numpy.clip(noisy, 0, 255).astype(numpy.uint8)
-
-"""
-fonti:
-speckle
-    J. S. Lee, "Digital image enhancement and noise filtering by use of local statistics"
-gaussian
-    R. C. Gonzalez & R. E. Woods, "Digital Image Processing"
-salt and pepper
-    Cox et al., "Digital Watermarking and Steganography"
-"""

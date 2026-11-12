@@ -2392,6 +2392,9 @@
     <bcf:citekey order="17" intorder="1">chen</bcf:citekey>
     <bcf:citekey order="18" intorder="1">lorenz</bcf:citekey>
     <bcf:citekey order="19" intorder="1">rossler</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">attacks_book</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">gaussian_and_speckle</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">gaussian_and_speckle</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

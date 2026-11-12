@@ -520,6 +520,75 @@
       \verb https://arxiv.org/abs/1807.00235
       \endverb
     \endentry
+    \entry{attacks_book}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=07713b8c79fe78ffaf9ab728a5f3ce88}{%
+           family={Gonzalez},
+           familyi={G\bibinitperiod},
+           given={Rafael\bibnamedelima C.},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=f7e4f4ce32d8e1ac04f7ee5eefcabe8f}{%
+           family={Woods},
+           familyi={W\bibinitperiod},
+           given={Richard\bibnamedelima E.},
+           giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York, NY}%
+      }
+      \list{publisher}{1}{%
+        {Pearson}%
+      }
+      \strng{namehash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{fullhash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{fullhashraw}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{bibnamehash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{authorbibnamehash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{authornamehash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{authorfullhash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{authorfullhashraw}{629c2754a63b62c1f205866b8ab085f9}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{4th}
+      \field{isbn}{978-0-13-335672-4}
+      \field{title}{Digital Image Processing}
+      \field{year}{2018}
+    \endentry
+    \entry{gaussian_and_speckle}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=100fb4413f58d6fa8416279e9058ccf3}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Jong-Sen},
+           giveni={J\bibinithyphendelim S\bibinitperiod}}}%
+      }
+      \strng{namehash}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{fullhash}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{fullhashraw}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{bibnamehash}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{authorbibnamehash}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{authornamehash}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{authorfullhash}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{authorfullhashraw}{100fb4413f58d6fa8416279e9058ccf3}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
+      \field{title}{Digital Image Enhancement and Noise Filtering by Use of Local Statistics}
+      \field{volume}{PAMI-2}
+      \field{year}{1980}
+      \field{pages}{165\bibrangedash 168}
+      \range{pages}{4}
+      \verb{urlraw}
+      \verb https://api.semanticscholar.org/CorpusID:9060120
+      \endverb
+      \verb{url}
+      \verb https://api.semanticscholar.org/CorpusID:9060120
+      \endverb
+    \endentry
   \enddatalist
 \endrefsection
 \endinput
