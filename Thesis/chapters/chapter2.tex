@@ -149,9 +149,9 @@ To model continuous chaotic dynamics in three-dimensional phase space, tridimens
 \section{Noise attacks}
 
 As described in the book \cite{attacks_book}, the noise is modeled as a disturbance term $n(x, y)$ that functions with a degradation function H on the input image $f(x, y)$ to produce a corrupted image $g(x, y)$. By assuming linear processing, the degradation is expressed through the equation:
-$$g(x, y) = h(x, y) * f(x, y) + n(x, y),$$
+$$g(x, y) = h(x, y) * f(x, y) + n(x, y)$$
 where $h(x, y)$ is the spatial representation of $H$ and $*$ is a convolution. Through the Fourier’s transform, the equation in the frequency domain is:
-$$G(u, v)  = H(u, v)F(u, v) + N(u, v).$$
+$$G(u, v)  = H(u, v)F(u, v) + N(u, v)$$
 
 In the context of studying the different forms of noise, it can be assumed that the function $H$ operates as an identity. In the project of this thesis, the noise generation functions handle perturbations selectively and safely under common implementation criteria:
     \begin{itemize}
