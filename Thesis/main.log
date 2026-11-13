@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  13 NOV 2026 18:16
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  13 NOV 2026 19:25
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -886,7 +886,7 @@ Chapter 1.
 
 
 ]
-<./img/../img/links_img.png, id=138, 422.7795pt x 265.59225pt>
+<./img/../img/links_img.png, id=136, 422.7795pt x 265.59225pt>
 File: ./img/../img/links_img.png Graphic file (type png)
 <use ./img/../img/links_img.png>
 Package pdftex.def Info: ./img/../img/links_img.png  used on input line 30.
@@ -902,13 +902,18 @@ Chapter 2.
 
 
 ] [6]
-<./img/../img/chaotic_aes.png, id=174, 543.2295pt x 311.36325pt>
+<./img/../img/chaotic_aes.png, id=172, 543.2295pt x 311.36325pt>
 File: ./img/../img/chaotic_aes.png Graphic file (type png)
 <use ./img/../img/chaotic_aes.png>
 Package pdftex.def Info: ./img/../img/chaotic_aes.png  used on input line 40.
 (pdftex.def)             Requested size: 396.0pt x 226.97496pt.
- [7 <./img/../img/chaotic_aes.png>] [8] [9{C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}] [10] [11]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 169.
+<./img/../img/pure_chaos.png, id=176, 540.21825pt x 358.941pt>
+File: ./img/../img/pure_chaos.png Graphic file (type png)
+<use ./img/../img/pure_chaos.png>
+Package pdftex.def Info: ./img/../img/pure_chaos.png  used on input line 49.
+(pdftex.def)             Requested size: 396.0pt x 263.13109pt.
+ [7 <./img/../img/chaotic_aes.png>] [8 <./img/../img/pure_chaos.png>] [9{C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}] [10{C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}] [11]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 176.
  (C:\Users\elisa\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -916,7 +921,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-) [12] [13]
+ [12]) [13]
 \openout2 = `chapters/chapter3.aux'.
 
  (chapters/chapter3.tex
@@ -985,17 +990,17 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 23633 strings out of 467871
- 422011 string characters out of 5418376
- 1312436 words of memory out of 5000000
- 51864 multiletter control sequences out of 15000+600000
+ 23642 strings out of 467871
+ 422315 string characters out of 5418376
+ 1312515 words of memory out of 5000000
+ 51873 multiletter control sequences out of 15000+600000
  721466 words of font info for 189 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,13n,131p,1072b,1628s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss17.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (24 pages, 750697 bytes).
+Output written on main.pdf (24 pages, 843697 bytes).
 PDF statistics:
- 543 PDF objects out of 1000 (max. 8388607)
+ 544 PDF objects out of 1000 (max. 8388607)
  96 named destinations out of 1000 (max. 500000)
- 58264 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 58261 words of extra memory for PDF output out of 61914 (max. 10000000)
 

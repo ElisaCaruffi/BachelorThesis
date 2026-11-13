@@ -44,7 +44,14 @@ The algorithm that expands the key takes its 16 bytes and creates an array of 15
 
 As shown in \cite{chaotic_aes}, while using traditional AES, we can see that confusion is obtained using non-linear substitution and rigid cycles of SubBytes and ShiftRows; this process guarantees a complex relationship between the key and the ciphertext. Meanwhile, diffusion uses the MixColumns function and cipher block modes.
 
-In the chaotic-injected AES, the confusion phase is also known as the pixel permutation phase: the pixel’s position is changed, but nothing modifies its values, so that the format obtained is unidentifiable. The diffusion phase is executed with the use of a chaotic map that tightens the security of the encryption process: the pixel values are sequentially modified by the sequence generated from the chaotic system, so that even the slightest change in the pixel is going to affect the major part of the image. Both phases are iteratively performed multiple times until a satisfactory level of security can be achieved.
+    \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{../img/pure_chaos.png}
+    \caption{Pure chaotic encryption scheme \cite{intro_and_aes}.}
+    \label{fig:mia_immagine3}
+    \end{figure}
+
+Unlike pure chaotic encryption schemes, shown in \ref{fig:mia_immagine3}, that require explicit and separate iterative loops for pixel confusion and diffusion, such as independent spatial shuffling stages followed by value-disposal rounds, the proposed chaotic-injected AES leverages the inherent iterative structure of the 10-round AES cipher. Here, confusion is achieved non-linearly via the dynamic chaotic S-Boxes within the SubBytes stages, while diffusion is enforced by the ShiftRows and MixColumns transformations. This design ensures that even the slightest change in a pixel or initial chaotic parameter propagates heavily throughout the ciphertext, achieving high security without altering the fundamental block-cipher architecture.
 
 In the same article we read that, while the traditional AES uses the known Rijndael S-Box, which makes it vulnerable to differential attacks or machine-learning-based attacks, a dynamic S-Box with hybrid and chaotic characteristics guarantees major immunity to those attacks by increasing its differential uniformity. The chaotic perturbation assures that, with the slightest change in the input data, the ciphertext will be changed in a drastic way. The chaotic injection expands the key space to make brute-force attacks more difficult from a computational point of view.
 
@@ -170,7 +177,7 @@ In the context of studying the different forms of noise, it can be assumed that 
         \item Finally, all processed arrays are constrained using an 8-bit clipping function ($\text{clip}(0, 255)$) to ensure valid pixel intensity ranges and prevent overflow/underflow errors.
     \end{itemize}
 
-\subsection{Gaussian attack}
+\subsection{Gaussian attack - Additive noise}
 
 This type of noise is frequently used in real-life situations due to its elevated mathematical tractability both in the spatial domain and the frequency domain.
 
@@ -181,11 +188,11 @@ $$z_{i,j} = x_{i,j} + w_{i,j}$$
 which in the code was implemented with 
 $$C'(x, y) = \text{clip}(C(x, y) + n(x, y))$$
 
-\subsection{Salt \& Pepper attack}
+\subsection{Salt \& Pepper attack - Impulsive noise}
 
 The impulsive noise is based on two probabilities, $P_a$ and $P_b$, both associated with specific levels of grey. When the two probabilities are not null, but instead almost the same, the noise value appears on the image as randomly scattered grains. The corruption is visible due to the fact that the modified pixels are then displayed as purely black (0) or white (255). Between all of the existing noise attacks, salt-and-pepper is the only one attributable to what caused the corruption.
 
-\subsection{Speckle attack} 
+\subsection{Speckle attack - Multiplicative noise} 
 
 In the same paper \cite{gaussian_and_speckle}, it’s also mentioned that multiplicative noise and how, in some cases, it can be combined with additive noise: the main difference with the last nominated stands in the fact that, in multiplicative noise, its intensity is proportionally dictated by the brightness of the pixels. In fact, for a physical property of this attack, the brighter an area of the image is, the noisier it will be. With local mean $\bar{u}_{i,j}$ and variance $\sigma^2_u$, the corrupted pixel $z_{i,j}$ is the product of the original pixel $x_{i,j}$ and a noisy random component $u_{i,j}$: 
 $$z_{i,j} = x_{i,j} \cdot u_{i,j}$$
