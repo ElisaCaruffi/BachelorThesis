@@ -2382,19 +2382,20 @@
     <bcf:citekey order="7" intorder="1">chaotic_aes</bcf:citekey>
     <bcf:citekey order="8" intorder="1">chaotic_aes</bcf:citekey>
     <bcf:citekey order="9" intorder="1">chaotic_aes</bcf:citekey>
-    <bcf:citekey order="10" intorder="1">chebyshev</bcf:citekey>
-    <bcf:citekey order="11" intorder="1">logistic</bcf:citekey>
-    <bcf:citekey order="12" intorder="1">sine</bcf:citekey>
-    <bcf:citekey order="13" intorder="1">tent</bcf:citekey>
-    <bcf:citekey order="14" intorder="1">arnold</bcf:citekey>
-    <bcf:citekey order="15" intorder="1">henon_and_standard</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">github_aes</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">chebyshev</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">logistic</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">sine</bcf:citekey>
+    <bcf:citekey order="14" intorder="1">tent</bcf:citekey>
+    <bcf:citekey order="15" intorder="1">arnold</bcf:citekey>
     <bcf:citekey order="16" intorder="1">henon_and_standard</bcf:citekey>
-    <bcf:citekey order="17" intorder="1">chen</bcf:citekey>
-    <bcf:citekey order="18" intorder="1">lorenz</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">rossler</bcf:citekey>
-    <bcf:citekey order="20" intorder="1">attacks_book</bcf:citekey>
-    <bcf:citekey order="21" intorder="1">gaussian_and_speckle</bcf:citekey>
+    <bcf:citekey order="17" intorder="1">henon_and_standard</bcf:citekey>
+    <bcf:citekey order="18" intorder="1">chen</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">lorenz</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">rossler</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">attacks_book</bcf:citekey>
     <bcf:citekey order="22" intorder="1">gaussian_and_speckle</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">gaussian_and_speckle</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

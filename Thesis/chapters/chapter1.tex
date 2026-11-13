@@ -54,7 +54,7 @@ In this thesis, we simulated a communication channel regarding LEO satellites: t
     \item optic sensors take advantage of the light reflected from Earth. Not available during the night since there is no visible light.
     \end{itemize}
 
-The description of the two sensors is available in \cite{sar_and_optic}. 
+The description of the two sensors is available in \cite{sar_and_optic}. Prior to the encryption and noise corruption phase, all input images were converted from RGB to single-channel grayscale format, represented as 8-bit NumPy arrays with intensity values ranging from 0 to 255. Working on a single two-dimensional grayscale intensity matrix reduces the computational load compared to processing the three color channels separately or simultaneously. It allows for rigorous and direct control over the application of chaotic maps and noise models, avoiding unnecessary chromatic distortions and focusing the analysis solely on the structural and cryptographic robustness of the pixel matrix.
 
 The primary objective of this thesis is to see how the chaotic-injected AES algorithm behaves in a noisy channel and how it can be improved to be more resilient to noise. We are also going to see how the integrity of the images is preserved and how the quality of the recovered images is affected by the noise.
 

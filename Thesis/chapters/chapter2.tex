@@ -1,10 +1,10 @@
 \chapter{Chaotic cryptography and attacks}
 
-We are now going to describe the differences between the chaotic cryptography we implemented and the traditional one. We will talk about the instruments it uses and, at last, how the noise attacks are simulated.
+We are now going to describe the differences between chaotic cryptography and traditional cryptography: it will also be specified how it was adapted in the code in all its parts. We will talk about the instruments it uses, along with their functions, and, at last, how the noise attacks used in the project work and their differences.
 
 \section{Chaotic vs traditional cryptography}
 
-As explained in \cite{intro_and_aes}, needing to encrypt images means that there’s a process that is needed to convert the two-dimensional image into a one-dimensional data stream. After that, we can use text-based encryption: while normally it would be required to obtain the exact same text, when speaking of images, this requirement is not necessary anymore because, even if some of the pixels are different, that doesn’t mean the entire image is drastically degraded. However, the problem in this type of encryption presents mostly when we cipher pixels that have the same plaintext value: the result value of each one of them is determined by the key used, and if a pixel has the same value as another, then their ciphertext is going to be the same.
+As explained in \cite{intro_and_aes}, when talking about traditional cryptography, the need to encrypt images means that there’s a process that is needed to convert the two-dimensional image into a one-dimensional data stream. After that, we can use text-based encryption: while normally it would be required to obtain the exact same text, when speaking of images, this requirement is not necessary anymore because, even if some of the pixels are different, that doesn’t mean the entire image is drastically degraded. However, the problem in this type of encryption presents mostly when we cipher pixels that have the same plaintext value: the result value of each one of them is determined by the key used, and if a pixel has the same value as another, then their ciphertext is going to be the same.
 
 In the design phase of a dedicated encryption algorithm for images, one should consider the different and unique characteristics of images themself:
 
@@ -46,6 +46,16 @@ As shown in \cite{chaotic_aes}, while using traditional AES, we can see that con
 
 In the chaotic-injected AES, the confusion phase is also known as the pixel permutation phase: the pixel’s position is changed, but nothing modifies its values, so that the format obtained is unidentifiable. The diffusion phase is executed with the use of a chaotic map that tightens the security of the encryption process: the pixel values are sequentially modified by the sequence generated from the chaotic system, so that even the slightest change in the pixel is going to affect the major part of the image. Both phases are iteratively performed multiple times until a satisfactory level of security can be achieved.
 
+In the same article we read that, while the traditional AES uses the known Rijndael S-Box, which makes it vulnerable to differential attacks or machine-learning-based attacks, a dynamic S-Box with hybrid and chaotic characteristics guarantees major immunity to those attacks by increasing its differential uniformity. The chaotic perturbation assures that, with the slightest change in the input data, the ciphertext will be changed in a drastic way. The chaotic injection expands the key space to make brute-force attacks more difficult from a computational point of view.
+
+The dynamic S-Boxes are generated through the different types of chaotic maps implemented: in every generation made, there is a first phase of warm-up that precedes the extraction of the 256 values of the S-Box. Three categories of maps are used: one-dimensional, two-dimensional, and three-dimensional, which specify the number of parameters each one needs to compute the next state of the map. To maintain the bijective properties of the S-Box, needed to ensure its invertibility as required by the AES, a rejection-sampling phase is done to check its uniqueness so that during the decryption phase collisions are avoided.
+
+In the code, the RK4 (Runge-Kutta 4) method of the fourth order was implemented, as it is used in the standard mathematical modelling of three-dimensional non-linear flows to avoid cutoff errors during the digital discretization.
+
+The standard AES was taken from the repository cited in \cite{github_aes} and then changed to adapt it into a chaotic-injected one. Another change that was made is the implementation of the CFB (Cipher Feedback) mode, rather than using the standard ECB (Electronic Code Book) mode, to transform the AES into a stream cipher: this technique is quite useful when using images because it avoids padding problems and permits encapsulating the IV (Initialization Vector) directly ahead of the ciphered payload.
+
+During the AES process, the two-dimensional image is flattened and converted into bytes, then padded to be a multiple of 16 and only after the encryption gets reshaped into a two-dimensional array.
+
 \subsection{Chaotic systems fundamentals}
 
 Chaotic systems are more suitable when encrypting images for various reasons:
@@ -62,7 +72,7 @@ Discrete chaotic systems distinguish themselves by being non-linear, sensitive t
 
 Continuous chaotic systems employ distinct features such as displaying intricate and unpredictable behaviour over time. They are characterized by a collection of ordinary or partial differential equations that prescribe alterations in state variables with the passing of time. These variables denote measurable physical characteristics inherent to the system: pressure, temperature, position, and velocity. 
 
-\subsection{Monodimensional maps}
+\subsection{One-dimensional maps}
 
 To adapt the continuous chaotic sequences for cryptographic purposes, a discretization and rejection sampling mechanism is applied. After a warm-up phase to eliminate transient states, the continuous state variables $x_t$ are scaled by a magnification factor and reduced mod 256. A strict duplicate-rejection check ensures that the resulting S-Box contains a valid, non-repeating permutation of all integers from 0 to 255.
 
@@ -91,7 +101,7 @@ To adapt the continuous chaotic sequences for cryptographic purposes, a discreti
         $$ k(x) = \frac{2}{\pi} \arcsin(\sqrt{x}) \quad \text{for } \mu = 4 $$
 \end{description}
 
-\subsection{Bidimensional maps}
+\subsection{Two-dimensional maps}
 
 In the two-dimensional maps, the continuous phase space coordinates are mapped onto a discrete coordinate grid or quantized into integer values. For instance, Arnold's Cat Map leverages integer modular arithmetic over discrete rings to perform bijective pixel scrambling, ensuring exact reversibility during decryption while preserving spatial diffusion.
 
@@ -116,7 +126,7 @@ In the two-dimensional maps, the continuous phase space coordinates are mapped o
         $K$ controls the intensity of the nonlinearity: if it’s 0, the system forms regular curves. When it reaches 3.5, the system enters a state of global chaos.
 \end{description}
 
-\subsection{Tridimensional systems}
+\subsection{Three-dimensional systems}
 
 To model continuous chaotic dynamics in three-dimensional phase space, tridimensional non-linear flow systems are integrated using numerical methods such as the RK4 algorithm with a fixed time step $dt$. After discarding a transient warm-up phase to ensure trajectories have reached their asymptotic regime, the continuous state coordinates are sampled and scaled to generate pseudo-random integer values, ensuring a uniform distribution across the 8-bit S-Box range.
 
@@ -166,7 +176,7 @@ This type of noise is frequently used in real-life situations due to its elevate
 
 Its probability density function creates values for which 70\% of the values are in the interval $[(\mu-\sigma),(\mu+\sigma)]$ and 95\% in $[(\mu-2\sigma),(\mu+2\sigma)]$.
 
-In the article \cite{gaussian_and_speckle}, Lee mentions the treatment of additive white noise on a corrupted image and describes it as the sum of the original signal and the generated noise; the Gaussian attack is in fact also known as additive noise. The corrupted pixel $z_{i,j}$ can be written as the sum of the original pixel $x_{i,j}$ and the white noise component $w_{i,j}$, all with null local mean and known variance $\sigma^2$:
+In the article \cite{gaussian_and_speckle}, Lee mentions the treatment of additive white noise on a corrupted image and describes it as the sum of the original signal and the generated noise; the Gaussian attack is in fact also known as additive noise. The corrupted pixel $z_{i,j}$ can be written as the sum of the original pixel $x_{i,j}$ and the white noise component $w_{i,j}$, all with a null local mean and known variance $\sigma^2$:
 $$z_{i,j} = x_{i,j} + w_{i,j}$$
 which in the code was implemented with 
 $$C'(x, y) = \text{clip}(C(x, y) + n(x, y))$$

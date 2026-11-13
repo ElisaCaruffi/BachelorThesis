@@ -204,6 +204,31 @@
       \verb https://onlinelibrary.wiley.com/doi/10.1002/sat.70009
       \endverb
     \endentry
+    \entry{github_aes}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=409b549c3c59fb8934ddcfe4693302a8}{%
+           family={boppreh},
+           familyi={b\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {GitHub}%
+      }
+      \strng{namehash}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{fullhash}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{fullhashraw}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{bibnamehash}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{authorbibnamehash}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{authornamehash}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{authorfullhash}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{authorfullhashraw}{409b549c3c59fb8934ddcfe4693302a8}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://github.com/boppreh/aes}}
+      \field{title}{aes: A pure Python implementation of AES, with optional CBC, PCBC, CFB, OFB and CTR cipher modes}
+      \field{year}{2014}
+    \endentry
     \entry{chebyshev}{article}{}{}
       \name{author}{2}{}{%
         {{hash=5b5dff0221d3863cc7592cd66f93f581}{%
@@ -502,8 +527,8 @@
       \strng{authornamehash}{13515060287f672b9be9ac6bdd58f567}
       \strng{authorfullhash}{13515060287f672b9be9ac6bdd58f567}
       \strng{authorfullhashraw}{13515060287f672b9be9ac6bdd58f567}
-      \field{sortinit}{1}
-      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{eprintclass}{nlin.CD}
