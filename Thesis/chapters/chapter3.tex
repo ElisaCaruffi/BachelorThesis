@@ -17,20 +17,20 @@ Conversely, the second pipeline couples the received payload with authenticated 
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[
-        node distance=1.5cm, auto, thick, 
-        state/.style={rectangle, draw, rounded corners=4pt, minimum width=3cm, minimum height=0.8cm, align=center, fill=blue!10}
+        node distance=1.7cm, auto, thick, 
+        state/.style={rectangle, draw, rounded corners=4pt, minimum width=3.5cm, minimum height=1.3cm, align=center, fill=blue!10}
     ]
         \node[state] (A) {Plaintext};
         \node[state, below of=A] (B) {Dual watermark};
         \node[state, below of=B] (C) {Chaotic permutation};
         \node[state, below of=C] (D) {Chaotic-injected AES};
         \node[state, below of=D] (E) {Ciphertext};
-        \node[state, left of=E, node distance=5cm] (F) {FEC + interleaving};
+        \node[state, below of=E, xshift=-4cm] (F) {FEC + interleaving};
         \node[state, below of=F] (G) {Attack};
         \node[state, below of=G] (L) {Decryption};
         \node[state, below of=L] (M) {Recovered text};
         \node[state, below of=M] (H) {Filters};
-        \node[state, right of=E, node distance=5cm] (I) {AEAD + HMAC};
+        \node[state, below of=E, xshift=4cm] (I) {AEAD + HMAC};
         \node[state, below of=I] (J) {Attack};
         \node[state, below of=J] (N) {Decryption};
         \node[state, below of=N] (O) {Recovered text};
@@ -39,12 +39,12 @@ Conversely, the second pipeline couples the received payload with authenticated 
         \draw[->] (B) -- (C);
         \draw[->] (C) -- (D);
         \draw[->] (D) -- (E);
-        \draw[->] (E) -- node[above] {Pipeline 1} (F);
+        \draw[->] (E) -- node[above left] {Pipeline 1} (F);
         \draw[->] (F) -- (G);
         \draw[->] (G) -- (L);
         \draw[->] (L) -- (M);
         \draw[->] (M) -- (H);
-        \draw[->] (E) -- node[above] {Pipeline 2} (I);
+        \draw[->] (E) -- node[above right] {Pipeline 2} (I);
         \draw[->] (I) -- (J);
         \draw[->] (J) -- (N);
         \draw[->] (N) -- (O);
@@ -54,7 +54,11 @@ Conversely, the second pipeline couples the received payload with authenticated 
     \label{fig:mio_grafo}
 \end{figure}
 
+In the graph \ref{fig:mio_grafo}, we are able to see more clearly all the steps of each structure we are going to describe in details in the following sections.
+
 \section{Cryptographic system}
+
+Prior to the encryption and noise corruption phase, all input images were converted from RGB to single-channel grayscale format, represented as 8-bit NumPy arrays with intensity values ranging from 0 to 255. Working on a single two-dimensional grayscale intensity matrix reduces the computational load compared to processing the three color channels separately or simultaneously. It allows for rigorous and direct control over the application of chaotic maps and noise models, avoiding unnecessary chromatic distortions and focusing the analysis solely on the structural and cryptographic robustness of the pixel matrix.
 
 \subsection{Dual watermark}
 
