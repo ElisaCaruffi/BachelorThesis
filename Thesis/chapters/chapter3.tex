@@ -4,6 +4,56 @@ In this chapter, we will be talking about how this project was structured. We’
 
 \section{Blockchain system architecture}
 
+This chapter presents the experimental framework used to simulate the transmission of image data through a communication channel, leveraging standard benchmark datasets to evaluate the performance of the proposed chaotic-injected encryption scheme. In a real-world satellite or wireless transmission scenario, data signals propagate through complex atmospheric and environmental conditions where signals suffer from attenuation, electromagnetic interference, and thermal noise. Since direct physical deployment introduces uncontrollable variables during the initial testing phase, the transmission environment is modeled through digital simulation.
+
+Consequently, given that the test images are already available at the transmitter side, the system assumes an established baseline where digital grayscale images are converted into structured bit streams, encrypted via the hybrid chaotic AES architecture operating in cipher feedback mode, and subsequently subjected to controlled stochastic degradation channels. This approach allows for a rigorous, reproducible evaluation of the cryptographic resilience and error tolerance of the system under simulated adverse transmission conditions.
+
+To evaluate the complete framework, the experimental architecture implements two distinct processing pipelines that share a common foundational stage. Both workflows originate from the raw plaintext image, which first undergoes a dual watermarking process for ownership and integrity verification before being transformed into secure ciphertext through the advanced chaotic encryption scheme. Subsequently, this encrypted payload is wrapped with transmission protection mechanisms before entering the communication environment. At this transmission stage, the protected data stream is subjected to controlled stochastic degradation models or adversarial interference.
+
+Upon reaching the receiver side, the methodology branches into two specialized operational paths tailored to different resilience and recovery objectives. The first pipeline applies forward error correction and interleaving decoding to mitigate transmission impairments, executes the decryption process to restore the underlying data stream, and finally employs specific restoration filters designed to counter each individual attack type.
+
+Conversely, the second pipeline couples the received payload with authenticated encryption and hash-based message authentication code verification to ensure robust integrity validation, proceeds with the decryption phase, and finally deploys digital inpainting algorithms to reconstruct missing or severely corrupted pixel regions. Comprehensive, step-by-step descriptions of the inner mechanics and algorithmic formulations for each of these components will be provided in the subsequent subsections.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.5cm, auto, thick, 
+        state/.style={rectangle, draw, rounded corners=4pt, minimum width=3cm, minimum height=0.8cm, align=center, fill=blue!10}
+    ]
+        \node[state] (A) {Plaintext};
+        \node[state, below of=A] (B) {Dual watermark};
+        \node[state, below of=B] (C) {Chaotic permutation};
+        \node[state, below of=C] (D) {Chaotic-injected AES};
+        \node[state, below of=D] (E) {Ciphertext};
+        \node[state, left of=E, node distance=5cm] (F) {FEC + interleaving};
+        \node[state, below of=F] (G) {Attack};
+        \node[state, below of=G] (L) {Decryption};
+        \node[state, below of=L] (M) {Recovered text};
+        \node[state, below of=M] (H) {Filters};
+        \node[state, right of=E, node distance=5cm] (I) {AEAD + HMAC};
+        \node[state, below of=I] (J) {Attack};
+        \node[state, below of=J] (N) {Decryption};
+        \node[state, below of=N] (O) {Recovered text};
+        \node[state, below of=O] (K) {Inpainting};
+        \draw[->] (A) -- (B);
+        \draw[->] (B) -- (C);
+        \draw[->] (C) -- (D);
+        \draw[->] (D) -- (E);
+        \draw[->] (E) -- node[above] {Pipeline 1} (F);
+        \draw[->] (F) -- (G);
+        \draw[->] (G) -- (L);
+        \draw[->] (L) -- (M);
+        \draw[->] (M) -- (H);
+        \draw[->] (E) -- node[above] {Pipeline 2} (I);
+        \draw[->] (I) -- (J);
+        \draw[->] (J) -- (N);
+        \draw[->] (N) -- (O);
+        \draw[->] (O) -- (K);
+    \end{tikzpicture}
+    \caption{Representation of the two pipelines.}
+    \label{fig:mio_grafo}
+\end{figure}
+
 \section{Cryptographic system}
 
 \subsection{Dual watermark}
