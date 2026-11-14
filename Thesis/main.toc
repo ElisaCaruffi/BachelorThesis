@@ -17,32 +17,32 @@
 \contentsline {chapter}{\numberline {3}System architecture}{14}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Blockchain system architecture}{14}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Cryptographic system}{16}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Dual watermark}{16}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Chaotic advanced}{16}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Key generation and maps}{16}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}S-Box implementation}{16}{subsection.3.2.4}%
-\contentsline {section}{\numberline {3.3}Pipeline 1}{16}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}FEC \& interleaving}{16}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Filters}{16}{subsection.3.3.2}%
-\contentsline {section}{\numberline {3.4}Pipeline 2}{16}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Tiled AEAD \& HMAC}{16}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Inpainting}{16}{subsection.3.4.2}%
-\contentsline {chapter}{\numberline {4}Security and cryptographic properties}{17}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Metrics}{17}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Plaintext sensibility}{17}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}NPCR and UACI}{17}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Shannon entropy}{17}{subsection.4.2.2}%
-\contentsline {section}{\numberline {4.3}Key sensibility}{17}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}NPCR and UACI}{17}{subsection.4.3.1}%
-\contentsline {section}{\numberline {4.4}SAC on S-Boxes}{17}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Data analysis}{18}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Spacial correlation between pixels}{18}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Heatmaps}{18}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Noise comparison between pipelines}{18}{subsection.5.2.1}%
-\contentsline {chapter}{\numberline {6}Performance and noise immunity}{19}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Performance Degradation Curves}{19}{section.6.1}%
-\contentsline {subsection}{\numberline {6.1.1}Breakpoint analysis}{19}{subsection.6.1.1}%
-\contentsline {section}{\numberline {6.2}Computational Complexity}{19}{section.6.2}%
-\contentsline {chapter}{\numberline {7}Conclusions}{20}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Results summary}{20}{section.7.1}%
-\contentsline {chapter}{Bibliography}{21}{chapter*.6}%
+\contentsline {subsection}{\numberline {3.2.1}Dual watermark}{17}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Chaotic advanced}{17}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Key generation and maps}{17}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}S-Box implementation}{17}{subsection.3.2.4}%
+\contentsline {section}{\numberline {3.3}Pipeline 1}{17}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}FEC \& interleaving}{17}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Filters}{17}{subsection.3.3.2}%
+\contentsline {section}{\numberline {3.4}Pipeline 2}{17}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Tiled AEAD \& HMAC}{17}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Inpainting}{17}{subsection.3.4.2}%
+\contentsline {chapter}{\numberline {4}Security and cryptographic properties}{18}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Metrics}{18}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Plaintext sensibility}{18}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}NPCR and UACI}{18}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Shannon entropy}{18}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}Key sensibility}{18}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}NPCR and UACI}{18}{subsection.4.3.1}%
+\contentsline {section}{\numberline {4.4}SAC on S-Boxes}{18}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Data analysis}{19}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Spacial correlation between pixels}{19}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Heatmaps}{19}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Noise comparison between pipelines}{19}{subsection.5.2.1}%
+\contentsline {chapter}{\numberline {6}Performance and noise immunity}{20}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Performance Degradation Curves}{20}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Breakpoint analysis}{20}{subsection.6.1.1}%
+\contentsline {section}{\numberline {6.2}Computational Complexity}{20}{section.6.2}%
+\contentsline {chapter}{\numberline {7}Conclusions}{21}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Results summary}{21}{section.7.1}%
+\contentsline {chapter}{Bibliography}{22}{chapter*.7}%

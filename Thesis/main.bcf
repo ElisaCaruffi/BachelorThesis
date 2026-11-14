@@ -2398,6 +2398,9 @@
     <bcf:citekey order="23" intorder="1">attacks_book</bcf:citekey>
     <bcf:citekey order="24" intorder="1">gaussian_and_speckle</bcf:citekey>
     <bcf:citekey order="25" intorder="1">gaussian_and_speckle</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">sentinel2</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">ssdd</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">watermark1</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

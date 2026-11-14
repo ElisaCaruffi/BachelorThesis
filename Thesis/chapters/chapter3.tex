@@ -58,9 +58,33 @@ In the graph \ref{fig:mio_grafo}, we are able to see more clearly all the steps 
 
 \section{Cryptographic system}
 
+To comprehensively test the robustness of the proposed cryptographic scheme under realistic operational environments, two distinct sensor modalities were deliberately selected to address specific types of environmental and transmission noise. Optical multispectral imagery acquired from the Sentinel-2 mission via the Copernicus Data Space Ecosystem \cite{sentinel2} serves as the benchmark dataset for evaluating the system against additive Gaussian noise and impulsive salt-and-pepper disturbances, which commonly simulate sensor electronic noise and transmission bit errors in optical satellite links. Conversely, Synthetic Aperture Radar imagery obtained from the SSDD (SAR Ship Detection Dataset) \cite{ssdd} is specifically utilized to model and evaluate multiplicative speckle noise, which represents an inherent physical characteristic of coherent radar imaging systems. Utilizing these complementary datasets ensures that the defensive pipelines are rigorously tested across both optical and radar remote sensing domains against their respective dominant degradation factors.
+
 Prior to the encryption and noise corruption phase, all input images were converted from RGB to single-channel grayscale format, represented as 8-bit NumPy arrays with intensity values ranging from 0 to 255. Working on a single two-dimensional grayscale intensity matrix reduces the computational load compared to processing the three color channels separately or simultaneously. It allows for rigorous and direct control over the application of chaotic maps and noise models, avoiding unnecessary chromatic distortions and focusing the analysis solely on the structural and cryptographic robustness of the pixel matrix.
 
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/sentinel.jpg}
+        \caption{Sentinel-2 image.}
+        \label{fig:prima_img}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{img/ssdd.jpg}
+        \caption{SSDD image.}
+        \label{fig:seconda_img}
+    \end{minipage}
+    \label{fig:entrambe_immagini}
+\end{figure}
+
+This section provides a detailed breakdown of the complete operational sequence required to transform the raw plaintext image into secure ciphertext. Specifically, it examines every preparatory and cryptographic stage, starting from the conversion and structural handling of the image data up to the execution of the advanced chaotic encryption mechanism and the dynamic generation of the S-Boxes.
+
 \subsection{Dual watermark}
+
+To establish a reliable verification framework, the proposed system implements a dual watermarking architecture that bridges robust copyright protection and fragile integrity verification, closely adhering to the foundational strategies outlined in \cite{watermark1}. Specifically, the robust watermark component relies on transform-domain embedding. By dividing the image into non-overlapping eight-by-eight blocks and applying a two-dimensional discrete cosine transform, payload bits are embedded into middle-frequency coefficients by modifying the relational difference between specific matrix positions. This ensures that the embedded signature survives standard stochastic distortions introduced by noisy transmission channels. Concurrently, the fragile watermark addresses localization and tampering detection by injecting cryptographic integrity checks into the spatial domain. Through secure SHA-256 hashing governed by a predefined authentication key, block-level spatial coordinates and most-significant-bit features are mapped directly into the least significant bit of reference pixels. Consequently, any unauthorized modification or transmission corruption alters the hash verification at the receiver side, allowing the system to construct an accurate tampering mask while seamlessly integrating with the subsequent decryption and error-recovery pipelines.
 
 \subsection{Chaotic advanced}
 
