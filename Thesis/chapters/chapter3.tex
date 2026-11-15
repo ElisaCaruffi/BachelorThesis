@@ -66,18 +66,17 @@ Prior to the encryption and noise corruption phase, all input images were conver
     \centering
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{img/sentinel.jpg}
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_00_original.png}
         \caption{Sentinel-2 image.}
         \label{fig:prima_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{img/ssdd.jpg}
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_00_original.png}
         \caption{SSDD image.}
         \label{fig:seconda_img}
     \end{minipage}
-    \label{fig:entrambe_immagini}
 \end{figure}
 
 This section provides a detailed breakdown of the complete operational sequence required to transform the raw plaintext image into secure ciphertext. Specifically, it examines every preparatory and cryptographic stage, starting from the conversion and structural handling of the image data up to the execution of the advanced chaotic encryption mechanism and the dynamic generation of the S-Boxes.
@@ -155,13 +154,64 @@ In the context of remote sensing image transmission, authenticating data process
 
 From an implementation perspective, the dual watermarking framework executes both components sequentially, ensuring that the image is first protected via robust frequency-domain embedding and subsequently refined through spatial fragile watermarking. To maintain mathematical transparency and deterministic execution without relying on external black-box transforms, the two-dimensional Discrete Cosine Transform is explicitly constructed using orthogonal transformation matrices based on trigonometric functions.
 
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_01_watermark_duale.png}
+        \caption{Sentinel-2 image.}
+        \label{fig:terza_img}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_01_watermark_duale.png}
+        \caption{SSDD image.}
+        \label{fig:quarta_img}
+    \end{minipage}
+\end{figure}
+
+In the pictures above we can see that the watermark, after being applied, doesn't show on the picture itself, as it should, beacuse only the algorithms that process it should be able to tell it's there.
+
 During the robust extraction phase, payload recovery relies on evaluating the relational difference between the targeted middle-frequency coefficients, extracting binary bits through a sign threshold condition that ensures resilience against global amplitude scaling and intensity shifts. Concurrently, for the fragile authentication component, any discrepancy between the recomputed hash and the extracted least-significant bit triggers the generation of a binary tampering mask over the affected block. This explicit spatial mask serves as a crucial operational bridge to the receiving pipeline, directly guiding subsequent restoration filters or digital inpainting algorithms to reconstruct the degraded regions following chaotic decryption.
 
 \subsection{Chaotic advanced}
 
-
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_02_permutazione_caotica.png}
+        \caption{Sentinel-2 image.}
+        \label{fig:quinta_img}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_02_permutazione_caotica.png}
+        \caption{SSDD image.}
+        \label{fig:sesta_img}
+    \end{minipage}
+\end{figure}
 
 \subsection{Key generation and maps}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_03_cifratura_aes.png}
+        \caption{Sentinel-2 image.}
+        \label{fig:settima_img}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_03_cifratura_aes.png}
+        \caption{SSDD image.}
+        \label{fig:ottava_img}
+    \end{minipage}
+\end{figure}
 
 \subsection{S-Box implementation}
 
@@ -169,10 +219,112 @@ During the robust extraction phase, payload recovery relies on evaluating the re
 
 \subsection{FEC \& interleaving}
 
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe1_04_fec.png}
+        \caption{Sentinel-2 image.}
+        \label{fig:nona_img}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe1_04_fec.png}
+        \caption{SSDD image.}
+        \label{fig:decima_img}
+    \end{minipage}
+\end{figure}
+
 \subsection{Filters}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe1_05_subito_decifrata.png}
+        \caption{Sentinel-2 image.}
+        \label{fig:undicesima_img}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe1_05_subito_decifrata.png}
+        \caption{SSDD image.}
+        \label{fig:dodicesima_img}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe1_06_filtri_ristorati.png}
+        \caption{Sentinel-2 image.}
+        \label{fig:tredicesima_img}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe1_06_filtri_ristorati.png}
+        \caption{SSDD image.}
+        \label{fig:quattordicesima_img}
+    \end{minipage}
+\end{figure}
 
 \section{Pipeline 2}
 
 \subsection{Tiled AEAD \& HMAC}
 
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe2_04_aead.png}
+        \caption{Sentinel-2 image.}
+        \label{fig:quindicesima_img}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe2_04_aead.png}
+        \caption{SSDD image.}
+        \label{fig:sedicesima_img}
+    \end{minipage}
+\end{figure}
+
 \subsection{Inpainting}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe2_05_subito_decifrata.png}
+        \caption{Sentinel-2 image.}
+        \label{fig:diciassettesima_img}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe2_05_subito_decifrata.png}
+        \caption{SSDD image.}
+        \label{fig:diciottesima_img}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe2_06_inpainting.png}
+        \caption{Sentinel-2 image.}
+        \label{fig:diciannovesima_img}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe2_06_inpainting.png}
+        \caption{SSDD image.}
+        \label{fig:ventesima_img}
+    \end{minipage}
+\end{figure}
