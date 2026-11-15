@@ -9,17 +9,14 @@ class ChaoticAdvancedCrypto:
     @staticmethod
     def chaotic_permute(img: numpy.ndarray, seed: int = 42) -> tuple:
         h, w = img.shape
-        n = h * w        
-        # Inizializzazione della mappa caotica
+        n = h * w
         r = 3.999999
-        x = ((seed % 100000) + 1) / 100001.0        
-        # Generazione vettoriale dell'orbita caotica
+        x = ((seed % 100000) + 1) / 100001.0
         chaotic_seq = numpy.empty(n, dtype=numpy.float64)
         curr = x
         for i in range(n):
             curr = r * curr * (1.0 - curr)
             chaotic_seq[i] = curr
-        # numpy.argsort genera una permutazione biunivoca perfetta in una frazione di secondo
         indices = numpy.argsort(chaotic_seq)        
         flat_img = img.flatten()
         permuted_flat = flat_img[indices]
@@ -42,7 +39,6 @@ class ChaoticAdvancedCrypto:
         if x <= 0.0 or x >= 1.0:
             x = 0.314159265
         r = 3.999 + ((seed_int >> 8) % 1000) * 1e-6
-        # Warmup
         for _ in range(500):
             x = r * x * (1.0 - x)
         sbox_set = set()
@@ -54,11 +50,3 @@ class ChaoticAdvancedCrypto:
                 sbox_set.add(byte_val)
                 dynamic_sbox.append(byte_val)
         return frame_key, dynamic_sbox, seed_int
-
-"""
-fonti:
-    J. Fridrich, "Symmetric ciphers based on two-dimensional chaotic maps"
-    G. Chen, Y. Mao, C. K. Chui, "A symmetric image encryption scheme based on 3D chaotic cat maps"
-    C. K. Volos, I. M. Kyprianidis, I. N. Stouboulos, "Image encryption process based on chaotic synchronization phenomena"
-    N. K. Pareek, V. Patidar, K. K. Sud, "Image encryption using chaotic logistic map"
-"""

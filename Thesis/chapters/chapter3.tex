@@ -84,15 +84,82 @@ This section provides a detailed breakdown of the complete operational sequence 
 
 \subsection{Dual watermark}
 
-As explained in the book, to resist noise or compression, we can insert some watermarks in trustworthy transformed domains, such as the DCT (Discrete Cosine Transform) domain or the Fourier domain; this can be done with the use of redundant embedding or by taking advantage of coefficients with medium or high perceptual meaning.
+As explained in the book \cite{watermark_book}, to resist noise or compression, we can insert some watermarks in trustworthy transformed domains, such as the DCT (Discrete Cosine Transform) domain or the Fourier domain; this can be done with the use of redundant embedding or by taking advantage of coefficients with medium or high perceptual meaning.
 
-In the code, a function divides the image into non-overlapping blocks of 8x8 pixels and then executes the bidimensional DCT. The payload bit is incorporated by modifying a specific difference relationship between the medium frequency coefficients [3, 4] and [4, 3]; this process uses an alpha factor. This method can guarantee that the payload will be resistant to the channel’s stochastic noise.
+In the code, a function divides the image into non-overlapping blocks of 8x8 pixels and then executes the bidimensional DCT. The payload bit is incorporated by modifying a specific difference relationship between the medium frequency coefficients [3, 4] and [4, 3]; this process uses an alpha factor. This method can guarantee that the payload will be resistant to the channel’s stochastic noise. The division into 8x8 pixel blocks of the image is done this way to also maintain strength against loss of information.
+
+\begin{algorithm}
+\caption{Robust DCT Watermark Embedding (\texttt{embed\_robust})}
+\begin{algorithmic}[1]
+\Require Image matrix $I$, payload bits $B$, scaling factor $\alpha$, block size $N = 8$
+\Ensure Watermarked image $I_{w}$
+\State $I_f \gets \text{float}(I)$, $h, w \gets \text{shape}(I)$
+\State $bit\_idx \gets 0$
+\For{$r = 0$ to $h - N$ step $N$}
+    \For{$c = 0$ to $w - N$ step $N$}
+        \If{$bit\_idx \geq \text{length}(B)$}
+            \State \textbf{break}
+        \EndIf
+        \State $\text{block} \gets I_f[r:r+N, c:c+N]$
+        \State $\text{coeff} \gets \text{DCT2D}(\text{block})$
+        \State $b \gets B[bit\_idx]$
+        \State $\delta \gets \alpha \text{ if } b == 1 \text{ else } -\alpha$
+        \State $\text{coeff}[3, 4] \gets \text{coeff}[3, 4] + \delta$
+        \State $\text{coeff}[4, 3] \gets \text{coeff}[4, 3] - \delta$
+        \State $I_f[r:r+N, c:c+N] \gets \text{IDCT2D}(\text{coeff})$
+        \State $bit\_idx \gets bit\_idx + 1$
+    \EndFor
+\EndFor
+\State \textbf{return} $\text{clip}(\text{round}(I_f), 0, 255)$
+\end{algorithmic}
+\end{algorithm}
+
+This approach is particularly optimal when the damages are caused by additive noise, but in all cases, it guarantees that, when needed, the payload is going to be extracted nonetheless. Also, the use of DCT coefficients assures that the system is more resilient compared to those that are only based upon pure linear correlation.
+
+\begin{algorithm}
+\caption{Fragile Tamper Detection (\texttt{detect\_fragile})}
+\begin{algorithmic}[1]
+\Require Received image $I_{rx}$, authentication key $K_{auth}$, block size $N = 8$
+\Ensure Binary tampering mask $M_{tamper}$
+\State $h, w \gets \text{shape}(I_{rx})$
+\State $M_{tamper} \gets \text{zeros}(h, w)$
+\For{$r = 0$ to $h - N$ step $N$}
+    \For{$c = 0$ to $w - N$ step $N$}
+        \State $\text{block} \gets I_{rx}[r:r+N, c:c+N]$
+        \State $\text{msb\_data} \gets (\text{block} \land 0\text{xFE})$
+        \State $\text{coord\_str} \gets r + \text{"\_"} + c$
+        \State $h_{expected} \gets \text{SHA256}(K_{auth} \parallel \text{coord\_str} \parallel \text{msb\_data})[0] \land 0\text{x01}$
+        \State $lsb_{actual} \gets \text{block}[0, 0] \land 0\text{x01}$
+        \If{$h_{expected} \neq lsb_{actual}$}
+            \State $M_{tamper}[r:r+N, c:c+N] \gets 255$
+        \EndIf
+    \EndFor
+\EndFor
+\State \textbf{return} $M_{tamper}$
+\end{algorithmic}
+\end{algorithm}
+
+By using linear filtering, the image is modified in the spatial domain, acting like one of its attenuations of frequency. When considering white noise watermarks, we need to take into consideration that those tend to hit high frequencies, therefore medium frequencies patterns survive better in those scenarios. As we’ll see later in the first pipeline, this is important to consider when implementing the restoration filter due to the fact that when they are combined with the watermark techniques, they offer a better structural protection of the image integrity.
+
+The primary focus of the research is directed toward transmission channel errors, stochastic volumetric noise models, and adversarial payload corruption rather than unconstrained affine geometric manipulations; for this reason, the problem that those kinds of attacks could bring to the channel was not taken into consideration.
+
+Fragile watermarks are signals that destroy themselves if the image is modified; they are in fact used to see if there have been any alterations. Those kinds of watermarks need to be reversible in a way so that the original image can then later be recovered as it was in principle.
+
+To validate the integrity verification mechanism implemented through the fragile watermarking component, reference is made to foundational steganographic principles regarding LSB modifications \cite{watermark}: manipulating the LSBs of digital imagery alters the complex non-linear relationships across bit-planes, which can be quantitatively modeled using regular and singular pixel group statistics. While classical steganalysis leverages these statistical shifts to detect hidden messages, our architecture intentionally harnesses LSB manipulation in a controlled, cryptographic manner. By embedding hashed integrity digests derived from block-level spatial coordinates and most-significant-bit features directly into reference LSBs, any malicious transmission corruption or tampering disrupts the expected verification consistency. This enables the construction of precise binary tampering masks at the receiver side, ensuring robust structural authentication that perfectly complements the transform-domain robust watermarking and chaotic AES decryption pipelines.
 
 In the code, a second component computes a SHA-256 hash based on an authentication key, the spatial coordinates of the block, and the most significant bits of the block itself. This hash then gets incorporated directly into the least significant bit of the initial pixel of the block. During verification, if the block was tampered with, the hash that gets computed again won’t correspond to the LSB extracted; from this moment, a binary tamper mark is going to be created. In this way, the system created doesn’t only pursue robustness through the DCT, but also implements a fragile authentication mechanism that also localizes damages, which is great in the context of image transmissions.
 
-This approach is particularly optimal when the damages are caused by additive noise, but in all cases, it guarantees that when needed, the payload is going to be extracted nonetheless. Also, the use of DCT coefficients assures that the system is more resilient compared to those that are only based upon pure linear correlation.
+To achieve spatial accountability, the proposed architecture incorporates a localization mechanism that generates precise tampering masks, addressing the principles detailed in content authentication frameworks. While block-wise and sample-wise authentication methods are traditionally susceptible to structural vulnerabilities such as collage attacks, where adversaries attempt to reconstruct valid outputs by rearranging authentic blocks from different sources, our fragile watermarking scheme mitigates this risk. By incorporating block spatial coordinates and secret authentication keys directly into the SHA-256 hash generation alongside most-significant-bit data, unauthorized block-swapping or spatial shifting is reliably detected. Furthermore, the identification of corrupted regions through tamper masks directly feeds into the recovery phase, supporting the dual-pipeline restoration strategy where dedicated error correction, restoration filters, or digital inpainting algorithms reconstruct the degraded imagery following chaotic decryption.
+
+In the context of remote sensing image transmission, authenticating data processed through noisy channels requires a careful balance between tolerating legitimate channel degradations and detecting malicious tampering, echoing the principles of selective and semi-fragile authentication. While semi-fragile schemes are typically engineered to survive specific transform-domain quantization levels while collapsing under structural modifications, our hybrid framework addresses channel impairments through dedicated error correction and restoration pipelines rather than discarding payload validity solely via transform-domain quantization thresholds. By combining transform-domain robust watermarking for payload persistence with spatial hash-based fragile watermarking for precise tamper localization, the system successfully distinguishes between acceptable stochastic transmission noise and unauthorized structural alterations, ensuring rigorous operational reliability for Sentinel-2 and SSDD datasets.
+
+From an implementation perspective, the dual watermarking framework executes both components sequentially, ensuring that the image is first protected via robust frequency-domain embedding and subsequently refined through spatial fragile watermarking. To maintain mathematical transparency and deterministic execution without relying on external black-box transforms, the two-dimensional Discrete Cosine Transform is explicitly constructed using orthogonal transformation matrices based on trigonometric functions.
+
+During the robust extraction phase, payload recovery relies on evaluating the relational difference between the targeted middle-frequency coefficients, extracting binary bits through a sign threshold condition that ensures resilience against global amplitude scaling and intensity shifts. Concurrently, for the fragile authentication component, any discrepancy between the recomputed hash and the extracted least-significant bit triggers the generation of a binary tampering mask over the affected block. This explicit spatial mask serves as a crucial operational bridge to the receiving pipeline, directly guiding subsequent restoration filters or digital inpainting algorithms to reconstruct the degraded regions following chaotic decryption.
 
 \subsection{Chaotic advanced}
+
+
 
 \subsection{Key generation and maps}
 

@@ -666,6 +666,92 @@
       \field{title}{{Official-SSDD}: {SAR} Ship Detection Dataset}
       \field{year}{2021}
     \endentry
+    \entry{watermark_book}{book}{}{}
+      \name{author}{5}{}{%
+        {{hash=d2eb6afd8a260671f717305b2c9e688a}{%
+           family={Cox},
+           familyi={C\bibinitperiod},
+           given={Ingemar},
+           giveni={I\bibinitperiod}}}%
+        {{hash=03bc9e608b9401b81f565fece7e8ee8c}{%
+           family={Miller},
+           familyi={M\bibinitperiod},
+           given={Matthew},
+           giveni={M\bibinitperiod}}}%
+        {{hash=63b4c190045a9468a9a740b72a8128c1}{%
+           family={Bloom},
+           familyi={B\bibinitperiod},
+           given={Jeffrey},
+           giveni={J\bibinitperiod}}}%
+        {{hash=0b7ff038c1a27c940c01a4fd0cc68365}{%
+           family={Fridrich},
+           familyi={F\bibinitperiod},
+           given={Jessica},
+           giveni={J\bibinitperiod}}}%
+        {{hash=2e49fb654856efd6b3a84601e3174474}{%
+           family={Kalker},
+           familyi={K\bibinitperiod},
+           given={Ton},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{6d70e23f228d9c5e21260a40d7a10526}
+      \strng{fullhash}{578efc351bfaf142787a32fd98783e54}
+      \strng{fullhashraw}{578efc351bfaf142787a32fd98783e54}
+      \strng{bibnamehash}{6d70e23f228d9c5e21260a40d7a10526}
+      \strng{authorbibnamehash}{6d70e23f228d9c5e21260a40d7a10526}
+      \strng{authornamehash}{6d70e23f228d9c5e21260a40d7a10526}
+      \strng{authorfullhash}{578efc351bfaf142787a32fd98783e54}
+      \strng{authorfullhashraw}{578efc351bfaf142787a32fd98783e54}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Digital Watermarking and Steganography}
+      \field{month}{01}
+      \field{title}{Digital Watermarking and Steganography}
+      \field{year}{2007}
+      \verb{doi}
+      \verb 10.1016/B978-0-12-372585-1.X5001-3
+      \endverb
+    \endentry
+    \entry{watermark}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=0b7ff038c1a27c940c01a4fd0cc68365}{%
+           family={Fridrich},
+           familyi={F\bibinitperiod},
+           given={Jessica},
+           giveni={J\bibinitperiod}}}%
+        {{hash=fc51bff58ab51b5b547dede064993421}{%
+           family={Goljan},
+           familyi={G\bibinitperiod},
+           given={Miroslav},
+           giveni={M\bibinitperiod}}}%
+        {{hash=3943dbdcbcb6d6cc1861ad4c6102bea5}{%
+           family={Du},
+           familyi={D\bibinitperiod},
+           given={Rui},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{fullhash}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{fullhashraw}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{bibnamehash}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{authorbibnamehash}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{authornamehash}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{authorfullhash}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{authorfullhashraw}{b67f8006dc29e2bb574e3667a1465aa6}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the 2001 Workshop on Multimedia and Security: New Challenges}
+      \field{month}{10}
+      \field{title}{Reliable Detection of LSB Steganography in Color and Grayscale Images}
+      \field{year}{2002}
+      \verb{doi}
+      \verb 10.1145/1232454.1232466
+      \endverb
+    \endentry
   \enddatalist
 \endrefsection
 \endinput
