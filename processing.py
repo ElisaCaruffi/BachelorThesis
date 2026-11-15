@@ -13,22 +13,35 @@ from attacks import gaussian, speckle, salt_and_pepper
 from filters import lee_defense, median_defense, inpaint_tiles_defense
 
 def run_complete_pipeline():
+    # Ottiene la cartella principale in cui si trova lo script
     base_dir = os.path.dirname(os.path.abspath(__file__))
     img_dir = os.path.join(base_dir, "Thesis", "img")
     output_dir = os.path.join(base_dir, "risultati_complessivi", "process")
     
+    # Crea la cartella di output se non esiste
     os.makedirs(output_dir, exist_ok=True)
+    print(f"Cartella di output creata/verificata in: {output_dir}")
+    print(f"Cerco le immagini in: {img_dir}")
     
-    image_names = ["sentinel.jpg", "ssdd.jpg"]
+    # Possibili nomi/estensioni base da cercare
+    target_bases = ["sentinel", "ssdd"]
     
-    for img_name in image_names:
-        img_path = os.path.join(img_dir, img_name)
-        if not os.path.exists(img_path):
-            print(f"Attenzione: Immagine non trovata a {img_path}. Salto...")
+    for base_name in target_bases:
+        img_path = None
+        # Cerca se esiste con estensione jpg, jpeg o png
+        for ext in [".jpg", ".jpeg", ".png", ".JPG", ".JPEG", ".PNG"]:
+            potential_path = os.path.join(img_dir, base_name + ext)
+            if os.path.exists(potential_path):
+                img_path = potential_path
+                img_name = base_name + ext
+                break
+                
+        if not img_path:
+            print(f"Attenzione: Immagine per '{base_name}' (.jpg/.png) non trovata in {img_dir}. Salto...")
             continue
             
-        print(f"Elaborazione dell'immagine: {img_name}")
-        prefix = os.path.splitext(img_name)[0]
+        print(f"\nElaborazione dell'immagine: {img_name}")
+        prefix = base_name
         
         # Caricamento e conversione in scala di grigi (8-bit numpy array)
         img_raw = plt.imread(img_path)
@@ -37,7 +50,7 @@ def run_complete_pipeline():
         else:
             img_gray = img_raw.astype(np.uint8)
             
-        # Salvataggio immagine originale di partenza
+        # Salvataggio immagine originale
         plt.imsave(os.path.join(output_dir, f"{prefix}_00_original.png"), img_gray, cmap='gray')
         
         # -----------------------------------------------------------------
@@ -70,14 +83,6 @@ def run_complete_pipeline():
         cipher_vis = cipher_array[:h*w].reshape(h, w)
         plt.imsave(os.path.join(output_dir, f"{prefix}_03_cifratura_aes.png"), cipher_vis, cmap='gray')
         
-        # -----------------------------------------------------------------
-        # SIMULAZIONE CANALE DI TRASMISSIONE E ATTACCO SUL CIPHERTEXT
-        # -----------------------------------------------------------------
-        if "sentinel" in prefix.lower():
-            attacked_vis = gaussian(cipher_vis, mean=0.0, z=0.02, p=0.1)
-        else:
-            attacked_vis = speckle(cipher_vis, z=0.05, p=0.15)
-            
         # =================================================================
         # PIPELINE 1: FEC + INTERLEAVING + FILTRI DI RESTAURO
         # =================================================================
@@ -86,7 +91,6 @@ def run_complete_pipeline():
         encoded_bytes = fec_engine.encode(raw_bytes)
         interleaved_bytes, orig_len, pad_len = fec_engine.interleave(encoded_bytes)
         
-        # Simulazione rumore sul canale interfoliato
         noisy_stream = bytearray(interleaved_bytes)
         np.random.seed(123)
         noise_indices = np.random.choice(len(noisy_stream), size=int(0.02 * len(noisy_stream)), replace=False)
@@ -97,16 +101,13 @@ def run_complete_pipeline():
         decoded_bytes = fec_engine.decode(deinterleaved_bytes)
         cleaned_cipher_array = np.frombuffer(decoded_bytes, dtype=np.uint8)
         
-        # 1. Immagine dopo FEC
         img_fec_vis = cleaned_cipher_array[:h*w].reshape(h, w)
         plt.imsave(os.path.join(output_dir, f"{prefix}_pipe1_04_fec.png"), img_fec_vis, cmap='gray')
         
-        # 2. Subito decifrata (prima del restauro)
         decrypted_pipe1 = aes_engine.decrypt_image(cleaned_cipher_array, original_shape=orig_shape)
         restored_pipe1 = ChaoticAdvancedCrypto.chaotic_inverse_permute(decrypted_pipe1, indices)
         plt.imsave(os.path.join(output_dir, f"{prefix}_pipe1_05_subito_decifrata.png"), restored_pipe1, cmap='gray')
         
-        # 3. Filtri di restauro finali
         if "sentinel" in prefix.lower():
             filtered_img = median_defense(restored_pipe1, k=3)
         else:
@@ -131,16 +132,15 @@ def run_complete_pipeline():
                 
         aead_restored, missing_mask, stats = aead_engine.verify_and_decrypt(received_tiles, full_shape)
         
-        # 1. Immagine dopo AEAD
         plt.imsave(os.path.join(output_dir, f"{prefix}_pipe2_04_aead.png"), aead_restored, cmap='gray')
         
-        # 2. Subito decifrata (prima dell'inpainting)
         restored_pipe2 = ChaoticAdvancedCrypto.chaotic_inverse_permute(aead_restored, indices)
         plt.imsave(os.path.join(output_dir, f"{prefix}_pipe2_05_subito_decifrata.png"), restored_pipe2, cmap='gray')
         
-        # 3. Inpainting digitale sulle tile danneggiate/scartate
         inpainted_img = inpaint_tiles_defense(restored_pipe2, missing_mask, tile_size=16)
         plt.imsave(os.path.join(output_dir, f"{prefix}_pipe2_06_inpainting.png"), inpainted_img, cmap='gray')
+        
+    print("\nElaborazione completata con successo! Controlla la cartella 'risultati_complessivi/process/'.")
 
 if __name__ == "__main__":
     run_complete_pipeline()
