@@ -354,6 +354,10 @@ We can see the encrypted images in 3.8 and 3.9.
 
 \section{Pipeline 1}
 
+The first transmission and restoration paradigm, designated as Pipeline 1, focuses on classical channel coding coupled with spatial domain post-processing. Specifically, this approach leverages FEC (Forward Error Correction) combined with bit interleaving to protect the chaotic ciphertext against burst and random channel impairments typically induced by satellite transmission environments.
+
+Upon reception and channel decoding, the data stream is decrypted and inversely permuted to reconstruct the visual domain. If minor residual errors persist within the decrypted stream despite channel coding, dedicated spatial defense filters are selectively applied to suppress remaining noise artifacts while preserving structural image features. A comprehensive evaluation of its error resilience, comparative performance metrics, and stress-test degradation curves is provided in the subsequent evaluation chapters.
+
 \subsection{FEC \& interleaving}
 
 \begin{figure}[htbp]
