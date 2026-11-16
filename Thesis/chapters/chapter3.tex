@@ -177,6 +177,67 @@ During the robust extraction phase, payload recovery relies on evaluating the re
 
 \subsection{Chaotic advanced}
 
+To establish a robust cryptographic core for the transmission framework, the architecture adopts foundational principles from chaos-based image encryption literature \cite{chaotic_advanced}, specifically addressing the inherent bulk capacity and high spatial correlation typical of remote sensing imagery. As demonstrated in seminal studies regarding multidimensional chaotic mixing, conventional block ciphers often struggle with the direct diffusion and confusion requirements of two-dimensional arrays. To overcome this limitation, the system integrates a dual mechanism of spatial pixel scrambling and dynamic parameter derivation. 
+
+The literature \cite{advanced} emphasizes that the effectiveness of modern chaos-based encryption schemes relies on a sufficiently large key space, constructed by exploiting the sensitivity of structural parameters and initial conditions in nonlinear systems. Furthermore, to reinforce the cryptographic robustness, the architecture incorporates principles of chaotic randomness and parameter sensitivity as explored in advanced nonlinear dynamics literature \cite{permutation}. As demonstrated in studies involving true random bit generation and chaotic synchronization phenomena, the security of modern chaos-based encryption relies heavily on secret private keys defined by the initial conditions and control parameters of nonlinear maps. 
+
+In the implemented framework, the derivation of session keys and dynamic substitution parameters is implemented through a function that combines a master seed, a frame identifier, and the cryptographic SHA-256 hash of the data to deterministically yet unpredictably derive the session key and the chaotic map parameters. This design ensures extreme sensitivity to initial states and parameter configurations, providing strong confusion and diffusion properties that protect the encrypted Sentinel-2 and SAR SSDD payloads against structural vulnerabilities, ensuring that even minor variations in initial states yield entirely uncorrelated chaotic trajectories and effectively thwarting statistical and differential attacks.
+
+\begin{algorithm}
+\caption{Frame Parameters and S-Box (\texttt{derive\_frame\_parameters})}
+\begin{algorithmic}[1]
+\State \textbf{Input:} \text{frame\_data}, \text{frame\_id}, \text{master\_seed}
+\State \textbf{Output:} \text{frame\_key}, \text{dynamic\_sbox}, \text{seed\_int}
+\State $\text{frame\_hash} \leftarrow \text{SHA256}(\text{frame\_data})$
+\State $\text{seed\_material} \leftarrow \text{SHA256}(\text{master\_seed} \parallel \text{frame\_id} \parallel \text{frame\_hash})$
+\State $\text{frame\_key} \leftarrow \text{seed\_material}[0:16]$
+\State $\text{seed\_int} \leftarrow \text{IntFromBytes}(\text{seed\_material}[16:])$
+\State $x \leftarrow (\text{seed\_int} \bmod 100000) / 100000.0$
+\State $r \leftarrow 3.999 + ((\text{seed\_int} \gg 8) \bmod 1000) \times 10^{-6}$
+\For{$i = 1$ \textbf{to} $500$} \Comment{Warm-up phase to eliminate transients}
+    \State $x \leftarrow r \cdot x \cdot (1.0 - x)$
+\EndFor
+\State $\text{sbox\_set} \leftarrow \emptyset$, $\text{dynamic\_sbox} \leftarrow []$
+\While{$\text{length}(\text{dynamic\_sbox}) < 256$}
+    \State $x \leftarrow r \cdot x \cdot (1.0 - x)$
+    \State $\text{byte\_val} \leftarrow \lfloor x \cdot 10^6 \rfloor \bmod 256$
+    \If{$\text{byte\_val} \notin \text{sbox\_set}$}
+        \State $\text{sbox\_set.add}(\text{byte\_val})$
+        \State $\text{dynamic\_sbox.append}(\text{byte\_val})$
+    \EndIf
+\EndWhile
+\State \textbf{return} $\text{frame\_key}, \text{dynamic\_sbox}, \text{seed\_int}$
+\end{algorithmic}
+\end{algorithm}
+
+Previous studies thoroughly discuss the importance of disrupting strong correlations among adjacent pixels to generate uniform distributions and resist statistical attacks. This theoretical foundation justifies the combined use of chaotic pixel permutation and dynamic S-Box generation, ensuring robust confusion and diffusion properties as further validated in the security evaluation chapters. 
+
+In alignment with the design paradigms of mixing initial conditions and phase-space iterations over finite lattices, the permutation method utilizes one-dimensional chaotic map orbits to generate pseudo-random sequences, which are subsequently sorted to establish bijective spatial permutations. 
+
+\begin{algorithm}
+\caption{Chaotic Pixel Permutation (texttt{chaotic\_permute})}
+\begin{algorithmic}[1]
+\State \textbf{Input:} $\text{img}$ (2D NumPy array), $\text{seed}$
+\State \textbf{Output:} $\text{permuted\_img}$, $\text{indices}$
+\State $h, w \leftarrow \text{shape}(\text{img})$
+\State $n \leftarrow h \cdot w$
+\State $r \leftarrow 3.999999$
+\State $x \leftarrow ((\text{seed} \bmod 100000) + 1) / 100001.0$
+\State $\text{chaotic\_seq} \leftarrow \text{EmptyArray}(n)$
+\For{$i = 0$ \textbf{to} $n-1$}
+    \State $x \leftarrow r \cdot x \cdot (1.0 - x)$
+    \State $\text{chaotic\_seq}[i] \leftarrow x$
+\EndFor
+\State $\text{indices} \leftarrow \text{Argsort}(\text{chaotic\_seq})$ \Comment{Bijective permutation indices}
+\State $\text{flat\_img} \leftarrow \text{Flatten}(\text{img})$
+\State $\text{permuted\_flat} \leftarrow \text{flat\_img}[\text{indices}]$
+\State $\text{permuted\_img} \leftarrow \text{Reshape}(\text{permuted\_flat}, (h, w))$
+\State \textbf{return} $\text{permuted\_img}, \text{indices}$
+\end{algorithmic}
+\end{algorithm}
+
+In the pictures \ref{fig:quinta_img} and \ref{fig:sesta_img} we can see the chaotic permutation applied to the images.
+
 \begin{figure}[htbp]
     \centering
     \begin{minipage}{0.48\textwidth}
@@ -196,6 +257,84 @@ During the robust extraction phase, payload recovery relies on evaluating the re
 
 \subsection{Key generation and maps}
 
+In the cryptographic architecture, the key generation and initialization process bridges master cryptographic secrets with deterministic nonlinear dynamics. Rather than relying solely on static keys, the system derives session-specific parameters dynamically. As implemented in the codebase, a master seed and a frame-specific identifier are combined with the cryptographic SHA-256 hash of the input data to produce a robust seed material. From this material, a 16-byte session key and precise numerical parameters (such as initial conditions $x_0$ and control parameters like $r$ or $\mu$) are extracted.
+
+These parameters initialize various chaotic maps and multidimensional dynamical systems categorized into three distinct dimensional tiers:
+    \begin{itemize}
+        \item 1D maps: includes the logistic map, tent map, Chebyshev map, and sine map, which operate on scalar iterative state transformations;
+        \item 2D maps: includes the Arnold cat map, standard map, and Hénon map, which perform spatial or phase-space folding and stretching;
+        \item 3D differential systems: includes continuous-time systems governed by sets of coupled differential equations (Lorenz, Chen, and Rössler systems) solved numerically using fourth-order Runge-Kutta ($\text{RK4}$) integration steps.
+    \end{itemize}
+
+A critical operational step implemented across all chaotic map functions is the warm-up phase. Before extracting any values for cryptographic use, each map or system is iterated for a predefined number of transient steps (ranging from 500 to 2000 cycles). This warm-up period discards initial transient states and ensures that the system's trajectory has fully converged onto its strange attractor, yielding maximum entropy and eliminating any dependency on predictable starting transients.
+
+\begin{algorithm}
+\caption{Chaos-Based S-Box Generation via Logistic Map}
+\begin{algorithmic}[1]
+\State \textbf{Input:} Initial state $x_0$, control parameter $r$, warm-up steps $W$
+\State \textbf{Output:} Dynamic S-Box array of 256 unique byte values
+\State $x \leftarrow x_0$
+\For{$i = 1$ \textbf{to} $W$}
+    \State $x \leftarrow r \cdot x \cdot (1.0 - x) \quad$
+\EndFor
+\State $\text{SBOX} \leftarrow \emptyset$
+\While{$\text{length}(\text{SBOX}) < 256$}
+    \State $x \leftarrow r \cdot x \cdot (1.0 - x)$
+    \State $\text{val} \leftarrow \lfloor x \cdot 10^8 \rfloor \bmod 256 \quad$
+    \If{$\text{val} \notin \text{SBOX}$}
+        \State $\text{append}(\text{SBOX}, \text{val}) \quad$
+    \EndIf
+\EndWhile
+\State \textbf{return} $\text{SBOX}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{S-Box implementation}
+
+The core innovation in the cipher integration is replacing the static, algebraic Rijndael Substitution Box of standard AES with a dynamically generated, chaos-derived custom S-Box. The continuous or floating-point sequences produced by the chaotic maps are discretized, scaled, and mapped into the integer byte domain spanning from 0 to 255.
+
+To ensure that the resulting substitution table functions as a valid cryptographic S-Box, the code implements a strict rejection sampling algorithm. As the chaotic map iterates, each generated value is scaled and modulated to a candidate byte integer. The algorithm checks whether this byte already exists within the current S-Box collection. If the value is unique, it is appended; if it is a duplicate, it is discarded. This iterative filtering continues until exactly 256 unique byte values are collected, forming a complete, bijective substitution permutation.
+
+Once generated, this custom 256-element list is passed directly to the AES cipher engine during initialization. The engine performs two vital preparatory actions:
+    \begin{enumerate}
+        \item it adopts the custom S-Box for forward byte substitutions;
+        \item it automatically computes the exact inverse S-Box by indexing each generated substitution value back to its original plaintext position, ensuring correct decryption capability.
+    \end{enumerate}
+
+This custom S-Box fundamentally alters AES internal cryptographic operations:
+    \begin{itemize}
+        \item key expansion: during round key generation, the SubWord and RotWord functions pass bytes through the chaotic S-Box rather than the static Rijndael table, ensuring that the expanded round keys inherit the nonlinear diffusion properties of the underlying chaotic map;
+        \item state substitution: During encryption and decryption rounds, the state matrix pixels are transformed using the chaotic substitution table.
+    \end{itemize}
+
+\begin{algorithm}
+\caption{Key Expansion with Custom S-Box Substitution (\texttt{\_expand\_key})}
+\begin{algorithmic}[1]
+\State \textbf{Input:} Master key ($16$ bytes), Custom chaotic S-Box ($256$ elements)
+\State \textbf{Output:} Expanded round key matrices for AES rounds
+\State Initialize $\text{round\_key\_columns}$ from Master key bytes
+\State $i \leftarrow 1$
+\While{$\text{length}(\text{round\_key\_columns}) < 44$}
+    \State $\text{word} \leftarrow \text{last\_column of } \text{round\_key\_columns}$
+    \If{$\text{length}(\text{round\_key\_columns}) \bmod 4 == 0$}
+        \State $\text{word} \leftarrow \text{Rotate\_Left}(\text{word})$
+        \For{\textbf{each byte} $b \in \text{word}$}
+            \State $b \leftarrow \text{Custom\_SBox}[b] \quad$
+        \EndFor
+        \State $\text{word}[0] \leftarrow \text{word}[0] \oplus \text{Rcon}[i]$
+        \State $i \leftarrow i + 1$
+    \EndIf
+    \State $\text{word} \leftarrow \text{word} \oplus \text{round\_key\_columns}[\text{current\_index} - 4]$
+    \State $\text{append}(\text{round\_key\_columns}, \text{word})$
+\EndWhile
+\State \textbf{return} $\text{Group\_Into\_Round\_Matrices}(\text{round\_key\_columns})$
+\end{algorithmic}
+\end{algorithm}
+
+Finally, the customized AES engine operates in Cipher Feedback (CFB) mode to process two-dimensional image arrays. Raw image bytes are padded, encrypted using a randomized or fixed initialization vector (IV), and transformed into a secure ciphertext stream that merges AES algebraic strength with the high entropy and sensitivity of chaotic dynamics.
+
+We can see the encrypted images in 3.8 and 3.9.
+
 \begin{figure}[htbp]
     \centering
     \begin{minipage}{0.48\textwidth}
@@ -212,8 +351,6 @@ During the robust extraction phase, payload recovery relies on evaluating the re
         \label{fig:ottava_img}
     \end{minipage}
 \end{figure}
-
-\subsection{S-Box implementation}
 
 \section{Pipeline 1}
 

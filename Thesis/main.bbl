@@ -752,6 +752,139 @@
       \verb 10.1145/1232454.1232466
       \endverb
     \endentry
+    \entry{chaotic_advanced}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=c2465aadc98c418b040e810d4f8c1b79}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Guanrong},
+           giveni={G\bibinitperiod}}}%
+        {{hash=b0e5dec5d808a3701ed9ba8ee5a900e9}{%
+           family={Mao},
+           familyi={M\bibinitperiod},
+           given={Yaobin},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=547594eccd906c9d5f181a1431bd902d}{%
+           family={Chui},
+           familyi={C\bibinitperiod},
+           given={Charles\bibnamedelima K.},
+           giveni={C\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \strng{namehash}{856060c90cb8cf0321221a51891747bf}
+      \strng{fullhash}{856060c90cb8cf0321221a51891747bf}
+      \strng{fullhashraw}{856060c90cb8cf0321221a51891747bf}
+      \strng{bibnamehash}{856060c90cb8cf0321221a51891747bf}
+      \strng{authorbibnamehash}{856060c90cb8cf0321221a51891747bf}
+      \strng{authornamehash}{856060c90cb8cf0321221a51891747bf}
+      \strng{authorfullhash}{856060c90cb8cf0321221a51891747bf}
+      \strng{authorfullhashraw}{856060c90cb8cf0321221a51891747bf}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0960-0779}
+      \field{journaltitle}{Chaos, Solitons \& Fractals}
+      \field{number}{3}
+      \field{title}{A symmetric image encryption scheme based on 3D chaotic cat maps}
+      \field{volume}{21}
+      \field{year}{2004}
+      \field{pages}{749\bibrangedash 761}
+      \range{pages}{13}
+      \verb{doi}
+      \verb https://doi.org/10.1016/j.chaos.2003.12.022
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0960077903006672
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0960077903006672
+      \endverb
+    \endentry
+    \entry{advanced}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=5a6530f8ca72a1564fb1ea27b3000df1}{%
+           family={Alsafasfeh},
+           familyi={A\bibinitperiod},
+           given={Qais\bibnamedelima H.},
+           giveni={Q\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=00f2af71bd2e0006ce0220db2f5cf2cc}{%
+           family={Arfoa},
+           familyi={A\bibinitperiod},
+           given={Aouda\bibnamedelima A.},
+           giveni={A\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{67598b855fd153b29a3a23a9b9914060}
+      \strng{fullhash}{67598b855fd153b29a3a23a9b9914060}
+      \strng{fullhashraw}{67598b855fd153b29a3a23a9b9914060}
+      \strng{bibnamehash}{67598b855fd153b29a3a23a9b9914060}
+      \strng{authorbibnamehash}{67598b855fd153b29a3a23a9b9914060}
+      \strng{authornamehash}{67598b855fd153b29a3a23a9b9914060}
+      \strng{authorfullhash}{67598b855fd153b29a3a23a9b9914060}
+      \strng{authorfullhashraw}{67598b855fd153b29a3a23a9b9914060}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Signal and Information Processing}
+      \field{number}{3}
+      \field{title}{Image Encryption Based on the General Approach for Multiple Chaotic Systems}
+      \field{volume}{2}
+      \field{year}{2011}
+      \field{pages}{238\bibrangedash 244}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.4236/jsip.2011.23033
+      \endverb
+    \endentry
+    \entry{permutation}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=8480eab40863c6a359f603daf275da2f}{%
+           family={Volos},
+           familyi={V\bibinitperiod},
+           given={Ch.K.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=e6a2d7df7a541cd832b7fd146908af86}{%
+           family={Kyprianidis},
+           familyi={K\bibinitperiod},
+           given={I.M.},
+           giveni={I\bibinitperiod}}}%
+        {{hash=a01a19dd1f51bd0a93e652f432dbfde5}{%
+           family={Stouboulos},
+           familyi={S\bibinitperiod},
+           given={I.N.},
+           giveni={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{fullhash}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{fullhashraw}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{bibnamehash}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{authorbibnamehash}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{authornamehash}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{authorfullhash}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{authorfullhashraw}{b2204d2b86e66f21677b2e5d03471816}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0165-1684}
+      \field{journaltitle}{Signal Processing}
+      \field{number}{5}
+      \field{title}{Image encryption process based on chaotic synchronization phenomena}
+      \field{volume}{93}
+      \field{year}{2013}
+      \field{pages}{1328\bibrangedash 1340}
+      \range{pages}{13}
+      \verb{doi}
+      \verb https://doi.org/10.1016/j.sigpro.2012.11.008
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0165168412004033
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0165168412004033
+      \endverb
+      \keyw{True random bits generator,Chaos,Complete synchronization,Inverse π-lag synchronization,Nonlinear circuit,Encryption}
+    \endentry
   \enddatalist
 \endrefsection
 \endinput

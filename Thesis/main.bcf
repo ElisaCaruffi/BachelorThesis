@@ -2402,6 +2402,9 @@
     <bcf:citekey order="27" intorder="1">ssdd</bcf:citekey>
     <bcf:citekey order="28" intorder="1">watermark_book</bcf:citekey>
     <bcf:citekey order="29" intorder="1">watermark</bcf:citekey>
+    <bcf:citekey order="30" intorder="1">chaotic_advanced</bcf:citekey>
+    <bcf:citekey order="31" intorder="1">advanced</bcf:citekey>
+    <bcf:citekey order="32" intorder="1">permutation</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
