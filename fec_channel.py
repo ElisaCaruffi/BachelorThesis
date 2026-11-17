@@ -94,14 +94,3 @@ class NativeSatFEC:
 
 # Inizializza le LUT a caricamento modulo
 NativeSatFEC._init_luts()
-
-"""
-fonti:
-    R. W. Hamming, "Error detecting and error correcting codes"
-    C. E. Shannon, "A Mathematical Theory of Communication"
-    I. S. Reed e G. Solomon, "Polynomial Codes over Certain Finite Fields"
-    CCSDS (Consultative Committee for Space Data Systems), "TM Synchronization and Channel Coding"
-    ETSI EN 302 307, "Digital Video Broadcasting (DVB); Second generation framing structure, channel coding and modulation systems for Broadcasting, Interactive Services, News Gathering and other broadband satellite applications (DVB-S2)"
-    G. D. Forney Jr., "Burst-correcting codes for the classic Bursty channel"
-    S. Lin e D. J. Costello, "Error Control Coding: Fundamentals and Applications"
-"""

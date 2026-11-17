@@ -93,21 +93,3 @@ def inpaint_tiles_defense(img, missing_mask, tile_size):
                 reconstructed[r:r_end, c:c_end] = fill_val
                 
     return numpy.clip(reconstructed, 0, 255).astype(numpy.uint8)
-
-"""
-fonti:
-lee
-    J. S. Lee, "Digital image enhancement and noise filtering by use of local statistics"
-    J. W. Goodman, "Some fundamental properties of speckle"
-bilateral
-    C. Tomasi e R. Manduchi, "Bilateral Filtering for Gray and Color Images"
-    R. C. Gonzalez e R. E. Woods, "Digital Image Processing"
-median
-    J. W. Tukey, "Exploratory Data Analysis"
-    T. S. Huang, G. J. Yang e G. Y. Tang, "A fast two-dimensional median filtering algorithm"
-    I. Pitas e A. N. Venetsanopoulos, "Nonlinear Digital Filters: Principles and Applications"
-inpaint tiles
-    M. Bertalmio, G. Sapiro, V. Caselles e C. Ballester, "Image Inpainting"
-    A. Criminisi, P. Pérez e K. Toyama, "Region filling and exemplar-based image inpainting"
-
-"""

@@ -1,17 +1,17 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [0] Config.pm:331> INFO - Logfile is 'main.blg'
-[150] biber-MSWIN64:342> INFO - === 
-[203] Biber.pm:421> INFO - Reading 'main.bcf'
-[382] Biber.pm:1002> INFO - Found 27 citekeys in bib section 0
-[402] Biber.pm:4487> INFO - Processing section 0
-[416] Biber.pm:4678> INFO - Looking for bibtex file 'bibliography.bib' for section 0
-[499] bibtex.pm:1713> INFO - LaTeX decoding ...
-[609] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliography.bib'
-[843] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[843] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
-[843] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
-[843] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
-[868] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[889] bbl.pm:779> INFO - Output to main.bbl
-[889] Biber.pm:132> WARN - ISBN '978-0521811967' in entry 'henon_and_standard' is invalid - run biber with '--validate_datamodel' for details.
-[889] Biber.pm:134> INFO - WARNINGS: 1
+[148] biber-MSWIN64:342> INFO - === 
+[207] Biber.pm:421> INFO - Reading 'main.bcf'
+[399] Biber.pm:1002> INFO - Found 27 citekeys in bib section 0
+[419] Biber.pm:4487> INFO - Processing section 0
+[440] Biber.pm:4678> INFO - Looking for bibtex file 'bibliography.bib' for section 0
+[540] bibtex.pm:1713> INFO - LaTeX decoding ...
+[604] bibtex.pm:1519> INFO - Found BibTeX data source 'bibliography.bib'
+[963] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[963] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[963] Biber.pm:4307> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'en-US'
+[963] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[1002] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[1024] bbl.pm:779> INFO - Output to main.bbl
+[1025] Biber.pm:132> WARN - ISBN '978-0521811967' in entry 'henon_and_standard' is invalid - run biber with '--validate_datamodel' for details.
+[1025] Biber.pm:134> INFO - WARNINGS: 1

@@ -432,6 +432,25 @@ In images \ref{fig:nona_img} and \ref{fig:decima_img} we can see the result of t
 
 \subsection{Filters}
 
+Prior to the spatial filtering phase, the transmitted payloads are subjected to channel attacks, visible in \ref{fig:ventunesima_img} and \ref{fig:ventiduesima_img}, and subsequent decryption procedures, as shown in \ref{fig:undicesima_img} and \ref{fig:dodicesima_img}. The resulting restored assets are visually referenced in the following figures, demonstrating the capability of the framework to recover structural fidelity from degraded transmissions.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe1_attacked_channel.png}
+        \caption{Sentinel-2 image.}
+        \label{fig:ventunesima_img}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe1_attacked_channel.png}
+        \caption{SSDD image.}
+        \label{fig:ventiduesima_img}
+    \end{minipage}
+\end{figure}
+
 \begin{figure}[htbp]
     \centering
     \begin{minipage}{0.48\textwidth}
@@ -448,6 +467,32 @@ In images \ref{fig:nona_img} and \ref{fig:decima_img} we can see the result of t
         \label{fig:dodicesima_img}
     \end{minipage}
 \end{figure}
+
+Following the channel restoration and decryption phases, the processing pipeline incorporates spatial domain defense mechanisms designed to address potential residual distortions. Although forward error correction and decryption successfully recover the primary payload structure, environmental noise or transmission anomalies can occasionally leave localized artifacts or radiometric inconsistencies, particularly within remote sensing imagery. To counteract these effects without compromising high frequency scene details or sharp object boundaries, the architecture utilizes specialized spatial filtering techniques that selectively smooth impaired regions while protecting structural edges.
+
+Depending on the specific characteristics and nature of the channel attack inflicted during transmission, a tailored spatial defense filter is selectively deployed to effectively counteract that particular form of degradation:
+
+    \begin{itemize}
+        \item Lee filter: the design of this filtering defense mechanism is grounded in spatial domain digital image enhancement and noise reduction techniques utilizing local statistical properties \cite{gaussian_and_speckle}. The foundational framework introduces a nonrecursive approach where local means and variances are calculated within sliding spatial windows to estimate and remove noise without requiring frequency domain transforms or recursive processing, yielding an architecture well suited for parallel computation. 
+
+            Within the implemented software script, this statistical formulation is reflected through a configurable window size and localized mean and variance computations that evaluate pixel attributes to determine optimal correction weights dynamically. The local mean within a window of dimensions $(2n + 1) \times (2m + 1)$ is defined as
+            
+            $$ m_{i,j} = \frac{1}{(2n + 1)(2m + 1)} \sum_{k=i-n}^{i+n} \sum_{l=j-m}^{j+m} x_{k,l} $$
+            
+            and the corresponding local variance is evaluated as
+            
+            $$ \sigma_{i,j}^2 = \frac{1}{(2n + 1)(2m + 1)} \sum_{k=i-n}^{i+n} \sum_{l=j-m}^{j+m} (x_{k,l} - m_{i,j})^2 $$
+            
+            following the principles established in foundational literature.
+
+            To achieve computational efficiency and bypass the performance bottlenecks associated with iterative Python loops over large windows, the implementation integrates advanced vectorization strategies utilizing two dimensional cumulative sum arrays known as integral images. While the conceptual framework originates directly from Lee local statistics model, this software optimization accelerates the evaluation of sliding windows to achieve constant time complexity per pixel, thereby preserving the real time processing.
+
+            The multiplicative and combined noise sections of the foundational study describe how the algorithm adapts local gains based on signal and noise variance ratios to smooth homogeneous regions while protecting high contrast boundaries. In the current transmission framework, this capability is directed toward synthetic aperture radar payloads from the SSDD dataset that suffer from multiplicative speckle degradation. The noise threshold parameter integrated in the code acts precisely as the statistical coefficient of variation defined in the reference model to discriminate uniform areas from structural edges.
+        \item median filter:
+        \item bilateral filter:
+    \end{itemize}
+
+In \ref{fig:tredicesima_img} we can see the restoration work done by the bilateral filter used on the image attacked by the gaussian attack and in \ref{fig:quattordicesima_img} we see the defence of the Lee filter for an image attacked with the speckle attack.
 
 \begin{figure}[htbp]
     \centering
