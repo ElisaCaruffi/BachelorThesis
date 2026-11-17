@@ -171,7 +171,7 @@ From an implementation perspective, the dual watermarking framework executes bot
     \end{minipage}
 \end{figure}
 
-In the pictures above we can see that the watermark, after being applied, doesn't show on the picture itself, as it should, beacuse only the algorithms that process it should be able to tell it's there.
+In the pictures above, \ref{fig:terza_img} and \ref{fig:quarta_img}, we can see that the watermark, after being applied, doesn't show on the picture itself, as it should, beacuse only the algorithms that process it should be able to tell it's there.
 
 During the robust extraction phase, payload recovery relies on evaluating the relational difference between the targeted middle-frequency coefficients, extracting binary bits through a sign threshold condition that ensures resilience against global amplitude scaling and intensity shifts. Concurrently, for the fragile authentication component, any discrepancy between the recomputed hash and the extracted least-significant bit triggers the generation of a binary tampering mask over the affected block. This explicit spatial mask serves as a crucial operational bridge to the receiving pipeline, directly guiding subsequent restoration filters or digital inpainting algorithms to reconstruct the degraded regions following chaotic decryption.
 
@@ -333,7 +333,7 @@ This custom S-Box fundamentally alters AES internal cryptographic operations:
 
 Finally, the customized AES engine operates in Cipher Feedback (CFB) mode to process two-dimensional image arrays. Raw image bytes are padded, encrypted using a randomized or fixed initialization vector (IV), and transformed into a secure ciphertext stream that merges AES algebraic strength with the high entropy and sensitivity of chaotic dynamics.
 
-We can see the encrypted images in 3.8 and 3.9.
+We can see the encrypted images in \ref{fig:settima_img} and \ref{fig:ottava_img}.
 
 \begin{figure}[htbp]
     \centering
@@ -359,6 +359,59 @@ The first transmission and restoration paradigm, designated as Pipeline 1, focus
 Upon reception and channel decoding, the data stream is decrypted and inversely permuted to reconstruct the visual domain. If minor residual errors persist within the decrypted stream despite channel coding, dedicated spatial defense filters are selectively applied to suppress remaining noise artifacts while preserving structural image features. A comprehensive evaluation of its error resilience, comparative performance metrics, and stress-test degradation curves is provided in the subsequent evaluation chapters.
 
 \subsection{FEC \& interleaving}
+
+The implementation of the forward error correction mechanism within the FEC class builds upon foundational principles established in classical error control theory \cite{fec_hamming}. The system relies on an extended Hamming block code combined with matrix interleaving techniques to protect data streams against channel impairments. 
+
+The systematic structure of linear block codes introduced in the foundational literature \cite{fec_book} establishes that each codeword is divided into an information part of length $k$ and a redundant checking part of length $n - k$ generated through parity equations, where each symbol consists of $n$ total binary digits comprising $m$ information bits and $k = n - m$ check digits allocated for error detection and correction. The redundancy parameter $R = n / m$ measures transmission efficiency. A parity check matrix $H$ of dimensions $(n - k) \times n$ is defined such that a vector $v$ forms a valid codeword if and only if $v \cdot H^T = 0$. In the FEC implementation, encoding begins with information nibbles structured as $k$ symbols and extends the block by appending parity bits up to $n = 8$ in the extended Hamming code, perfectly reflecting the separation between data and control elements typical of systematic block codes.
+
+As detailed in the analysis of error correcting codes, the syndrome computation forms the initial operation on received bytes within the decoding pipeline through bitwise exclusive or operations, generating a checking number known as the syndrome that precisely identifies the binary position of an error. The theoretical framework specifies that the syndrome $s = r \cdot H^T$ remains independent of the transmitted codeword and depends exclusively on the error vector introduced by the channel according to $s = e \cdot H^T$. This mathematical concept translates directly into computing syndromes within the script to locate erroneous indices and execute corrections.
+
+Single error correction and double error detection capabilities are achieved by constructing codes with a minimum distance of four through an additional global parity check. This design ensures that all parity checks are satisfied under zero error conditions, a single error triggers the global parity check while allowing exact correction via the primary syndrome, and double errors satisfy the global parity check while signaling an overall anomaly to detect the dual corruption. This theoretical framework directly reflects the inclusion of the global parity bit within the lookup table generation for the 8 bit extension. The codebase implements this mechanism by integrating a global parity bit that distinguishes correctable single corruptions from uncorrectable dual errors via combined syndrome and overall parity evaluation.
+
+The geometric interpretation models code symbols as vertices residing in an $n$ dimensional unit cube where the metric distance between points determines error control capabilities. A minimum distance of three guarantees single error correction whereas a minimum distance of four enables the single error correction and double error detection scheme utilized to safeguard transmitted data against channel noise.
+
+Computational optimization is achieved through vectorized lookup tables, which instantly map nibbles and syndromes via array operations without iterative recalculations. This implementation mirrors syndrome decoding and table lookup decoding strategies that minimize decoding delay by exploiting direct correspondences between syndromes and correctable error patterns. To maximize processing efficiency for high resolution image payloads, the encoder avoids slow iterative loops by decomposing each byte into high and low nibbles through bitwise shifts and masks, mapping them instantly via vectorized lookup arrays, while the decoder performs the inverse recombination.
+
+\begin{algorithm}
+\caption{Vectorized Hamming Encoding via Nibble Decomposition}
+\begin{algorithmic}[1]
+\State \textbf{Input:} $\text{data\_bytes}$ (Raw input bytes), $\_ENCODE\_LUT$ (Lookup table of size 16)
+\State \textbf{Output:} $\text{encoded\_bytes}$ (Protected bytes with $n=8$)
+\State $\text{raw} \leftarrow \text{FromBuffer}(\text{data\_bytes}, \text{dtype}=\text{uint8})$
+\State $\text{high\_nibbles} \leftarrow \text{raw} \gg 4$
+\State $\text{low\_nibbles} \leftarrow \text{raw} \ \& \ 0x0F$
+\State $\text{encoded} \leftarrow \text{EmptyArray}(2 \times \text{length}(\text{raw}), \text{dtype}=\text{uint8})$
+\State $\text{encoded}[0::2] \leftarrow \_ENCODE\_LUT[\text{high\_nibbles}]$
+\State $\text{encoded}[1::2] \leftarrow \_ENCODE\_LUT[\text{low\_nibbles}]$
+\State \textbf{return} $\text{ToBytes}(\text{encoded})$
+\end{algorithmic}
+\end{algorithm}
+
+Matrix block interleaving combines with linear block coding inside the interleave and deinterleave methods to rearrange data into fixed depth matrices read by columns, thereby breaking burst errors characteristic of satellite communication channels. Structuring data flows in this manner maximizes block error correction efficiency under non random noise distributions. Furthermore, to ensure seamless handling of arbitrary data lengths, the interleaving pipeline incorporates dynamic zero padding during transmission and precise residual length tracking to reconstruct original dimensions accurately during deinterleaving.
+
+\begin{algorithm}
+\caption{Matrix Block Interleaving with Padding}
+\begin{algorithmic}[1]
+\State \textbf{Input:} $\text{stream\_bytes}$, $\text{interleave\_depth}$ ($D$)
+\State \textbf{Output:} $\text{interleaved\_bytes}$, $\text{orig\_len}$, $\text{pad\_len}$
+\State $\text{arr} \leftarrow \text{FromBuffer}(\text{stream\_bytes}, \text{dtype}=\text{uint8})$
+\State $\text{orig\_len} \leftarrow \text{length}(\text{arr})$
+\State $\text{pad\_len} \leftarrow (D - (\text{orig\_len} \bmod D)) \bmod D$
+\If{$\text{pad\_len} > 0$}
+    \State $\text{arr} \leftarrow \text{Pad}(\text{arr}, (0, \text{pad\_len}), \text{constant\_values}=0)$
+\EndIf
+\State $\text{cols} \leftarrow \text{length}(\text{arr}) / D$
+\State $\text{matrix} \leftarrow \text{Reshape}(\text{arr}, (D, \text{cols}))$
+\State $\text{interleaved} \leftarrow \text{Flatten}(\text{Transpose}(\text{matrix}))$ \Comment{Read by columns}
+\State \textbf{return} $\text{ToBytes}(\text{interleaved}), \text{orig\_len}, \text{pad\_len}$
+\end{algorithmic}
+\end{algorithm}
+
+To align the physical link layer with established aerospace telemetry frameworks, the transmission architecture integrates protocol specifications defined by the Consultative Committee for Space Data Systems \cite{ccsds_fec}. In accordance with space data system standards, frame synchronization is achieved by employing an Attached Sync Marker prepended to each data block, allowing the receiver to accurately delineate frame boundaries over noisy channels before initiating channel decoding and decryption procedures. Furthermore, pseudo-randomization techniques are utilized to eliminate long sequences of identical bits, ensuring reliable clock recovery at the physical layer and preventing spectral spikes that could otherwise compromise telemetry link stability.
+
+To address broadband satellite communication constraints, the transmission framework draws structural inspiration from advanced broadcasting standards such as Digital Video Broadcasting Second Generation \cite{dvbs2_fec}. In such operational environments, robust framing structures and channel coding mechanisms are essential to maintain end-to-end data integrity over impaired wireless links before payload reconstruction takes place.
+
+In images \ref{fig:nona_img} and \ref{fig:decima_img} we can see the result of the fec being applied.
 
 \begin{figure}[htbp]
     \centering

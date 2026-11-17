@@ -2405,6 +2405,10 @@
     <bcf:citekey order="30" intorder="1">chaotic_advanced</bcf:citekey>
     <bcf:citekey order="31" intorder="1">advanced</bcf:citekey>
     <bcf:citekey order="32" intorder="1">permutation</bcf:citekey>
+    <bcf:citekey order="33" intorder="1">fec_hamming</bcf:citekey>
+    <bcf:citekey order="34" intorder="1">fec_book</bcf:citekey>
+    <bcf:citekey order="35" intorder="1">ccsds_fec</bcf:citekey>
+    <bcf:citekey order="36" intorder="1">dvbs2_fec</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

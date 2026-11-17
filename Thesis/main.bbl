@@ -885,6 +885,120 @@
       \endverb
       \keyw{True random bits generator,Chaos,Complete synchronization,Inverse π-lag synchronization,Nonlinear circuit,Encryption}
     \endentry
+    \entry{fec_hamming}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=968cf20f5f546315b3e73b135d9fdc38}{%
+           family={Hamming},
+           familyi={H\bibinitperiod},
+           given={R.\bibnamedelimi W.},
+           giveni={R\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{fullhash}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{fullhashraw}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{bibnamehash}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{authorbibnamehash}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{authornamehash}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{authorfullhash}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{authorfullhashraw}{968cf20f5f546315b3e73b135d9fdc38}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Bell System Technical Journal}
+      \field{number}{2}
+      \field{title}{Error Detecting and Error Correcting Codes}
+      \field{volume}{29}
+      \field{year}{1950}
+      \field{pages}{147\bibrangedash 160}
+      \range{pages}{14}
+    \endentry
+    \entry{fec_book}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=8cfea5d29f39480671d614a516710914}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Shu},
+           giveni={S\bibinitperiod}}}%
+        {{hash=037c0b46d4722fd609f0e1f19a759705}{%
+           family={Costello},
+           familyi={C\bibinitperiod},
+           given={Daniel\bibnamedelima J.},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Prentice Hall}%
+      }
+      \strng{namehash}{aff05b22d4224c529e38d5a4477b3d69}
+      \strng{fullhash}{aff05b22d4224c529e38d5a4477b3d69}
+      \strng{fullhashraw}{aff05b22d4224c529e38d5a4477b3d69}
+      \strng{bibnamehash}{aff05b22d4224c529e38d5a4477b3d69}
+      \strng{authorbibnamehash}{aff05b22d4224c529e38d5a4477b3d69}
+      \strng{authornamehash}{aff05b22d4224c529e38d5a4477b3d69}
+      \strng{authorfullhash}{aff05b22d4224c529e38d5a4477b3d69}
+      \strng{authorfullhashraw}{aff05b22d4224c529e38d5a4477b3d69}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{title}{Error Control Coding: Fundamentals and Applications}
+      \field{year}{2004}
+    \endentry
+    \entry{ccsds_fec}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=47cbb6bb050264fe0e94e0645d6599ee}{%
+           family={{Consultative Committee for Space Data Systems (CCSDS)}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {CCSDS}%
+      }
+      \list{location}{1}{%
+        {Washington, D.C.}%
+      }
+      \strng{namehash}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{fullhash}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{fullhashraw}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{bibnamehash}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{authorbibnamehash}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{authornamehash}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{authorfullhash}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{authorfullhashraw}{47cbb6bb050264fe0e94e0645d6599ee}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{CCSDS 131.0-B-6}
+      \field{title}{TM Synchronization and Channel Coding}
+      \field{type}{Recommendation for Space Data System Standards}
+      \field{year}{2023}
+    \endentry
+    \entry{dvbs2_fec}{standard}{}{}
+      \name{author}{1}{}{%
+        {{hash=054f1b41a957508acac79bfa31362c3f}{%
+           family={{European Telecommunications Standards Institute (ETSI)}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {ETSI}%
+      }
+      \strng{namehash}{054f1b41a957508acac79bfa31362c3f}
+      \strng{fullhash}{054f1b41a957508acac79bfa31362c3f}
+      \strng{fullhashraw}{054f1b41a957508acac79bfa31362c3f}
+      \strng{bibnamehash}{054f1b41a957508acac79bfa31362c3f}
+      \strng{authorbibnamehash}{054f1b41a957508acac79bfa31362c3f}
+      \strng{authornamehash}{054f1b41a957508acac79bfa31362c3f}
+      \strng{authorfullhash}{054f1b41a957508acac79bfa31362c3f}
+      \strng{authorfullhashraw}{054f1b41a957508acac79bfa31362c3f}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{ETSI EN 302 307 V1.2.1}
+      \field{title}{Digital Video Broadcasting (DVB); Second generation framing structure, channel coding and modulation systems for Broadcasting, Interactive Services, News Gathering and other broadband satellite applications (DVB-S2)}
+      \field{year}{2009}
+    \endentry
   \enddatalist
 \endrefsection
 \endinput
