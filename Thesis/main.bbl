@@ -974,7 +974,7 @@
       \field{type}{Recommendation for Space Data System Standards}
       \field{year}{2023}
     \endentry
-    \entry{dvbs2_fec}{standard}{}{}
+    \entry{dvbs2_fec}{report}{}{}
       \name{author}{1}{}{%
         {{hash=054f1b41a957508acac79bfa31362c3f}{%
            family={{European Telecommunications Standards Institute (ETSI)}},
@@ -997,6 +997,7 @@
       \field{labeltitlesource}{title}
       \field{number}{ETSI EN 302 307 V1.2.1}
       \field{title}{Digital Video Broadcasting (DVB); Second generation framing structure, channel coding and modulation systems for Broadcasting, Interactive Services, News Gathering and other broadband satellite applications (DVB-S2)}
+      \field{type}{techreport}
       \field{year}{2009}
     \endentry
   \enddatalist
