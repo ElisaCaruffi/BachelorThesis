@@ -64,12 +64,3 @@ class TiledAEAD:
             "discarded_coords": discarded_coords
         }
         return restored_img, missing_mask, stats
-
-"""
-fonti:
-    M. Bellare e C. Namprempre, "Authenticated Encryption: Relations among notions and analysis of the generic composition paradigm"
-    P. Rogaway, "Authenticated-Encryption with Associated-Data"
-    NIST Special Publication 800-38D, "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM)"
-    E. Bertino, B. Carminati, E. Ferrari, B. Thuraisingham, A. Gupta, "Selective and authentic dissemination of spatial data in mobile environments"
-    A. C. Basso, C. Gehrmann, "Robust Authenticated Encryption for Fragile Networked Systems"
-"""

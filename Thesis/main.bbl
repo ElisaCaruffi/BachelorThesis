@@ -1035,6 +1035,132 @@
       \endverb
       \keyw{Filtering;Color;Low pass filters;Photometry;Imaging phantoms;Pixel;Shape measurement;Smoothing methods;Computer science;Humans}
     \endentry
+    \entry{aead_enc}{inbook}{}{}
+      \name{author}{2}{}{%
+        {{hash=06e2bb2f83d8b669b46db64431509301}{%
+           family={Bellare},
+           familyi={B\bibinitperiod},
+           given={Mihir},
+           giveni={M\bibinitperiod}}}%
+        {{hash=4c08f6be4f60f471a298b7cf5dc76212}{%
+           family={Namprempre},
+           familyi={N\bibinitperiod},
+           given={Chanathip},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{fullhash}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{fullhashraw}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{bibnamehash}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{authorbibnamehash}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{authornamehash}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{authorfullhash}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{authorfullhashraw}{37f7cada81cbe52ba43726b61f5ba678}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-3-540-41404-9}
+      \field{journaltitle}{Journal of Cryptology}
+      \field{month}{10}
+      \field{title}{Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm}
+      \field{volume}{21}
+      \field{year}{2000}
+      \field{pages}{531\bibrangedash 545}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1007/3-540-44448-3_41
+      \endverb
+    \endentry
+    \entry{aead}{inproceedings}{}{}
+      \name{author}{1}{}{%
+        {{hash=2198941c13b8201b0e0d2127034bb263}{%
+           family={Rogaway},
+           familyi={R\bibinitperiod},
+           given={Phillip},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{2198941c13b8201b0e0d2127034bb263}
+      \strng{fullhash}{2198941c13b8201b0e0d2127034bb263}
+      \strng{fullhashraw}{2198941c13b8201b0e0d2127034bb263}
+      \strng{bibnamehash}{2198941c13b8201b0e0d2127034bb263}
+      \strng{authorbibnamehash}{2198941c13b8201b0e0d2127034bb263}
+      \strng{authornamehash}{2198941c13b8201b0e0d2127034bb263}
+      \strng{authorfullhash}{2198941c13b8201b0e0d2127034bb263}
+      \strng{authorfullhashraw}{2198941c13b8201b0e0d2127034bb263}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{11}
+      \field{title}{Authenticated-encryption with associated-data}
+      \field{year}{2002}
+      \field{pages}{98\bibrangedash 107}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1145/586110.586125
+      \endverb
+    \endentry
+    \entry{aead_nist}{report}{}{}
+      \list{institution}{2}{%
+        {National Institute of Standards}%
+        {Technology}%
+      }
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labeltitlesource}{title}
+      \field{month}{11}
+      \field{number}{NIST Special Publication 800-38D}
+      \field{title}{Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode ({GCM}) and {GMAC}}
+      \field{type}{techreport}
+      \field{year}{2007}
+      \verb{doi}
+      \verb 10.6028/NIST.SP.800-38D
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.6028/NIST.SP.800-38D
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.6028/NIST.SP.800-38D
+      \endverb
+    \endentry
+    \entry{inpainting}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=19b771970eaece21d127dcaa74530563}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Yao},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=449c7235d064866692e7b28f6e62990a}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Qin-Fan},
+           giveni={Q\bibinithyphendelim F\bibinitperiod}}}%
+      }
+      \strng{namehash}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{fullhash}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{fullhashraw}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{bibnamehash}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{authorbibnamehash}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{authornamehash}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{authorfullhash}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{authorfullhashraw}{7c66629466559f9912fadabdfd74a8f3}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the IEEE}
+      \field{month}{5}
+      \field{number}{5}
+      \field{title}{Error control and concealment for video communication: A review}
+      \field{volume}{86}
+      \field{year}{1998}
+      \field{pages}{974\bibrangedash 997}
+      \range{pages}{24}
+      \verb{doi}
+      \verb 10.1109/5.664283
+      \endverb
+    \endentry
   \enddatalist
 \endrefsection
 \endinput

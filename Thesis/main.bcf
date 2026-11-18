@@ -2412,6 +2412,11 @@
     <bcf:citekey order="37" intorder="1">gaussian_and_speckle</bcf:citekey>
     <bcf:citekey order="38" intorder="1">attacks_book</bcf:citekey>
     <bcf:citekey order="39" intorder="1">filter</bcf:citekey>
+    <bcf:citekey order="40" intorder="1">aead_enc</bcf:citekey>
+    <bcf:citekey order="41" intorder="1">aead</bcf:citekey>
+    <bcf:citekey order="42" intorder="1">aead_nist</bcf:citekey>
+    <bcf:citekey order="43" intorder="1">inpainting</bcf:citekey>
+    <bcf:citekey order="44" intorder="1">attacks_book</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
