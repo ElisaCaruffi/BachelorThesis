@@ -1,15 +1,75 @@
 \chapter{Security and cryptographic properties}
 
+This chapter presents an evaluation of the security architecture and its cryptographic properties. To establish formal resilience against sophisticated cryptanalytic attacks, symmetric encryption systems must exhibit high sensitivity to plaintext variations and master key modifications, alongside robust statistical randomness and distortion tolerance. The subsequent sections formalize the quantitative metrics utilized to assess confusion, diffusion, and information entropy, followed by analyses of plaintext and key sensitivity, and the strict avalanche criteria of the dynamically generated S-Boxes.
+
 \section{Metrics}
 
-\begin{itemize}
-    \item NPCR
-    \item UACI
-    \item Shannon's entropy
-    \item MSE
-    \item PSNR
-    \item BER
-\end{itemize}
+The quantitative evaluation of cryptographic primitives and transmission frameworks requires standardized metrics to rigorously assess performance, distortion, and cryptographic resilience. In secure image communication systems, relying solely on visual inspection is insufficient to guarantee protection against advanced cryptanalytic threats or signal degradation over lossy channels. Consequently, dedicated mathematical measures are employed to quantify distinct properties, such as statistical randomness, information entropy, reconstruction fidelity, and error propagation rates. These metrics serve as objective benchmarks to validate whether the processing pipeline successfully preserves data confidentiality, withstands differential attacks, and maintains structural integrity across diverse operational environments.
+
+\begin{description}
+    \item [NPCR] - As explained in \cite{npcr_uaci}, let $C^{1}$ and $C^{2}$ denote two ciphertext images of dimensions $M \times N$ corresponding to plaintext images differing by a single pixel. A bipolar difference array $D$ is defined for each pixel coordinate $(i, j)$ as:
+        
+    $$ D(i,j) = \begin{cases} 
+    0, & \text{if } C^{1}(i,j) = C^{2}(i,j) \\ 
+    1, & \text{if } C^{1}(i,j) \neq C^{2}(i,j) 
+    \end{cases} $$
+
+    The Number of Pixels Change Rate measures the absolute percentage of pixels whose values change between the two ciphertexts, representing the severity of the avalanche effect:
+
+    $$ \text{NPCR} = \sum_{i,j} \frac{D(i,j)}{T} \times 100\% $$
+
+    where $T = M \times N$ denotes the total number of pixels in the image array. For an ideally encrypted image, the theoretical expectation of NPCR is determined by the largest supported pixel value $F$ (equal to $255$ for 8-bit grayscale images):
+
+    $$ \mu_{\mathcal{N}} = \frac{F}{F+1} $$
+
+    which yields approximately $99.61\%$ for standard grayscale images, indicating that nearly all pixels are modified under differential conditions.
+
+    \item [UACI] - As stated in \cite{npcr_uaci}, the Unified Average Changing Intensity evaluates the average absolute intensity divergence between corresponding pixels across the two ciphertexts, capturing the magnitude of the changes:
+            
+    $$ \text{UACI} = \sum_{i,j} \frac{|C^{1}(i,j) - C^{2}(i,j)|}{F \cdot T} \times 100\% $$
+
+    Under the ideal random ciphertext model, the expected value for UACI is given by:
+
+    $$ \mu_{\mathcal{U}} = \frac{F + 2}{3F + 3} $$
+
+    which evaluates to approximately $33.46\%$ for 8-bit image formats. Achieving empirical NPCR and UACI scores closely aligned with these theoretical expectations confirms that the encryption pipeline successfully conceals structural plaintext correlations and thwarts differential attacks.
+
+    \item [Shannon's entropy] - As said in \cite{shannon}, to evaluate the degree of randomness, disorganization, and unpredictability embedded within ciphertext streams or processed image assets. As established in foundational communication theory, given a discrete random variable representing pixel intensity levels with associated probability distribution $p_1, p_2, \dots, p_n$, the average information content or uncertainty produced by the source is quantified by the entropy function:
+
+    $$ H(X) = -\sum_{i=1}^{n} p(x_i) \log_2 p(x_i) $$
+
+    where $p(x_i)$ denotes the normalized frequency of occurrence of intensity level $i$, computed empirically from the image histogram. 
+
+    Within the implemented cryptographic framework, Shannon's entropy serves as a primary indicator of diffusion and statistical masking performance. For an 8-bit grayscale image where pixel intensities range across 256 possible discrete states, the theoretical maximum entropy limit is given by:
+
+    $$ H_{\max} = \log_2(256) = 8.0 \text{ bits/pixel} $$
+
+    In secure encryption architectures utilizing chaotic substitution boxes and advanced permutation routines, empirical entropy values are expected to approach this upper bound very closely, typically falling within the optimal range between 7.990 and 7.999 bits per pixel. Achieving high entropy scores confirms that residual statistical structures are successfully eliminated, rendering the ciphertext computationally indistinguishable from a uniform random source.
+
+    \item [MSE] - To quantify the average squared intensity difference between a reference image and its processed or reconstructed counterpart, the Mean Squared Error is utilized as a foundational distortion metric \cite{attacks_book}. Within the mathematical model of image degradation and restoration, given an original reference image $I$ and a restored or modified image $\hat{I}$ of dimensions $M \times N$, the MSE evaluates the cumulative squared error across all pixel coordinates:
+
+    $$ \text{MSE} = \frac{1}{M \cdot N} \sum_{i=1}^{M} \sum_{j=1}^{N} \left( I(i,j) - \hat{I}(i,j) \right)^2 $$
+
+    In the context of the implemented cryptographic transmission and restoration pipelines, MSE serves as the primary mathematical precursor for logarithmic fidelity measures such as the Peak Signal-to-Noise Ratio. Lower values indicate higher reconstruction fidelity and minimal distortion introduced by noise or channel errors, whereas elevated MSE scores reflect severe structural degradation, incomplete filtering performance, or unrecovered transmission losses across the evaluated synthetic aperture radar and optical assets.
+
+    \item [PSNR] - In \cite{attacks_book} is explained that to measure the peak error and logarithmic reconstruction fidelity between an original reference asset and its processed or restored counterpart, the Peak Signal-to-Noise Ratio is widely employed in image processing evaluations. Based on the MSE formulation, the PSNR is expressed in decibels (dB) and defined as:
+
+    $$ \text{PSNR} = 20 \cdot \log_{10}\left( \frac{MAX_I}{\sqrt{\text{MSE}}} \right) $$
+
+    where $MAX_I$ represents the maximum possible pixel intensity value of the image, equal to 255.0 for standard 8-bit representations. 
+
+    Within the evaluated transmission and restoration framework, higher PSNR values indicate superior image quality and negligible distortion introduced by channel noise or compression artifacts. Typically, values exceeding $40\text{ dB}$ reflect excellent fidelity, whereas lower scores denote significant structural degradation across the evaluated synthetic aperture radar and optical assets.
+
+    \item [BER] - To quantify the reliability, transmission accuracy, and error-correction performance of the proposed secure communication framework, the Bit Error Rate is utilized as a fundamental error-tracking metric \cite{fec_book}. 
+
+    In digital communication theory, physical channel impairments and noise sources introduce perturbations that alter transmitted binary sequences over discrete memoryless channels or binary symmetric channels. Given an original binary payload vector $b$ of length $N_{\text{bits}}$ and the corresponding decoded or extracted binary vector $\hat{b}$, the empirical BER is mathematically formulated as:
+
+    $$ \text{BER} = \frac{1}{N_{\text{bits}}} \sum_{i=1}^{N_{\text{bits}}} \mathbf{1}(b_i \neq \hat{b}_i) \times 100\% $$
+
+    where $\mathbf{1}(\cdot)$ represents the indicator function yielding $1$ when a bit mismatch occurs between the transmitted and estimated sequences, and $0$ otherwise. 
+
+    Within the evaluation architecture, the BER serves as a core comparative benchmark between the two processing pipelines. For Pipeline 1, measuring the BER on recovered payloads evaluates the error-mitigation capacity of forward error correction and interleaving schemes under noisy channel conditions. For Pipeline 2, tracking the BER alongside spatial integrity metrics demonstrates how cryptographic block authentication and regional inpainting effectively isolate corrupted segments and preserve data integrity.
+\end{description}
 
 \section{Plaintext sensibility}
 

@@ -905,13 +905,16 @@
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{journaltitle}{The Bell System Technical Journal}
+      \field{journaltitle}{Bell System Technical Journal}
       \field{number}{2}
       \field{title}{Error Detecting and Error Correcting Codes}
       \field{volume}{29}
       \field{year}{1950}
       \field{pages}{147\bibrangedash 160}
       \range{pages}{14}
+      \verb{doi}
+      \verb 10.1002/j.1538-7305.1950.tb00463.x
+      \endverb
     \endentry
     \entry{fec_book}{book}{}{}
       \name{author}{2}{}{%
@@ -920,30 +923,34 @@
            familyi={L\bibinitperiod},
            given={Shu},
            giveni={S\bibinitperiod}}}%
-        {{hash=037c0b46d4722fd609f0e1f19a759705}{%
-           family={Costello},
-           familyi={C\bibinitperiod},
-           given={Daniel\bibnamedelima J.},
-           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=fb0b101d3c0ada1bce95893457a15edf}{%
+           family={Jr.},
+           familyi={J\bibinitperiod},
+           given={Daniel\bibnamedelimb J.\bibnamedelimi Costello},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
       }
       \list{publisher}{1}{%
         {Prentice Hall}%
       }
-      \strng{namehash}{aff05b22d4224c529e38d5a4477b3d69}
-      \strng{fullhash}{aff05b22d4224c529e38d5a4477b3d69}
-      \strng{fullhashraw}{aff05b22d4224c529e38d5a4477b3d69}
-      \strng{bibnamehash}{aff05b22d4224c529e38d5a4477b3d69}
-      \strng{authorbibnamehash}{aff05b22d4224c529e38d5a4477b3d69}
-      \strng{authornamehash}{aff05b22d4224c529e38d5a4477b3d69}
-      \strng{authorfullhash}{aff05b22d4224c529e38d5a4477b3d69}
-      \strng{authorfullhashraw}{aff05b22d4224c529e38d5a4477b3d69}
+      \strng{namehash}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{fullhash}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{fullhashraw}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{bibnamehash}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{authorbibnamehash}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{authornamehash}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{authorfullhash}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{authorfullhashraw}{0f21bf3099dd6ec5088348a34856fd78}
       \field{sortinit}{3}
       \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{edition}{2nd}
-      \field{title}{Error Control Coding: Fundamentals and Applications}
-      \field{year}{2004}
+      \field{isbn}{978-0-13-283796-5}
+      \field{series}{Prentice Hall computer applications in electrical engineering series}
+      \field{title}{Error control coding - fundamentals and applications.}
+      \field{year}{1983}
+      \field{pages}{I\bibrangedash XVI\bibrangessep 1\bibrangedash 603}
+      \range{pages}{619}
+      \keyw{dblp}
     \endentry
     \entry{ccsds_fec}{report}{}{}
       \name{author}{1}{}{%
@@ -1159,6 +1166,76 @@
       \range{pages}{24}
       \verb{doi}
       \verb 10.1109/5.664283
+      \endverb
+    \endentry
+    \entry{npcr_uaci}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=5054d8715f6746af9ed28c566f168046}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Yue},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{fullhash}{5054d8715f6746af9ed28c566f168046}
+      \strng{fullhashraw}{5054d8715f6746af9ed28c566f168046}
+      \strng{bibnamehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authorbibnamehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authornamehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authorfullhash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authorfullhashraw}{5054d8715f6746af9ed28c566f168046}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Cyber Journals: Journal of Selected Areas in Telecommunications}
+      \field{month}{04}
+      \field{title}{NPCR and UACI Randomness Tests for Image Encryption}
+      \field{year}{2011}
+    \endentry
+    \entry{shannon}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=22e2130b8d96f93daba648ff62af869b}{%
+           family={Shannon},
+           familyi={S\bibinitperiod},
+           given={C.\bibnamedelimi E.},
+           giveni={C\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York, NY, USA}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computing Machinery}%
+      }
+      \strng{namehash}{22e2130b8d96f93daba648ff62af869b}
+      \strng{fullhash}{22e2130b8d96f93daba648ff62af869b}
+      \strng{fullhashraw}{22e2130b8d96f93daba648ff62af869b}
+      \strng{bibnamehash}{22e2130b8d96f93daba648ff62af869b}
+      \strng{authorbibnamehash}{22e2130b8d96f93daba648ff62af869b}
+      \strng{authornamehash}{22e2130b8d96f93daba648ff62af869b}
+      \strng{authorfullhash}{22e2130b8d96f93daba648ff62af869b}
+      \strng{authorfullhashraw}{22e2130b8d96f93daba648ff62af869b}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1559-1662}
+      \field{journaltitle}{SIGMOBILE Mob. Comput. Commun. Rev.}
+      \field{month}{1}
+      \field{number}{1}
+      \field{title}{A mathematical theory of communication}
+      \field{volume}{5}
+      \field{year}{2001}
+      \field{pages}{3\bibrangedash 55}
+      \range{pages}{53}
+      \verb{doi}
+      \verb 10.1145/584091.584093
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1145/584091.584093
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1145/584091.584093
       \endverb
     \endentry
   \enddatalist

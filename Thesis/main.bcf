@@ -2417,6 +2417,12 @@
     <bcf:citekey order="42" intorder="1">aead_nist</bcf:citekey>
     <bcf:citekey order="43" intorder="1">inpainting</bcf:citekey>
     <bcf:citekey order="44" intorder="1">attacks_book</bcf:citekey>
+    <bcf:citekey order="45" intorder="1">npcr_uaci</bcf:citekey>
+    <bcf:citekey order="46" intorder="1">npcr_uaci</bcf:citekey>
+    <bcf:citekey order="47" intorder="1">shannon</bcf:citekey>
+    <bcf:citekey order="48" intorder="1">attacks_book</bcf:citekey>
+    <bcf:citekey order="49" intorder="1">attacks_book</bcf:citekey>
+    <bcf:citekey order="50" intorder="1">fec_book</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

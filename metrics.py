@@ -71,24 +71,3 @@ def ber(original_bits: numpy.ndarray, extracted_bits: numpy.ndarray) -> float:
         raise ValueError("I vettori dei bit devono avere la stessa lunghezza.")
     errors = numpy.count_nonzero(original_bits != extracted_bits)
     return float((errors / original_bits.size) * 100.0)
-    
-"""
-fonti:
-npcr
-    E. Biham, A. Shamir, "Differential Cryptanalysis of DES-like Cryptosystems"
-    Y. Wu, J. P. Noonan, S. Agaian, "NPCR and UACI randomness tests for image encryption"
-uaci
-    Y. Wu, J. P. Noonan, S. Agaian, "NPCR and UACI randomness tests for image encryption"
-    G. Chen, Y. Mao, C. K. Chui, "A symmetric image encryption scheme based on 3D chaotic cat maps"
-mse
-    R. C. Gonzalez, R. E. Woods, "Digital Image Processing"
-    Standard IEEE
-psnr
-    Z. Wang, A. C. Bovik, "Mean squared error: Love it or leave it? A new look at Signal Fidelity Measures"
-    Raccomandazioni ITU-R
-shannon's entropy
-    C. E. Shannon, "A Mathematical Theory of Communication"
-    C. E. Shannon, "Communication Theory of Secrecy Systems"
-ber
-
-"""
