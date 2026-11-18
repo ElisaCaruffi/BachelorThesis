@@ -2410,6 +2410,8 @@
     <bcf:citekey order="35" intorder="1">ccsds_fec</bcf:citekey>
     <bcf:citekey order="36" intorder="1">dvbs2_fec</bcf:citekey>
     <bcf:citekey order="37" intorder="1">gaussian_and_speckle</bcf:citekey>
+    <bcf:citekey order="38" intorder="1">attacks_book</bcf:citekey>
+    <bcf:citekey order="39" intorder="1">filter</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

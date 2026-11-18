@@ -295,6 +295,8 @@ The core innovation in the cipher integration is replacing the static, algebraic
 
 To ensure that the resulting substitution table functions as a valid cryptographic S-Box, the code implements a strict rejection sampling algorithm. As the chaotic map iterates, each generated value is scaled and modulated to a candidate byte integer. The algorithm checks whether this byte already exists within the current S-Box collection. If the value is unique, it is appended; if it is a duplicate, it is discarded. This iterative filtering continues until exactly 256 unique byte values are collected, forming a complete, bijective substitution permutation.
 
+To evaluate and compare the cryptographic efficiency, randomness properties, and sensitivity of different non-linear dynamics, the framework incorporates ten distinct chaotic maps spanning multiple categories, including one-dimensional iterative functions, higher-dimensional transformations, and specialized discrete maps. This comprehensive multi-map architecture allows for a rigorous comparative analysis to determine which chaotic system yields the most resilient and computationally efficient substitution box for secure image transmission.
+
 Once generated, this custom 256-element list is passed directly to the AES cipher engine during initialization. The engine performs two vital preparatory actions:
     \begin{enumerate}
         \item it adopts the custom S-Box for forward byte substitutions;
@@ -488,8 +490,36 @@ Depending on the specific characteristics and nature of the channel attack infli
             To achieve computational efficiency and bypass the performance bottlenecks associated with iterative Python loops over large windows, the implementation integrates advanced vectorization strategies utilizing two dimensional cumulative sum arrays known as integral images. While the conceptual framework originates directly from Lee local statistics model, this software optimization accelerates the evaluation of sliding windows to achieve constant time complexity per pixel, thereby preserving the real time processing.
 
             The multiplicative and combined noise sections of the foundational study describe how the algorithm adapts local gains based on signal and noise variance ratios to smooth homogeneous regions while protecting high contrast boundaries. In the current transmission framework, this capability is directed toward synthetic aperture radar payloads from the SSDD dataset that suffer from multiplicative speckle degradation. The noise threshold parameter integrated in the code acts precisely as the statistical coefficient of variation defined in the reference model to discriminate uniform areas from structural edges.
-        \item median filter:
-        \item bilateral filter:
+        \item median filter: as explained in foundational digital image processing literature \cite{attacks_book}, the spatial domain restoration framework integrates order statistics filtering methodologies to mitigate localized anomalies and corruptions within the processed image assets. Order statistics filters are non linear spatial filters whose response relies on ranking the pixel intensities contained within a local neighborhood defined by the filter mask. Rather than computing linear weighted sums, the algorithm replaces the intensity value of the center pixel with a specific percentile determined by the ranking outcome.
+
+            The primary embodiment of this category is the median filter implemented within the defense pipeline, which extracts neighboring pixels using multidimensional spatial shifts and assigns the median statistical value to the target position. The median $\xi$ of a ranked subset is formally defined such that half the intensity values are less than or equal to $\xi$ and the remaining half are greater than or equal to $\xi$. Within the implemented script, this is expressed through stack operations and median evaluation as
+            
+            $$\text{median\_defense}(img) = \text{median}(stack)$$
+            
+            acting across the local spatial window supports. 
+
+            Compared to traditional linear smoothing filters that inevitably induce structural blurring while suppressing noise, the median filter provides exceptional noise reduction capabilities against impulse disturbances, commonly designated as salt and pepper noise due to their appearance as isolated bright and dark dots, while incurring significantly less boundary degradation. Isolated pixel clusters exhibiting distinct intensity variations whose area covers less than half the total filter window are effectively eliminated by forcing their values toward the local median, preserving sharp object boundaries and structural integrity across the image domain. Although iterative filter passes can eliminate persistent impulse artifacts that survive an initial application, repeated filtering progressively impacts fine spatial details, highlighting the necessity of restricting pass iterations to maintain structural crispness.
+            \item bilateral filter: the bilateral filtering defense mechanism integrated into the processing pipeline builds upon the foundational edge preserving smoothing framework established by Tomasi and Manduchi \cite{filter}. Standard low pass filters average pixel values across spatial domains but inevitably blur sharp structural boundaries. To resolve this limitation, bilateral filtering introduces a nonlinear combination that simultaneously enforces geometric closeness in the spatial domain and photometric similarity in the intensity range.
+
+            The combined filtering operation is mathematically expressed as
+            
+            $$h[x] = k^{-1}[x] \int \int f[\xi] c[\xi, x] s[f[\xi], f[x]] d\xi$$
+            
+            where $f$ represents the input image, $c[\xi, x]$ measures the geometric closeness between spatial coordinates, and $s[f[\xi], f[x]]$ evaluates the photometric similarity between intensity values. The normalization term is given by
+            
+            $$k[x] = \int \int c[\xi, x] s[f[\xi], f[x]] d\xi$$
+            
+            ensuring that all weights sum to unity.
+
+            In the discrete implementation corresponding to the bilateral defense code, the closeness and similarity functions are modeled as Gaussian kernels. The spatial weight depends on the squared Euclidean distance between neighboring pixels controlled by the spatial spread parameter $\sigma_s$, while the range weight relies on the squared intensity difference controlled by the photometric spread parameter $\sigma_r$. Specifically, the code computes spatial weights as
+            
+            $$sp\_w = \exp\left[-\frac{di^2 + dj^2}{2 \sigma_s^2}\right]$$
+            
+            and range weights as
+            
+            $$rg\_w = \exp\left[-\frac{[neighbor - img\_f]^2}{2 \sigma_r^2}\right]$$
+            
+            where $di$ and $dj$ denote spatial coordinate offsets within the sliding window support. By multiplying these spatial and photometric weights, the filter smooths homogeneous regions and removes sensor noise while strictly preserving sharp edges and structural details.
     \end{itemize}
 
 In \ref{fig:tredicesima_img} we can see the restoration work done by the bilateral filter used on the image attacked by the gaussian attack and in \ref{fig:quattordicesima_img} we see the defence of the Lee filter for an image attacked with the speckle attack.

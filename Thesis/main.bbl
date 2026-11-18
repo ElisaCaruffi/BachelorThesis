@@ -1000,6 +1000,41 @@
       \field{type}{techreport}
       \field{year}{2009}
     \endentry
+    \entry{filter}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=521b7ba2f1d9e3165abcfe28ba282fc3}{%
+           family={Tomasi},
+           familyi={T\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=b1a76ca430b94671ef148dabfd0db82d}{%
+           family={Manduchi},
+           familyi={M\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{fullhash}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{fullhashraw}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{bibnamehash}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{authorbibnamehash}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{authornamehash}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{authorfullhash}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{authorfullhashraw}{00a13255777af9aecdf3a7fdad0b3f87}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Sixth International Conference on Computer Vision (IEEE Cat. No.98CH36271)}
+      \field{title}{Bilateral filtering for gray and color images}
+      \field{year}{1998}
+      \field{pages}{839\bibrangedash 846}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/ICCV.1998.710815
+      \endverb
+      \keyw{Filtering;Color;Low pass filters;Photometry;Imaging phantoms;Pixel;Shape measurement;Smoothing methods;Computer science;Humans}
+    \endentry
   \enddatalist
 \endrefsection
 \endinput
