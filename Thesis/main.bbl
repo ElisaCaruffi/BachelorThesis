@@ -1184,6 +1184,7 @@
       \strng{authornamehash}{5054d8715f6746af9ed28c566f168046}
       \strng{authorfullhash}{5054d8715f6746af9ed28c566f168046}
       \strng{authorfullhashraw}{5054d8715f6746af9ed28c566f168046}
+      \field{extraname}{1}
       \field{sortinit}{4}
       \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
       \field{labelnamesource}{author}
@@ -1236,6 +1237,65 @@
       \endverb
       \verb{url}
       \verb https://doi.org/10.1145/584091.584093
+      \endverb
+    \endentry
+    \entry{security}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=5054d8715f6746af9ed28c566f168046}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Yue},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{fullhash}{5054d8715f6746af9ed28c566f168046}
+      \strng{fullhashraw}{5054d8715f6746af9ed28c566f168046}
+      \strng{bibnamehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authorbibnamehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authornamehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authorfullhash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authorfullhashraw}{5054d8715f6746af9ed28c566f168046}
+      \field{extraname}{2}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Cyber Journals: Journal of Selected Areas in Telecommunications}
+      \field{month}{04}
+      \field{title}{NPCR and UACI Randomness Tests for Image Encryption}
+      \field{year}{2011}
+    \endentry
+    \entry{sac}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=d61a6c1ee7c3b43ebb151c5361cac0f4}{%
+           family={Webster},
+           familyi={W\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=246e1b9d509a223849acaaec454606da}{%
+           family={Tavares},
+           familyi={T\bibinitperiod},
+           given={Stafford},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{9c182ff93612d841e03fc443b37977dd}
+      \strng{fullhash}{9c182ff93612d841e03fc443b37977dd}
+      \strng{fullhashraw}{9c182ff93612d841e03fc443b37977dd}
+      \strng{bibnamehash}{9c182ff93612d841e03fc443b37977dd}
+      \strng{authorbibnamehash}{9c182ff93612d841e03fc443b37977dd}
+      \strng{authornamehash}{9c182ff93612d841e03fc443b37977dd}
+      \strng{authorfullhash}{9c182ff93612d841e03fc443b37977dd}
+      \strng{authorfullhashraw}{9c182ff93612d841e03fc443b37977dd}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-3-540-16463-0}
+      \field{month}{02}
+      \field{title}{On the design of S-Boxes}
+      \field{year}{1970}
+      \verb{doi}
+      \verb 10.1007/3-540-39799-X_41
       \endverb
     \endentry
   \enddatalist

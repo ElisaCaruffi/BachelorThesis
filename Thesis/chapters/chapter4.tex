@@ -73,12 +73,65 @@ The quantitative evaluation of cryptographic primitives and transmission framewo
 
 \section{Plaintext sensibility}
 
+In accordance with the differential randomness framework established in prior image encryption literature \cite{security}, the Number of Pixels Change Rate and the Unified Average Changing Intensity evaluate how strongly paired ciphertext arrays diverge under input perturbations. Given two ciphertext representations $C^{1}$ and $C^{2}$ over $T$ total elements and maximum intensity level $F$, a binary difference indicator $D_{i,j}$ equals $1$ when $C^{1}_{i,j} \neq C^{2}_{i,j}$ and $0$ otherwise.
+
+$$ \text{NPCR} = \frac{1}{T} \sum_{i,j} D_{i,j} \times 100\% $$
+
+$$ \text{UACI} = \frac{1}{F \cdot T} \sum_{i,j} \left| C^{1}_{i,j} - C^{2}_{i,j} \right| \times 100\% $$
+
+Under the ideal random ciphertext model with independent and identically distributed uniform values across 8-bit levels, the theoretical expectations converge to $\mu_{\mathcal{N}} = F / (F + 1)$ and $\mu_{\mathcal{U}} = (F + 2) / (3F + 3)$, corresponding to approximately $99.6094\%$ and $33.4635\%$, while variance and critical thresholds scale inversely with the square root of the pixel count. In the implemented security evaluation script, both metrics are computed over truncated equal-length byte streams to compare empirical plaintext and key sensitivity averages against these theoretical benchmarks.
+
 \subsection{NPCR and UACI}
+
+As shown on the left side of figure \ref{fig:sec1}, the plaintext sensitivity test yields an average NPCR of approximately $52\%$ and an average UACI of roughly $17\%$ to $18\%$, remaining substantially below the reference targets of $99.6\%$ and $33.5\%$ marked in the plot. In the evaluation script, the comparison applies identical chaotic permutation parameters, the same secret key and substitution box, and a constant initialization vector across both runs while inverting pixel intensities at two coordinates, so partial ciphertext overlap remains visible across the compared byte streams.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{../../risultati_complessivi/crypto_security/security_sensitivity_comparison.png}
+    \caption{Medium values for plaintext and key's NPCR and UACI.}
+    \label{fig:sec1}
+\end{figure}
 
 \subsection{Shannon entropy}
 
+Figure \ref{fig:sec2} illustrates the Shannon entropy comparison between the original plaintext image and the encrypted ciphertexts across all ten chaotic maps. While the plaintext baseline sits below $6.0$ bits per pixel at roughly $5.85$ bits, every encrypted output rises close to the $8.0$ bit theoretical ceiling indicated by the dashed reference line, achieving values near $7.99$ bits per pixel across Logistic, Tent, Chebyshev, Sine, ArnoldCat, Standard, Henon, Lorenz, Chen, and Rossler configurations. This uniform elevation confirms strong intensity dispersion and statistical masking across the tested chaotic substitution boxes.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{../../risultati_complessivi/crypto_security/security_entropy_comparison.png}
+    \caption{Comparison of Shannon's entropy between plaintext and ciphertext.}
+    \label{fig:sec2}
+\end{figure}
+
 \section{Key sensibility}
+
+Key sensitivity assesses how strongly an encryption scheme modifies the resulting ciphertext when a minimal alteration is applied to the secret key while keeping the plaintext image and substitution box unchanged \cite{security}. High key sensitivity is essential to prevent brute force and differential key analysis, ensuring that even a single bit difference produces a substantially different encrypted representation.
+
+Following the statistical randomness framework defined for image encryption evaluations, the Number of Pixels Change Rate and the Unified Average Changing Intensity quantify pixel level divergence and normalized average intensity differences between paired ciphertexts over $T$ elements and maximum pixel value $F$.
+
+$$ \text{NPCR} = \frac{1}{T} \sum_{i,j} D_{i,j} \times 100\% $$
+
+$$ \text{UACI} = \frac{1}{F \cdot T} \sum_{i,j} \left| C^{1}_{i,j} - C^{2}_{i,j} \right| \times 100\% $$
+
+Under the ideal random ciphertext model for 8-bit grayscale data, the theoretical expectations are $\mu_{\mathcal{N}} = F / (F + 1)$ and $\mu_{\mathcal{U}} = (F + 2) / (3F + 3)$, corresponding to approximately $99.6094\%$ and $33.4635\%$, with dispersion scaling inversely with the square root of the pixel count. In the implemented key sensitivity test, a 16-byte key is perturbed by flipping a single bit in its first byte via bitwise exclusive or before encrypting each image with the same chaotic substitution box, evaluating NPCR and UACI over equal length arrays against these theoretical benchmarks.
 
 \subsection{NPCR and UACI}
 
+Looking at the right side of figure \ref{fig:sec1}, a single bit flip in the first byte of the secret key produces a mean NPCR right next to the $99.6\%$ target and a mean UACI close to the $33.5\%$ benchmark. Compared with the plaintext sensitivity bars on the left of figure \ref{fig:sec1}, key perturbation induces a much stronger avalanche effect across the ciphertext stream, bringing both metrics into close alignment with ideal randomness expectations.
+
 \section{SAC on S-Boxes}
+
+To evaluate bit level diffusion inside the dynamically generated substitution boxes, the Strict Avalanche Criterion is examined following foundational substitution box design literature \cite{sac}. Under this criterion, complementing any single input bit should cause each output bit to flip with a probability of $0.5$ on average across tested input states, combining completeness and avalanche behavior to limit statistical leakage.
+
+For a substitution mapping $S$ aligned to $256$ eight-bit entries, flipping bit $b \in \{0, 1, \dots, 7\}$ of input value $v$ produces perturbed input $v \oplus 2^{b}$. Denoting by $\text{hw}(\cdot)$ the Hamming weight of the bitwise exclusive or between corresponding outputs, the empirical SAC score is computed as:
+
+$$ \text{SAC} = \frac{1}{256 \times 8 \times 8} \sum_{v=0}^{255} \sum_{b=0}^{7} \text{hw}\left( S(v) \oplus S(v \oplus 2^{b}) \right) $$
+
+In the security evaluation script, ten chaotic maps across one-dimensional, two-dimensional, and three-dimensional formulations are mapped to $256$ integer entries prior to bit-flip evaluation. As shown in figure \ref{fig:sec3}, most chaotic substitution boxes cluster tightly around the $0.50$ dashed reference line, with Chen at $0.500$, Chebyshev at $0.499$, Henon at $0.497$, Tent at $0.504$, Standard at $0.507$, Sine at $0.508$, Logistic at $0.494$, Lorenz at $0.492$, and Rossler at $0.485$, whereas ArnoldCat drops to $0.336$, reflecting weaker bit-flip diffusion under its $256$-element table mapping.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\textwidth]{../../risultati_complessivi/crypto_security/security_sac_sbox.png}
+    \caption{Comparison of SAC values between different S-Boxes.}
+    \label{fig:sec3}
+\end{figure}
