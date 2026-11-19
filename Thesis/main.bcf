@@ -2426,6 +2426,8 @@
     <bcf:citekey order="51" intorder="1">security</bcf:citekey>
     <bcf:citekey order="52" intorder="1">security</bcf:citekey>
     <bcf:citekey order="53" intorder="1">sac</bcf:citekey>
+    <bcf:citekey order="54" intorder="1">chaotic_advanced</bcf:citekey>
+    <bcf:citekey order="55" intorder="1">attacks_book</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

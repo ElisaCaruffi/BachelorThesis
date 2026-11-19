@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  19 NOV 2026 16:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  19 NOV 2026 17:04
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1308,17 +1308,28 @@ Package pdftex.def Info: ./img/../../risultati_complessivi/crypto_security/secur
 
  (chapters/chapter5.tex
 Chapter 5.
-) [44
+<./img/../../risultati_complessivi/pixel_analysis/correlation_comparison.png, id=544, 650.43pt x 361.35pt>
+File: ./img/../../risultati_complessivi/pixel_analysis/correlation_comparison.png Graphic file (type png)
+<use ./img/../../risultati_complessivi/pixel_analysis/correlation_comparison.png>
+Package pdftex.def Info: ./img/../../risultati_complessivi/pixel_analysis/correlation_comparison.png  used on input line 19.
+(pdftex.def)             Requested size: 396.0pt x 220.00414pt.
+[44
 
 
 
 
 ]
+<./img/../../risultati_complessivi/pixel_analysis/heatmaps_all_6_comparison.png, id=552, 722.7pt x 1011.78pt>
+File: ./img/../../risultati_complessivi/pixel_analysis/heatmaps_all_6_comparison.png Graphic file (type png)
+<use ./img/../../risultati_complessivi/pixel_analysis/heatmaps_all_6_comparison.png>
+Package pdftex.def Info: ./img/../../risultati_complessivi/pixel_analysis/heatmaps_all_6_comparison.png  used on input line 38.
+(pdftex.def)             Requested size: 396.0pt x 554.39651pt.
+) [45 <./img/../../risultati_complessivi/pixel_analysis/correlation_comparison.png>] [46 <./img/../../risultati_complessivi/pixel_analysis/heatmaps_all_6_comparison.png>]
 \openout2 = `chapters/chapter6.aux'.
 
  (chapters/chapter6.tex
 Chapter 6.
-) [45
+) [47
 
 
 
@@ -1328,7 +1339,7 @@ Chapter 6.
 
  (chapters/chapter7.tex
 Chapter 7.
-) [46
+) [48
 
 
 
@@ -1337,12 +1348,12 @@ Chapter 7.
 Package microtype Info: Character `029' is missing
 (microtype)             in font `T1/lmr/m/sc/10.95'.
 (microtype)             Ignoring protrusion settings for this character.
- [47
+ [49
 
 
 
 
-] [48] [49] (main.aux (chapters/chapter1.aux) (chapters/chapter2.aux) (chapters/chapter3.aux) (chapters/chapter4.aux) (chapters/chapter5.aux) (chapters/chapter6.aux) (chapters/chapter7.aux))
+] [50] [51] (main.aux (chapters/chapter1.aux) (chapters/chapter2.aux) (chapters/chapter3.aux) (chapters/chapter4.aux) (chapters/chapter5.aux) (chapters/chapter6.aux) (chapters/chapter7.aux))
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
@@ -1352,17 +1363,17 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 35008 strings out of 467871
- 682291 string characters out of 5418376
- 1519319 words of memory out of 5000000
- 62871 multiletter control sequences out of 15000+600000
- 736677 words of font info for 227 fonts, out of 8000000 for 9000
+ 35034 strings out of 467871
+ 683854 string characters out of 5418376
+ 1519467 words of memory out of 5000000
+ 62891 multiletter control sequences out of 15000+600000
+ 736760 words of font info for 228 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,13n,131p,1366b,1631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss17.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (53 pages, 3144145 bytes).
+Output written on main.pdf (55 pages, 3262822 bytes).
 PDF statistics:
- 898 PDF objects out of 1000 (max. 8388607)
- 173 named destinations out of 1000 (max. 500000)
- 66600 words of extra memory for PDF output out of 74296 (max. 10000000)
+ 918 PDF objects out of 1000 (max. 8388607)
+ 177 named destinations out of 1000 (max. 500000)
+ 66610 words of extra memory for PDF output out of 74296 (max. 10000000)
 
