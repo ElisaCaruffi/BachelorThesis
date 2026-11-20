@@ -1,11 +1,11 @@
 {
     "plaintext_sensitivity": {
-        "npcr_mean": 52.16569767441861,
-        "uaci_mean": 17.557750037999693
+        "npcr_mean": 52.172965116279066,
+        "uaci_mean": 17.442658458732332
     },
     "key_sensitivity": {
-        "npcr_mean": 99.55184108527132,
-        "uaci_mean": 33.74317905456757
+        "npcr_mean": 99.66327519379846,
+        "uaci_mean": 33.518895348837205
     },
     "sac_sbox": {
         "Logistic": 0.493896484375,
@@ -22,43 +22,43 @@
     "entropy": {
         "Logistic": {
             "plaintext": 5.886853815122068,
-            "ciphertext": 7.953930361411053
+            "ciphertext": 7.956449515332549
         },
         "Tent": {
             "plaintext": 5.886853815122068,
-            "ciphertext": 7.953523335793037
+            "ciphertext": 7.957519676322921
         },
         "Chebyshev": {
             "plaintext": 5.886853815122068,
-            "ciphertext": 7.955722163429138
+            "ciphertext": 7.955915440933213
         },
         "Sine": {
             "plaintext": 5.886853815122068,
-            "ciphertext": 7.954046292785277
+            "ciphertext": 7.952121363464958
         },
         "ArnoldCat": {
             "plaintext": 5.886853815122068,
-            "ciphertext": 7.951868273547638
+            "ciphertext": 7.958694949880008
         },
         "Standard": {
             "plaintext": 5.886853815122068,
-            "ciphertext": 7.955150548989224
+            "ciphertext": 7.954944191315487
         },
         "Henon": {
             "plaintext": 5.886853815122068,
-            "ciphertext": 7.9552990882534385
+            "ciphertext": 7.949923070486378
         },
         "Lorenz": {
             "plaintext": 5.886853815122068,
-            "ciphertext": 7.950841692302715
+            "ciphertext": 7.961304267216586
         },
         "Chen": {
             "plaintext": 5.886853815122068,
-            "ciphertext": 7.952970566432816
+            "ciphertext": 7.95435231691185
         },
         "Rossler": {
             "plaintext": 5.886853815122068,
-            "ciphertext": 7.946202876276058
+            "ciphertext": 7.956972632865558
         }
     }
 }

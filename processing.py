@@ -32,7 +32,8 @@ def _fit_to_shape(arr_1d: np.ndarray, target_shape: tuple[int, int], fallback: n
         return arr_1d[:needed].reshape(target_shape).copy()
     padded = np.zeros(needed, dtype=np.uint8)
     padded[: arr_1d.size] = arr_1d
-    return np.where(padded.reshape(target_shape) > 0, padded.reshape(target_shape), fallback)
+    out = padded.reshape(target_shape)
+    return np.where(out > 0, out, fallback)
 
 
 def run_complete_pipeline():
@@ -41,14 +42,14 @@ def run_complete_pipeline():
     output_dir = os.path.join(base_dir, "risultati_complessivi", "process")
 
     os.makedirs(output_dir, exist_ok=True)
-    print(f"Output directory: {output_dir}")
-    print(f"Searching images in: {img_dir}")
+    print(f"Cartella di output: {output_dir}")
+    print(f"Cerco le immagini in: {img_dir}")
 
     target_configs = [
         {
             "base": "sentinel",
             "attack_fn": lambda arr: gaussian(arr, 0.0, 0.003, 0.003),
-            "attack_name": "Gaussian",
+            "attack_name": "Gaussiano",
         },
         {
             "base": "ssdd",
@@ -73,32 +74,31 @@ def run_complete_pipeline():
                 break
 
         if not img_path:
-            print(f"Warning: Image for '{base_name}' not found in {img_dir}. Skipping...")
+            print(f"Attenzione: Immagine per '{base_name}' non trovata in {img_dir}. Salto...")
             continue
 
-        print(f"\nProcessing image: {img_name} (Attack: {attack_name})...")
+        print(f"\nElaborazione dell'immagine: {img_name} (Attacco: {attack_name})")
         prefix = base_name
 
-        # 1. Load and convert to 8-bit grayscale
+        # 1. Caricamento e conversione in scala di grigi a 8 bit
         raw_arr = plt.imread(img_path)
         img_gray = _to_gray_uint8(raw_arr)
         h, w = img_gray.shape
         plt.imsave(os.path.join(output_dir, f"{prefix}_00_original.png"), img_gray, cmap="gray")
 
-        # 2. Dual Watermark embedding
+        # 2. Watermark Doppio (Robust + Fragile)
         wm = DualWatermark(10.0)
         n_bits = max(1, (h // 8) * (w // 8))
         payload_bits = np.ones(n_bits, dtype=np.uint8)
         img_dual = wm.embed_dual(img_gray, payload_bits)
         plt.imsave(os.path.join(output_dir, f"{prefix}_01_watermark_duale.png"), img_dual, cmap="gray")
 
-        # 3. Chaotic permutation
+        # 3. Permutazione Caotica
         adv = ChaoticAdvancedCrypto()
-        perm_seed = 12345
-        img_scrambled, perm_idx = adv.chaotic_permute(img_dual, perm_seed)
+        img_scrambled, perm_idx = adv.chaotic_permute(img_dual, 12345)
         plt.imsave(os.path.join(output_dir, f"{prefix}_02_permutazione_caotica.png"), img_scrambled, cmap="gray")
 
-        # 4. AES encryption with chaotic S-Box
+        # 4. Cifratura AES con S-Box caotica dinamica
         sbox = logistic_map(x0=0.354123, r=3.9999)
         key = secrets.token_bytes(16)
         engine = AES(key, sbox)
@@ -109,7 +109,7 @@ def run_complete_pipeline():
         plt.imsave(os.path.join(output_dir, f"{prefix}_03_cifratura_aes.png"), c_vis, cmap="gray")
 
         # =====================================================================
-        # PIPELINE 1: FEC + Interleaving + Channel Attack + Restoration Filters
+        # PIPELINE 1: FEC + Interleaving + Canale Attaccato + Filtri
         # =====================================================================
         fec = NativeSatFEC(32)
         tx_fec = fec.encode(c_bytes)
@@ -146,7 +146,7 @@ def run_complete_pipeline():
         plt.imsave(os.path.join(output_dir, f"{prefix}_pipe1_06_filtri_ristorati.png"), final_p1, cmap="gray")
 
         # =====================================================================
-        # PIPELINE 2: Tiled AEAD + Inverse Permutation + Spatial Inpainting
+        # PIPELINE 2: AEAD + Inpainting
         # =====================================================================
         aead = TiledAEAD(key, sbox, 16)
         tiles, full_shape = aead.encrypt_and_tag(img_scrambled)
@@ -175,16 +175,11 @@ def run_complete_pipeline():
         dec_raw_p2 = adv.chaotic_inverse_permute(raw_decrypted, perm_idx)
         plt.imsave(os.path.join(output_dir, f"{prefix}_pipe2_05_subito_decifrata.png"), dec_raw_p2, cmap="gray")
 
-        mask_arr = np.asarray(missing_mask, dtype=np.uint8)
-        if mask_arr.shape == raw_decrypted.shape:
-            unpermuted_mask = adv.chaotic_inverse_permute(mask_arr, perm_idx) > 0
-        else:
-            unpermuted_mask = missing_mask
-
-        final_p2 = filters.inpaint_tiles_defense(dec_raw_p2, unpermuted_mask, 16)
+        inpainted = filters.inpaint_tiles_defense(raw_decrypted, missing_mask, 16)
+        final_p2 = adv.chaotic_inverse_permute(inpainted, perm_idx)
         plt.imsave(os.path.join(output_dir, f"{prefix}_pipe2_06_inpainting.png"), final_p2, cmap="gray")
 
-    print("\nProcessing completed successfully! Check 'risultati_complessivi/process/'.")
+    print("\nElaborazione completata con successo! Controlla la cartella 'risultati_complessivi/process/'.")
 
 
 if __name__ == "__main__":
