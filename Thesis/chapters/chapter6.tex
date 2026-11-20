@@ -31,3 +31,13 @@ Under salt and pepper noise, the first pipeline crosses the $20.0\text{ dB}$ PSN
 \end{figure}
 
 \section{Computational Complexity}
+
+For an image of $N = H \times W$ pixels, most processing stages scale linearly with $N$, while chaotic permutation dominates asymptotic sorting time at $O(N \log N)$.
+
+Dual watermarking processes fixed $8 \times 8$ blocks using discrete cosine transforms and SHA-256 digests, scaling as $O(N)$ for embedding and extraction. Chaotic permutation sorts a logistic sequence of length $N$ in $O(N \log N)$ time and reorders pixels in $O(N)$ time, whereas inverse permutation requires $O(N)$ time. Symmetric encryption and decryption process $16$-byte blocks across $10$ rounds, scaling linearly as $O(N)$.
+
+In the first pipeline, nibble-based forward error correction lookup tables and matrix interleaving operate in $O(N)$ time. Post-decryption spatial restoration requires $O(k^{2}N)$ time for median or bilateral filtering over a $k \times k$ neighborhood, whereas integral-image Lee filtering runs in $O(N)$ time.
+
+In the second pipeline, tiled authenticated encryption processes $16 \times 16$ tiles with ten-round cipher operations and SHA-256 authentication tags in $O(N)$ time, and mask-guided tile inpainting reconstructs corrupted regions in $O(N)$ time.
+
+Overall, both pipelines share the same $O(N \log N)$ bound due to chaotic sorting and $O(N)$ scaling across cryptographic and restoration stages. Practically, the first pipeline trades byte expansion from forward error correction and $O(k^{2}N)$ neighborhood filtering against the second pipeline's per-tile authentication overhead and localized tile inpainting.
