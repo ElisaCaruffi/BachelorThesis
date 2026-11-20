@@ -15,18 +15,18 @@
 \contentsline {subsection}{\numberline {2.2.2}Salt \& Pepper attack - Impulsive noise}{13}{subsection.2.2.2}%
 \contentsline {subsection}{\numberline {2.2.3}Speckle attack - Multiplicative noise}{13}{subsection.2.2.3}%
 \contentsline {chapter}{\numberline {3}System architecture}{14}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Blockchain system architecture}{14}{section.3.1}%
+\contentsline {section}{\numberline {3.1}Dual pipeline system architecture}{14}{section.3.1}%
 \contentsline {section}{\numberline {3.2}Cryptographic system}{16}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Dual watermark}{17}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.1}Dual watermark}{16}{subsection.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}Chaotic advanced}{20}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Key generation and maps}{22}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.3}Key generation and maps}{20}{subsection.3.2.3}%
 \contentsline {subsection}{\numberline {3.2.4}S-Box implementation}{22}{subsection.3.2.4}%
-\contentsline {section}{\numberline {3.3}Pipeline 1}{24}{section.3.3}%
+\contentsline {section}{\numberline {3.3}Pipeline 1}{25}{section.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}FEC \& interleaving}{25}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}Filters}{27}{subsection.3.3.2}%
 \contentsline {section}{\numberline {3.4}Pipeline 2}{31}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Tiled AEAD \& HMAC}{31}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Inpainting}{33}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.1}Tiled AEAD \& HMAC}{32}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Inpainting}{32}{subsection.3.4.2}%
 \contentsline {chapter}{\numberline {4}Security and cryptographic properties}{37}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Metrics}{37}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Plaintext sensibility}{40}{section.4.2}%

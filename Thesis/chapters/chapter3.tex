@@ -2,7 +2,7 @@
 
 In this chapter, we will be talking about how this project was structured. We’ll see how all the components,  explained in the previous pages,  are used and in which parts of the structure they contribute.
 
-\section{Blockchain system architecture}
+\section{Dual pipeline system architecture}
 
 This chapter presents the experimental framework used to simulate the transmission of image data through a communication channel, leveraging standard benchmark datasets to evaluate the performance of the proposed chaotic-injected encryption scheme. In a real-world satellite or wireless transmission scenario, data signals propagate through complex atmospheric and environmental conditions where signals suffer from attenuation, electromagnetic interference, and thermal noise. Since direct physical deployment introduces uncontrollable variables during the initial testing phase, the transmission environment is modeled through digital simulation.
 
@@ -58,7 +58,14 @@ In the graph \ref{fig:mio_grafo}, we are able to see more clearly all the steps 
 
 \section{Cryptographic system}
 
-To comprehensively test the robustness of the proposed cryptographic scheme under realistic operational environments, two distinct sensor modalities were deliberately selected to address specific types of environmental and transmission noise. Optical multispectral imagery acquired from the Sentinel-2 mission via the Copernicus Data Space Ecosystem \cite{sentinel2} serves as the benchmark dataset for evaluating the system against additive Gaussian noise and impulsive salt-and-pepper disturbances, which commonly simulate sensor electronic noise and transmission bit errors in optical satellite links. Conversely, Synthetic Aperture Radar imagery obtained from the SSDD (SAR Ship Detection Dataset) \cite{ssdd} is specifically utilized to model and evaluate multiplicative speckle noise, which represents an inherent physical characteristic of coherent radar imaging systems. Utilizing these complementary datasets ensures that the defensive pipelines are rigorously tested across both optical and radar remote sensing domains against their respective dominant degradation factors.
+In this thesis, we simulated the space segment of a LEO Satellite-to-Ground link using two complementary remote sensing datasets, SSDD and Sentinel-2, to cover both active radar and passive optical acquisition modalities \cite{sar_and_optic}:
+
+\begin{itemize}
+    \item SAR (Synthetic Aperture Radar) sensors operate in the microwave bands and synthesize a large antenna through satellite motion;
+    \item optical sensors rely on sunlight reflected from the Earth and are unavailable during nighttime acquisitions.
+\end{itemize}
+
+Specifically, optical multispectral imagery from the Sentinel-2 mission via the Copernicus Data Space Ecosystem \cite{sentinel2} is used to evaluate additive Gaussian noise and impulsive salt and pepper disturbances typical of optical sensor electronics and bit errors, whereas Synthetic Aperture Radar imagery from the SAR Ship Detection Dataset \cite{ssdd} models multiplicative speckle noise inherent to coherent radar systems.
 
 Prior to the encryption and noise corruption phase, all input images were converted from RGB to single-channel grayscale format, represented as 8-bit NumPy arrays with intensity values ranging from 0 to 255. Working on a single two-dimensional grayscale intensity matrix reduces the computational load compared to processing the three color channels separately or simultaneously. It allows for rigorous and direct control over the application of chaotic maps and noise models, avoiding unnecessary chromatic distortions and focusing the analysis solely on the structural and cryptographic robustness of the pixel matrix.
 
@@ -67,14 +74,14 @@ Prior to the encryption and noise corruption phase, all input images were conver
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_00_original.png}
-        \caption{Sentinel-2 image.}
+        \caption{Plaintext of Sentinel-2 image.}
         \label{fig:prima_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_00_original.png}
-        \caption{SSDD image.}
+        \caption{Plaintext of SSDD image.}
         \label{fig:seconda_img}
     \end{minipage}
 \end{figure}
@@ -159,19 +166,19 @@ From an implementation perspective, the dual watermarking framework executes bot
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_01_watermark_duale.png}
-        \caption{Sentinel-2 image.}
+        \caption{Applied watermark to Sentinel-2 image.}
         \label{fig:terza_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_01_watermark_duale.png}
-        \caption{SSDD image.}
+        \caption{Applied watermark to SSDD image.}
         \label{fig:quarta_img}
     \end{minipage}
 \end{figure}
 
-In the pictures above, \ref{fig:terza_img} and \ref{fig:quarta_img}, we can see that the watermark, after being applied, doesn't show on the picture itself, as it should, beacuse only the algorithms that process it should be able to tell it's there.
+In the pictures above, \ref{fig:terza_img} and \ref{fig:quarta_img}, we can see that the watermark, after being applied, doesn't show on the picture itself, as it should, because only the algorithms that process it should be able to tell it's there.
 
 During the robust extraction phase, payload recovery relies on evaluating the relational difference between the targeted middle-frequency coefficients, extracting binary bits through a sign threshold condition that ensures resilience against global amplitude scaling and intensity shifts. Concurrently, for the fragile authentication component, any discrepancy between the recomputed hash and the extracted least-significant bit triggers the generation of a binary tampering mask over the affected block. This explicit spatial mask serves as a crucial operational bridge to the receiving pipeline, directly guiding subsequent restoration filters or digital inpainting algorithms to reconstruct the degraded regions following chaotic decryption.
 
@@ -243,14 +250,14 @@ In the pictures \ref{fig:quinta_img} and \ref{fig:sesta_img} we can see the chao
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_02_permutazione_caotica.png}
-        \caption{Sentinel-2 image.}
+        \caption{Chaotic permutation applied to Sentinel-2 image.}
         \label{fig:quinta_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_02_permutazione_caotica.png}
-        \caption{SSDD image.}
+        \caption{Chaotic permutation applied to SSDD image.}
         \label{fig:sesta_img}
     \end{minipage}
 \end{figure}
@@ -342,14 +349,14 @@ We can see the encrypted images in \ref{fig:settima_img} and \ref{fig:ottava_img
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_03_cifratura_aes.png}
-        \caption{Sentinel-2 image.}
+        \caption{Encrypted Sentinel-2 image.}
         \label{fig:settima_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_03_cifratura_aes.png}
-        \caption{SSDD image.}
+        \caption{Encrypted SSDD image.}
         \label{fig:ottava_img}
     \end{minipage}
 \end{figure}
@@ -420,14 +427,14 @@ In images \ref{fig:nona_img} and \ref{fig:decima_img} we can see the result of t
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe1_04_fec.png}
-        \caption{Sentinel-2 image.}
+        \caption{FEC applied to Sentinel-2 image.}
         \label{fig:nona_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe1_04_fec.png}
-        \caption{SSDD image.}
+        \caption{FEC applied to SSDD image.}
         \label{fig:decima_img}
     \end{minipage}
 \end{figure}
@@ -441,14 +448,14 @@ Prior to the spatial filtering phase, the transmitted payloads are subjected to 
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe1_attacked_channel.png}
-        \caption{Sentinel-2 image.}
+        \caption{Sentinel-2 image after being attacked.}
         \label{fig:ventunesima_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe1_attacked_channel.png}
-        \caption{SSDD image.}
+        \caption{SSDD image after being attacked.}
         \label{fig:ventiduesima_img}
     \end{minipage}
 \end{figure}
@@ -458,14 +465,14 @@ Prior to the spatial filtering phase, the transmitted payloads are subjected to 
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe1_05_subito_decifrata.png}
-        \caption{Sentinel-2 image.}
+        \caption{Decrypted Sentinel-2 image.}
         \label{fig:undicesima_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe1_05_subito_decifrata.png}
-        \caption{SSDD image.}
+        \caption{Decrypted SSDD image.}
         \label{fig:dodicesima_img}
     \end{minipage}
 \end{figure}
@@ -529,14 +536,14 @@ In \ref{fig:tredicesima_img} we can see the restoration work done by the bilater
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe1_06_filtri_ristorati.png}
-        \caption{Sentinel-2 image.}
+        \caption{Filter applied to Sentinel-2 image.}
         \label{fig:tredicesima_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe1_06_filtri_ristorati.png}
-        \caption{SSDD image.}
+        \caption{Filter applied to SSDD image.}
         \label{fig:quattordicesima_img}
     \end{minipage}
 \end{figure}
@@ -617,21 +624,21 @@ This formulation guarantees that any malicious modification, truncation, or spat
 \end{algorithmic}
 \end{algorithm}
 
-In images \ref{fig:quindicesima_img} and \ref{fig:sedicesima_img} possiamo vedere l'AEAD una volta applicato.
+In images \ref{fig:quindicesima_img} and \ref{fig:sedicesima_img} we can see the AEAD applied.
 
 \begin{figure}[htbp]
     \centering
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe2_04_aead.png}
-        \caption{Sentinel-2 image.}
+        \caption{AEAD applied to Sentinel-2 image.}
         \label{fig:quindicesima_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe2_04_aead.png}
-        \caption{SSDD image.}
+        \caption{AEAD applied to SSDD image.}
         \label{fig:sedicesima_img}
     \end{minipage}
 \end{figure}
@@ -645,14 +652,14 @@ Prior to the inpainting phase, the transmitted encrypted images are subjected to
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe2_attacked_channel.png}
-        \caption{Sentinel-2 image.}
+        \caption{Sentinel-2 image after being attacked.}
         \label{fig:ventitresima_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe2_attacked_channel.png}
-        \caption{SSDD image.}
+        \caption{SSDD image after being attacked.}
         \label{fig:ventiquattresima_img}
     \end{minipage}
 \end{figure}
@@ -662,14 +669,14 @@ Prior to the inpainting phase, the transmitted encrypted images are subjected to
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe2_05_subito_decifrata.png}
-        \caption{Sentinel-2 image.}
+        \caption{Decrypted Sentinel-2 image.}
         \label{fig:diciassettesima_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe2_05_subito_decifrata.png}
-        \caption{SSDD image.}
+        \caption{Decrypted SSDD image.}
         \label{fig:diciottesima_img}
     \end{minipage}
 \end{figure}
@@ -705,14 +712,14 @@ In \ref{fig:diciannovesima_img} and \ref{fig:ventesima_img} we can see the recov
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/sentinel_pipe2_06_inpainting.png}
-        \caption{Sentinel-2 image.}
+        \caption{Inpainting applied to Sentinel-2 image.}
         \label{fig:diciannovesima_img}
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{../../risultati_complessivi/process/ssdd_pipe2_06_inpainting.png}
-        \caption{SSDD image.}
+        \caption{Inpainting applied to SSDD image.}
         \label{fig:ventesima_img}
     \end{minipage}
 \end{figure}

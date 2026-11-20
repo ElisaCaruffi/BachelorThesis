@@ -449,10 +449,6 @@ INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathit.
 INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-rm.enc
 INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathsy.enc
 INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathex.enc
-INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
-INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
-INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
-INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtt10.tfm
 INPUT .\chapters\chapter3.tex
 INPUT .\chapters\chapter3.tex
 OUTPUT chapters\chapter3.aux
@@ -471,6 +467,10 @@ INPUT .\img\..\..\risultati_complessivi\process\ssdd_00_original.png
 INPUT .\img\..\..\risultati_complessivi\process\ssdd_00_original.png
 INPUT .\img\..\..\risultati_complessivi\process\ssdd_00_original.png
 INPUT .\img\..\..\risultati_complessivi\process\ssdd_00_original.png
+INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
+INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
+INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
+INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtt10.tfm
 INPUT C:\Users\elisa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr9.tfm
 INPUT .\img\..\..\risultati_complessivi\process\sentinel_01_watermark_duale.png
 INPUT .\img\..\..\risultati_complessivi\process\sentinel_01_watermark_duale.png

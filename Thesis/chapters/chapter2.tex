@@ -170,12 +170,13 @@ $$g(x, y) = h(x, y) * f(x, y) + n(x, y)$$
 where $h(x, y)$ is the spatial representation of $H$ and $*$ is a convolution. Through the Fourier’s transform, the equation in the frequency domain is:
 $$G(u, v)  = H(u, v)F(u, v) + N(u, v)$$
 
-In the context of studying the different forms of noise, it can be assumed that the function $H$ operates as an identity. In the project of this thesis, the noise generation functions handle perturbations selectively and safely under common implementation criteria:
-    \begin{itemize}
-        \item For the Gaussian and speckle attacks, the modification is not applied globally to every pixel, but rather controlled by a probability threshold $p$ via a random boolean mask ($\text{numpy.random.rand} < p$).
-        \item For the salt \& pepper attack, a specific \texttt{density} parameter determines the exact fraction of total pixels to be corrupted, randomly dividing them between absolute minimum (0, pepper) and maximum (255, salt) values without replacement.
-        \item Finally, all processed arrays are constrained using an 8-bit clipping function ($\text{clip}(0, 255)$) to ensure valid pixel intensity ranges and prevent overflow/underflow errors.
-    \end{itemize}
+We consider a set of attack based on noise, as described in what follows:
+
+\begin{itemize}
+    \item for the Gaussian and speckle attacks, the modification is not applied globally to every pixel, but rather controlled by a probability threshold $p$ via a random boolean mask comparing random draw values against $p$;
+    \item for the salt and pepper attack, a specific density parameter determines the exact fraction of total pixels to be corrupted, randomly dividing them between absolute minimum $0$ for pepper and maximum $255$ for salt values without replacement;
+    \item finally, all processed arrays are constrained using an 8-bit clipping function mapping values into the $0$ to $255$ range to ensure valid pixel intensity ranges and prevent overflow or underflow errors.
+\end{itemize}
 
 \subsection{Gaussian attack - Additive noise}
 
