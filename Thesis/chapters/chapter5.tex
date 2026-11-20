@@ -12,7 +12,7 @@ $$ r_{xy} = \frac{\sum_{k=1}^{N} (x_k - \bar{x})(y_k - \bar{y})}{N \cdot \sigma_
 
 In the pixel analysis script, adjacent horizontal, vertical, and diagonal pairs are extracted, subsampled up to $3000$ pairs per direction when needed, and averaged across up to ten sample images to compare plaintext arrays against ciphertext slices encrypted with a chaotic substitution box.
 
-As shown in figure \ref{fig:data1}, the average adjacent pixel correlation coefficients drop from high positive values in the plaintext images to near-zero values across all three spatial directions in the encrypted representations. Specifically, the plaintext averages reach $0.880$ horizontally, $0.888$ vertically, and $0.797$ diagonally, whereas the corresponding ciphertext averages decrease to $0.0027$, $-0.0077$, and $0.0014$. This sharp reduction confirms that the encryption stage removes spatial redundancy between neighboring intensities and suppresses statistical patterns along horizontal, vertical, and diagonal offsets.
+As shown in figure \ref{fig:data1}, the average adjacent pixel correlation coefficients drop from high positive values in the plaintext images to near-zero values across all three spatial directions in the encrypted representations. Specifically, the plaintext averages reach $0.880$ horizontally, $0.889$ vertically, and $0.795$ diagonally, whereas the corresponding ciphertext averages decrease to $-0.0035$, $-0.0094$, and $-0.0084$. This sharp reduction confirms that the encryption stage removes spatial redundancy between neighboring intensities and suppresses statistical patterns along horizontal, vertical, and diagonal offsets.
 
 \begin{figure}[htbp]
     \centering
@@ -29,7 +29,7 @@ In the analysis script, each heatmap renders the pixelwise magnitude of the disc
 
 \subsection{Noise comparison between pipelines}
 
-Figure \ref{fig:data2} compares the spatial error residual heatmaps across the first and second pipeline under speckle, Gaussian, and salt and pepper perturbations. Across all three rows, the first pipeline exhibits a mostly dark background with localized brighter spots and faint structural traces along image edges, indicating residual discrepancies left after forward error correction, de-interleaving, and median filtering.
+Figure \ref{fig:data2} compares the spatial error residual heatmaps across the first and second pipeline under speckle, Gaussian, and salt and pepper perturbations over a $64 \times 64$ pixel grid and an intensity difference scale from $0$ to $255$ gray levels. Across all three rows, the first pipeline exhibits a mostly dark background with localized brighter spots and faint structural traces along image edges, indicating residual discrepancies left after forward error correction, de-interleaving, and median filtering.
 
 In contrast, the second pipeline displays a block-structured residual pattern shaped by tiled authenticated encryption and regional inpainting. Under speckle and Gaussian perturbations, dark blocks alternate with reddish tiles that reflect local scene structures where missing or altered tiles are reconstructed via spatial inpainting, whereas under the salt and pepper attack the second pipeline residual map appears nearly uniformly dark.
 

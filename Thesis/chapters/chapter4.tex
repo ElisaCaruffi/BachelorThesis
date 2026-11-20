@@ -83,8 +83,7 @@ Under the ideal random ciphertext model with independent and identically distrib
 
 \subsection{NPCR and UACI}
 
-As shown on the left side of figure \ref{fig:sec1}, the plaintext sensitivity test yields an average NPCR of approximately $52\%$ and an average UACI of roughly $17\%$ to $18\%$, remaining substantially below the reference targets of $99.6\%$ and $33.5\%$ marked in the plot. In the evaluation script, the comparison applies identical chaotic permutation parameters, the same secret key and substitution box, and a constant initialization vector across both runs while inverting pixel intensities at two coordinates, so partial ciphertext overlap remains visible across the compared byte streams.
-
+As shown on the left side of figure \ref{fig:sec1}, the plaintext sensitivity test yields a mean NPCR of $52.17\%$ and a mean UACI of $17.44\%$, remaining well below the ideal reference lines of $99.61\%$ and $33.46\%$. In the evaluation script, the comparison applies identical chaotic permutation parameters, the same secret key and substitution box, and a constant initialization vector across both runs while inverting pixel intensities at two coordinates, leaving partial overlap across the compared byte streams.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1.0\textwidth]{../../risultati_complessivi/crypto_security/security_sensitivity_comparison.png}
@@ -94,7 +93,7 @@ As shown on the left side of figure \ref{fig:sec1}, the plaintext sensitivity te
 
 \subsection{Shannon entropy}
 
-Figure \ref{fig:sec2} illustrates the Shannon entropy comparison between the original plaintext image and the encrypted ciphertexts across all ten chaotic maps. While the plaintext baseline sits below $6.0$ bits per pixel at roughly $5.85$ bits, every encrypted output rises close to the $8.0$ bit theoretical ceiling indicated by the dashed reference line, achieving values near $7.99$ bits per pixel across Logistic, Tent, Chebyshev, Sine, ArnoldCat, Standard, Henon, Lorenz, Chen, and Rossler configurations. This uniform elevation confirms strong intensity dispersion and statistical masking across the tested chaotic substitution boxes.
+Figure \ref{fig:sec2} illustrates the Shannon entropy comparison between the original plaintext image and the encrypted ciphertexts across all ten chaotic maps. While the plaintext baseline remains at $5.89\text{ bits/pixel}$, every encrypted output rises close to the $8.00\text{ bits/pixel}$ theoretical ceiling, reaching $7.956$ for Logistic, $7.958$ for Tent, $7.956$ for Chebyshev, $7.952$ for Sine, $7.959$ for ArnoldCat, $7.955$ for Standard, $7.950$ for Henon, $7.961$ for Lorenz, $7.954$ for Chen, and $7.957\text{ bits/pixel}$ for Rossler. This consistent increase confirms strong intensity dispersion and statistical masking across all evaluated chaotic substitution boxes.
 
 \begin{figure}[htbp]
     \centering
@@ -117,7 +116,7 @@ Under the ideal random ciphertext model for 8-bit grayscale data, the theoretica
 
 \subsection{NPCR and UACI}
 
-Looking at the right side of figure \ref{fig:sec1}, a single bit flip in the first byte of the secret key produces a mean NPCR right next to the $99.6\%$ target and a mean UACI close to the $33.5\%$ benchmark. Compared with the plaintext sensitivity bars on the left of figure \ref{fig:sec1}, key perturbation induces a much stronger avalanche effect across the ciphertext stream, bringing both metrics into close alignment with ideal randomness expectations.
+Looking at the right side of figure \ref{fig:sec1}, a single bit flip in the first byte of the secret key produces a mean NPCR of $99.66\%$ and a mean UACI of $33.52\%$, closely matching the ideal benchmarks of $99.61\%$ and $33.46\%$. Compared with the plaintext sensitivity bars on the left of figure \ref{fig:sec1}, key perturbation induces a much stronger avalanche effect across the ciphertext stream, bringing both metrics into close alignment with ideal randomness expectations.
 
 \section{SAC on S-Boxes}
 
@@ -127,7 +126,7 @@ For a substitution mapping $S$ aligned to $256$ eight-bit entries, flipping bit 
 
 $$ \text{SAC} = \frac{1}{256 \times 8 \times 8} \sum_{v=0}^{255} \sum_{b=0}^{7} \text{hw}\left( S(v) \oplus S(v \oplus 2^{b}) \right) $$
 
-In the security evaluation script, ten chaotic maps across one-dimensional, two-dimensional, and three-dimensional formulations are mapped to $256$ integer entries prior to bit-flip evaluation. As shown in figure \ref{fig:sec3}, most chaotic substitution boxes cluster tightly around the $0.50$ dashed reference line, with Chen at $0.500$, Chebyshev at $0.499$, Henon at $0.497$, Tent at $0.504$, Standard at $0.507$, Sine at $0.508$, Logistic at $0.494$, Lorenz at $0.492$, and Rossler at $0.485$, whereas ArnoldCat drops to $0.336$, reflecting weaker bit-flip diffusion under its $256$-element table mapping.
+In the security evaluation script, ten chaotic maps across one-dimensional, two-dimensional, and three-dimensional formulations are mapped to $256$ integer entries prior to bit-flip evaluation. As shown in figure \ref{fig:sec3}, most chaotic substitution boxes cluster tightly around the $0.50\text{ bit/bit}$ dashed reference line, with Logistic at $0.494$, Tent at $0.504$, Chebyshev at $0.499$, Sine at $0.508$, Standard at $0.507$, Henon at $0.497$, Lorenz at $0.492$, Chen at $0.500$, and Rossler at $0.485$, whereas ArnoldCat drops to $0.336$, reflecting weaker bit-flip diffusion under its $256$-element table mapping.
 
 \begin{figure}[htbp]
     \centering

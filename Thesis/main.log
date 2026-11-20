@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  20 NOV 2026 17:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  20 NOV 2026 18:56
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1287,64 +1287,69 @@ Chapter 4.
 
 
 ] [38] [39]
-<./img/../../risultati_complessivi/crypto_security/security_sensitivity_comparison.png, id=509, 578.16pt x 361.35pt>
+<./img/../../risultati_complessivi/crypto_security/security_sensitivity_comparison.png, id=509, 614.295pt x 375.804pt>
 File: ./img/../../risultati_complessivi/crypto_security/security_sensitivity_comparison.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/crypto_security/security_sensitivity_comparison.png>
-Package pdftex.def Info: ./img/../../risultati_complessivi/crypto_security/security_sensitivity_comparison.png  used on input line 90.
-(pdftex.def)             Requested size: 396.0pt x 247.49568pt.
-<./img/../../risultati_complessivi/crypto_security/security_entropy_comparison.png, id=511, 794.97pt x 361.35pt>
+Package pdftex.def Info: ./img/../../risultati_complessivi/crypto_security/security_sensitivity_comparison.png  used on input line 89.
+(pdftex.def)             Requested size: 396.0pt x 242.2627pt.
+<./img/../../risultati_complessivi/crypto_security/security_entropy_comparison.png, id=511, 794.97pt x 375.804pt>
 File: ./img/../../risultati_complessivi/crypto_security/security_entropy_comparison.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/crypto_security/security_entropy_comparison.png>
-Package pdftex.def Info: ./img/../../risultati_complessivi/crypto_security/security_entropy_comparison.png  used on input line 101.
-(pdftex.def)             Requested size: 396.0pt x 180.00188pt.
- [40] [41 <./img/../../risultati_complessivi/crypto_security/security_sensitivity_comparison.png> <./img/../../risultati_complessivi/crypto_security/security_entropy_comparison.png>]
-<./img/../../risultati_complessivi/crypto_security/security_sac_sbox.png, id=530, 722.7pt x 361.35pt>
+Package pdftex.def Info: ./img/../../risultati_complessivi/crypto_security/security_entropy_comparison.png  used on input line 100.
+(pdftex.def)             Requested size: 396.0pt x 187.20195pt.
+ [40] [41 <./img/../../risultati_complessivi/crypto_security/security_sensitivity_comparison.png> <./img/../../risultati_complessivi/crypto_security/security_entropy_comparison.png>] [42]
+<./img/../../risultati_complessivi/crypto_security/security_sac_sbox.png, id=535, 758.835pt x 375.804pt>
 File: ./img/../../risultati_complessivi/crypto_security/security_sac_sbox.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/crypto_security/security_sac_sbox.png>
-Package pdftex.def Info: ./img/../../risultati_complessivi/crypto_security/security_sac_sbox.png  used on input line 134.
-(pdftex.def)             Requested size: 396.0pt x 197.99875pt.
-) [42] [43 <./img/../../risultati_complessivi/crypto_security/security_sac_sbox.png>]
+Package pdftex.def Info: ./img/../../risultati_complessivi/crypto_security/security_sac_sbox.png  used on input line 133.
+(pdftex.def)             Requested size: 396.0pt x 196.11879pt.
+) [43 <./img/../../risultati_complessivi/crypto_security/security_sac_sbox.png>]
 \openout2 = `chapters/chapter5.aux'.
 
  (chapters/chapter5.tex
 Chapter 5.
-<./img/../../risultati_complessivi/pixel_analysis/correlation_comparison.png, id=544, 650.43pt x 361.35pt>
+<./img/../../risultati_complessivi/pixel_analysis/correlation_comparison.png, id=544, 650.43pt x 375.804pt>
 File: ./img/../../risultati_complessivi/pixel_analysis/correlation_comparison.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/pixel_analysis/correlation_comparison.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/pixel_analysis/correlation_comparison.png  used on input line 19.
-(pdftex.def)             Requested size: 396.0pt x 220.00414pt.
+(pdftex.def)             Requested size: 396.0pt x 228.80429pt.
 [44
 
 
 
 
 ]
-<./img/../../risultati_complessivi/pixel_analysis/heatmaps_all_6_comparison.png, id=552, 722.7pt x 1011.78pt>
+<./img/../../risultati_complessivi/pixel_analysis/heatmaps_all_6_comparison.png, id=552, 758.835pt x 1047.915pt>
 File: ./img/../../risultati_complessivi/pixel_analysis/heatmaps_all_6_comparison.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/pixel_analysis/heatmaps_all_6_comparison.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/pixel_analysis/heatmaps_all_6_comparison.png  used on input line 38.
-(pdftex.def)             Requested size: 396.0pt x 554.39651pt.
+(pdftex.def)             Requested size: 396.0pt x 546.8697pt.
 ) [45 <./img/../../risultati_complessivi/pixel_analysis/correlation_comparison.png>] [46 <./img/../../risultati_complessivi/pixel_analysis/heatmaps_all_6_comparison.png>]
 \openout2 = `chapters/chapter6.aux'.
 
  (chapters/chapter6.tex
 Chapter 6.
+
+Overfull \hbox (0.83179pt too wide) in paragraph at lines 13--14
+\T1/lmr/m/n/10.95 (-20) mark Bit Er-ror Rate across noise in-ten-sity lev-els $\OML/lmm/m/it/10.95 p \OMS/lmsy/m/n/10.95 2 f\OT1/lmr/m/n/10.95 (-20) 0\OML/lmm/m/it/10.95 :\OT1/lmr/m/n/10.95 (-20) 0\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 (-20) 0\OML/lmm/m/it/10.95 :\OT1/lmr/m/n/10.95 (-20) 5\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 (-20) 1\OML/lmm/m/it/10.95 :\OT1/lmr/m/n/10.95 (-20) 0\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 (-20) 1\OML/lmm/m/it/10.95 :\OT1/lmr/m/n/10.95 (-20) 5\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 (-20) 2\OML/lmm/m/it/10.95 :\OT1/lmr/m/n/10.95 (-20) 0\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 (-20) 3\OML/lmm/m/it/10.95 :\OT1/lmr/m/n/10.95 (-20) 0\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 (-20) 3\OML/lmm/m/it/10.95 :\OT1/lmr/m/n/10.95 (-20) 5\OML/lmm/m/it/10.95 ; \OT1/lmr/m/n/10.95 (-20) 4\OML/lmm/m/it/10.95 :\OT1/lmr/m/n/10.95 (-20) 0\OMS/lmsy/m/n/10.95 g$
+ []
+
 [47
 
 
 
 
 ]
-<./img/../../risultati_complessivi/curve_test/breaking_curves_psnr.png, id=582, 867.24pt x 1011.78pt>
+<./img/../../risultati_complessivi/curve_test/breaking_curves_psnr.png, id=582, 903.375pt x 1047.915pt>
 File: ./img/../../risultati_complessivi/curve_test/breaking_curves_psnr.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/curve_test/breaking_curves_psnr.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/curve_test/breaking_curves_psnr.png  used on input line 21.
-(pdftex.def)             Requested size: 396.0pt x 461.9971pt.
-<./img/../../risultati_complessivi/curve_test/breaking_curves_ber.png, id=583, 867.24pt x 1011.78pt>
+(pdftex.def)             Requested size: 396.0pt x 459.37311pt.
+<./img/../../risultati_complessivi/curve_test/breaking_curves_ber.png, id=583, 903.375pt x 1047.915pt>
 File: ./img/../../risultati_complessivi/curve_test/breaking_curves_ber.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/curve_test/breaking_curves_ber.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/curve_test/breaking_curves_ber.png  used on input line 28.
-(pdftex.def)             Requested size: 396.0pt x 461.9971pt.
+(pdftex.def)             Requested size: 396.0pt x 459.37311pt.
 ) [48 <./img/../../risultati_complessivi/curve_test/breaking_curves_psnr.png>] [49 <./img/../../risultati_complessivi/curve_test/breaking_curves_ber.png>] [50]
 \openout2 = `chapters/chapter7.aux'.
 
@@ -1374,15 +1379,15 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 35061 strings out of 467871
- 685284 string characters out of 5418376
+ 35073 strings out of 467871
+ 685406 string characters out of 5418376
  1519596 words of memory out of 5000000
  62911 multiletter control sequences out of 15000+600000
- 736843 words of font info for 229 fonts, out of 8000000 for 9000
+ 737341 words of font info for 235 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,13n,131p,1366b,1631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss17.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (58 pages, 3529263 bytes).
+Output written on main.pdf (58 pages, 3630650 bytes).
 PDF statistics:
  949 PDF objects out of 1000 (max. 8388607)
  182 named destinations out of 1000 (max. 500000)
