@@ -42,7 +42,7 @@
 \contentsline {chapter}{\numberline {6}Performance and noise immunity}{47}{chapter.6}%
 \contentsline {section}{\numberline {6.1}Performance Degradation Curves}{47}{section.6.1}%
 \contentsline {subsection}{\numberline {6.1.1}Breakpoint analysis}{47}{subsection.6.1.1}%
-\contentsline {section}{\numberline {6.2}Computational Complexity}{47}{section.6.2}%
-\contentsline {chapter}{\numberline {7}Conclusions}{48}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Results summary}{48}{section.7.1}%
-\contentsline {chapter}{Bibliography}{49}{chapter*.23}%
+\contentsline {section}{\numberline {6.2}Computational Complexity}{50}{section.6.2}%
+\contentsline {chapter}{\numberline {7}Conclusions}{51}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Results summary}{51}{section.7.1}%
+\contentsline {chapter}{Bibliography}{52}{chapter*.25}%

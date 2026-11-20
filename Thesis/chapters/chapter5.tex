@@ -25,13 +25,13 @@ As shown in figure \ref{fig:data1}, the average adjacent pixel correlation coeff
 
 To examine how channel noise and restoration mechanisms affect pixel intensities across the image plane, absolute difference maps are displayed as heatmaps across the evaluated attack scenarios and pipelines \cite{attacks_book}. Following the spatial degradation and restoration perspective on noisy images, comparing a reference image against its recovered output reveals where disturbances persist or where local filtering and reconstruction modify pixel values.
 
-In the analysis script, each heatmap renders the pixelwise magnitude of the discrepancy between the original test image and the final reconstructed image over the $0$ to $255$ intensity range, contrasting Pipeline 1 with forward error correction, interleaving, and median filtering against Pipeline 2 with tiled authenticated encryption and spatial inpainting across speckle, Gaussian, and salt and pepper perturbations.
+In the analysis script, each heatmap renders the pixelwise magnitude of the discrepancy between the original test image and the final reconstructed image over the $0$ to $255$ intensity range, contrasting the first pipeline with forward error correction, interleaving, and median filtering against the second pipeline with tiled authenticated encryption and spatial inpainting across speckle, Gaussian, and salt and pepper perturbations.
 
 \subsection{Noise comparison between pipelines}
 
-Figure \ref{fig:data2} compares the spatial error residual heatmaps across Pipeline 1 and Pipeline 2 under speckle, Gaussian, and salt and pepper perturbations. Across all three rows, Pipeline 1 exhibits a mostly dark background with localized brighter spots and faint structural traces along image edges, indicating residual discrepancies left after forward error correction, de-interleaving, and median filtering.
+Figure \ref{fig:data2} compares the spatial error residual heatmaps across the first and second pipeline under speckle, Gaussian, and salt and pepper perturbations. Across all three rows, the first pipeline exhibits a mostly dark background with localized brighter spots and faint structural traces along image edges, indicating residual discrepancies left after forward error correction, de-interleaving, and median filtering.
 
-In contrast, Pipeline 2 displays a block-structured residual pattern shaped by tiled authenticated encryption and regional inpainting. Under speckle and Gaussian perturbations, dark blocks alternate with reddish tiles that reflect local scene structures where missing or altered tiles are reconstructed via spatial inpainting, whereas under the salt and pepper attack the Pipeline 2 residual map appears nearly uniformly dark.
+In contrast, the second pipeline displays a block-structured residual pattern shaped by tiled authenticated encryption and regional inpainting. Under speckle and Gaussian perturbations, dark blocks alternate with reddish tiles that reflect local scene structures where missing or altered tiles are reconstructed via spatial inpainting, whereas under the salt and pepper attack the second pipeline residual map appears nearly uniformly dark.
 
 \begin{figure}[htbp]
     \centering

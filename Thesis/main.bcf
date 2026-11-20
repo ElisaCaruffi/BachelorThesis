@@ -2428,6 +2428,15 @@
     <bcf:citekey order="53" intorder="1">sac</bcf:citekey>
     <bcf:citekey order="54" intorder="1">chaotic_advanced</bcf:citekey>
     <bcf:citekey order="55" intorder="1">attacks_book</bcf:citekey>
+    <bcf:citekey order="56" intorder="1">attacks_book</bcf:citekey>
+    <bcf:citekey order="56" intorder="2">fec_book</bcf:citekey>
+    <bcf:citekey order="56" intorder="3">shannon</bcf:citekey>
+    <bcf:citekey order="57" intorder="1">fec_book</bcf:citekey>
+    <bcf:citekey order="57" intorder="2">shannon</bcf:citekey>
+    <bcf:citekey order="58" intorder="1">attacks_book</bcf:citekey>
+    <bcf:citekey order="58" intorder="2">gaussian_and_speckle</bcf:citekey>
+    <bcf:citekey order="59" intorder="1">attacks_book</bcf:citekey>
+    <bcf:citekey order="59" intorder="2">fec_book</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">
