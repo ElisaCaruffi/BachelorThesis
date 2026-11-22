@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  22 NOV 2026 13:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  22 NOV 2026 18:51
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1355,33 +1355,33 @@ Package pdftex.def Info: ./img/../../risultati_complessivi/curve_test/breaking_c
 
  (chapters/chapter7.tex
 Chapter 7.
-<./img/../../risultati_complessivi/visual_summary/confronto_pipeline_per_attacco.png, id=603, 650.43pt x 361.35pt>
+<./img/../../risultati_complessivi/visual_summary/confronto_pipeline_per_attacco.png, id=603, 1084.05pt x 602.25pt>
 File: ./img/../../risultati_complessivi/visual_summary/confronto_pipeline_per_attacco.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/visual_summary/confronto_pipeline_per_attacco.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/visual_summary/confronto_pipeline_per_attacco.png  used on input line 11.
-(pdftex.def)             Requested size: 356.39758pt x 198.00427pt.
+(pdftex.def)             Requested size: 356.39758pt x 197.99875pt.
 [51
 
 
 
 
- <./img/../../risultati_complessivi/visual_summary/confronto_pipeline_per_attacco.png>]
-<./img/../../risultati_complessivi/visual_summary/istogramma_metriche_globali.png, id=612, 578.16pt x 361.35pt>
+ <./img/../../risultati_complessivi/visual_summary/confronto_pipeline_per_attacco.png (PNG copy)>]
+<./img/../../risultati_complessivi/visual_summary/istogramma_metriche_globali.png, id=611, 963.6pt x 602.25pt>
 File: ./img/../../risultati_complessivi/visual_summary/istogramma_metriche_globali.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/visual_summary/istogramma_metriche_globali.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/visual_summary/istogramma_metriche_globali.png  used on input line 20.
-(pdftex.def)             Requested size: 356.39758pt x 222.74446pt.
-<./img/../../risultati_complessivi/visual_summary/istogramma_dettaglio_triplo_p1_speckle.png, id=615, 722.7pt x 867.24pt>
+(pdftex.def)             Requested size: 356.39758pt x 222.74629pt.
+<./img/../../risultati_complessivi/visual_summary/istogramma_dettaglio_triplo_p1_speckle.png, id=614, 1204.5pt x 1445.4pt>
 File: ./img/../../risultati_complessivi/visual_summary/istogramma_dettaglio_triplo_p1_speckle.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/visual_summary/istogramma_dettaglio_triplo_p1_speckle.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/visual_summary/istogramma_dettaglio_triplo_p1_speckle.png  used on input line 29.
-(pdftex.def)             Requested size: 356.39758pt x 427.67732pt.
-<./img/../../risultati_complessivi/visual_summary/p1_speckle_summary_10x5.png, id=616, 1004.553pt x 1585.122pt>
+(pdftex.def)             Requested size: 356.39758pt x 427.6685pt.
+<./img/../../risultati_complessivi/visual_summary/p1_speckle_summary_10x5.png, id=615, 1004.553pt x 1585.122pt>
 File: ./img/../../risultati_complessivi/visual_summary/p1_speckle_summary_10x5.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/visual_summary/p1_speckle_summary_10x5.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/visual_summary/p1_speckle_summary_10x5.png  used on input line 36.
 (pdftex.def)             Requested size: 356.39758pt x 562.37155pt.
- [52 <./img/../../risultati_complessivi/visual_summary/istogramma_metriche_globali.png>] [53 <./img/../../risultati_complessivi/visual_summary/istogramma_dettaglio_triplo_p1_speckle.png>] [54 <./img/../../risultati_complessivi/visual_summary/p1_speckle_summary_10x5.png>] [55]) [56]
+ [52 <./img/../../risultati_complessivi/visual_summary/istogramma_metriche_globali.png (PNG copy)>] [53 <./img/../../risultati_complessivi/visual_summary/istogramma_dettaglio_triplo_p1_speckle.png (PNG copy)>] [54 <./img/../../risultati_complessivi/visual_summary/p1_speckle_summary_10x5.png>] [55]) [56]
 \openout2 = `chapters/acknowledgments.aux'.
 
 
@@ -1415,9 +1415,9 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  84i,13n,131p,1471b,1631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss17.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (64 pages, 6419950 bytes).
+Output written on main.pdf (64 pages, 6480301 bytes).
 PDF statistics:
- 990 PDF objects out of 1000 (max. 8388607)
+ 987 PDF objects out of 1000 (max. 8388607)
  192 named destinations out of 1000 (max. 500000)
  66640 words of extra memory for PDF output out of 74296 (max. 10000000)
 
