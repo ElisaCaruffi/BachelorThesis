@@ -1,0 +1,1304 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{intro_and_aes}{misc}{}{}
+      \name{author}{5}{}{%
+        {{hash=a4e3a45dc9e7d8801138131bf3223ef3}{%
+           family={Rashid},
+           familyi={R\bibinitperiod},
+           given={Farrukh\bibnamedelima Bin},
+           giveni={F\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=2270ca80ee132d170e836b6d3371c4fb}{%
+           family={Rankothge},
+           familyi={R\bibinitperiod},
+           given={Windhya},
+           giveni={W\bibinitperiod}}}%
+        {{hash=c1132381ce39fc29fb90f4e69ee993e4}{%
+           family={Sadeghi},
+           familyi={S\bibinitperiod},
+           given={Somayeh},
+           giveni={S\bibinitperiod}}}%
+        {{hash=54c30062a9a6568cf16a044c5dfb185c}{%
+           family={Mohammadian},
+           familyi={M\bibinitperiod},
+           given={Hesamodin},
+           giveni={H\bibinitperiod}}}%
+        {{hash=53b45fdb7a7170a99803956eff9656e4}{%
+           family={Ghorbani},
+           familyi={G\bibinitperiod},
+           given={Ali},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{f86afe845857536ea4883bbd03763188}
+      \strng{fullhash}{2faf90f548d35c01c126d76bd17e9382}
+      \strng{fullhashraw}{2faf90f548d35c01c126d76bd17e9382}
+      \strng{bibnamehash}{f86afe845857536ea4883bbd03763188}
+      \strng{authorbibnamehash}{f86afe845857536ea4883bbd03763188}
+      \strng{authornamehash}{f86afe845857536ea4883bbd03763188}
+      \strng{authorfullhash}{2faf90f548d35c01c126d76bd17e9382}
+      \strng{authorfullhashraw}{2faf90f548d35c01c126d76bd17e9382}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.CR}
+      \field{eprinttype}{arXiv}
+      \field{title}{Privacy-Preserving for Images in Satellite Communications: A Comprehensive Review of Chaos-Based Encryption}
+      \field{year}{2024}
+      \verb{eprint}
+      \verb 2410.21177
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/2410.21177
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/2410.21177
+      \endverb
+    \endentry
+    \entry{course_book}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=0599c551bf066f66e0e9c44815384cb4}{%
+           family={Stallings},
+           familyi={S\bibinitperiod},
+           given={William},
+           giveni={W\bibinitperiod}}}%
+        {{hash=799a1a1bd63edd9a4cbd81f42cedda25}{%
+           family={Brown},
+           familyi={B\bibinitperiod},
+           given={Lawrie},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Pearson Education}%
+      }
+      \strng{namehash}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{fullhash}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{fullhashraw}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{bibnamehash}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{authorbibnamehash}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{authornamehash}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{authorfullhash}{d75106fc6a036d6e44ae165bb1771fa6}
+      \strng{authorfullhashraw}{d75106fc6a036d6e44ae165bb1771fa6}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{5th}
+      \field{isbn}{9780138091675}
+      \field{title}{Computer Security: Principles and Practice}
+      \field{year}{2023}
+    \endentry
+    \entry{chaotic_aes}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=044aa2387565d6d8aec479ba113e242d}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={Amit\bibnamedelima Krishan},
+           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=fc09c3b0823f92f9cd133fb6df0e5b69}{%
+           family={Quan},
+           familyi={Q\bibinitperiod},
+           given={Craig},
+           giveni={C\bibinitperiod}}}%
+        {{hash=7111cc3c1b7fb78907e4a93cc58aac9e}{%
+           family={Houniola},
+           familyi={H\bibinitperiod},
+           given={Maximillan},
+           giveni={M\bibinitperiod}}}%
+        {{hash=67ffcfb856f5e615226641d8a21d1843}{%
+           family={Singh},
+           familyi={S\bibinitperiod},
+           given={Satyanand\bibnamedelima S.},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=796d9f081943d2b83b2de5f3dbc3040c}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={Rahul\bibnamedelima R.},
+           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=85d2f2b20b900e90d5a2d81c2100c503}{%
+           family={Assaf},
+           familyi={A\bibinitperiod},
+           given={Mansour\bibnamedelima H.},
+           giveni={M\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=7e3576ffe8b83100181050ed0a37722e}{%
+           family={Kumar},
+           familyi={K\bibinitperiod},
+           given={Sushil},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{3b1391f2129e2ebe835f78093a41f61a}
+      \strng{fullhash}{9f4c9a2f6cfaa2ee249a96e0293d3a4b}
+      \strng{fullhashraw}{9f4c9a2f6cfaa2ee249a96e0293d3a4b}
+      \strng{bibnamehash}{3b1391f2129e2ebe835f78093a41f61a}
+      \strng{authorbibnamehash}{3b1391f2129e2ebe835f78093a41f61a}
+      \strng{authornamehash}{3b1391f2129e2ebe835f78093a41f61a}
+      \strng{authorfullhash}{9f4c9a2f6cfaa2ee249a96e0293d3a4b}
+      \strng{authorfullhashraw}{9f4c9a2f6cfaa2ee249a96e0293d3a4b}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Satellite Communications and Networking}
+      \field{number}{2}
+      \field{title}{Advanced Encryption Techniques in Satellite Communications With Chaotic Injection and Quantum Collapse for Enhanced Security}
+      \field{volume}{44}
+      \field{year}{2025}
+      \field{pages}{158\bibrangedash 170}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1002/sat.70009
+      \endverb
+      \verb{urlraw}
+      \verb https://onlinelibrary.wiley.com/doi/10.1002/sat.70009
+      \endverb
+      \verb{url}
+      \verb https://onlinelibrary.wiley.com/doi/10.1002/sat.70009
+      \endverb
+    \endentry
+    \entry{github_aes}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=409b549c3c59fb8934ddcfe4693302a8}{%
+           family={boppreh},
+           familyi={b\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {GitHub}%
+      }
+      \strng{namehash}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{fullhash}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{fullhashraw}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{bibnamehash}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{authorbibnamehash}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{authornamehash}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{authorfullhash}{409b549c3c59fb8934ddcfe4693302a8}
+      \strng{authorfullhashraw}{409b549c3c59fb8934ddcfe4693302a8}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://github.com/boppreh/aes}}
+      \field{title}{aes: A pure Python implementation of AES, with optional CBC, PCBC, CFB, OFB and CTR cipher modes}
+      \field{year}{2014}
+    \endentry
+    \entry{chebyshev}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=5b5dff0221d3863cc7592cd66f93f581}{%
+           family={Geisel},
+           familyi={G\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=525cc630030f4a119c5f6b1e28f7627d}{%
+           family={Fairen},
+           familyi={F\bibinitperiod},
+           given={V.},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{9363a351d414a9565daa4185365211f2}
+      \strng{fullhash}{9363a351d414a9565daa4185365211f2}
+      \strng{fullhashraw}{9363a351d414a9565daa4185365211f2}
+      \strng{bibnamehash}{9363a351d414a9565daa4185365211f2}
+      \strng{authorbibnamehash}{9363a351d414a9565daa4185365211f2}
+      \strng{authornamehash}{9363a351d414a9565daa4185365211f2}
+      \strng{authorfullhash}{9363a351d414a9565daa4185365211f2}
+      \strng{authorfullhashraw}{9363a351d414a9565daa4185365211f2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Statistical properties of fully developed chaotic maps in the form of Chebyshev polynomials are calculated exactly. We derive analytic expressions for characteristic functions, moments, and moment functions and mention a number of other properties. We also determine higher-order moment functions, which are important for a characterization of the non-gaussian processes exhibited by many maps.}
+      \field{issn}{0375-9601}
+      \field{journaltitle}{Physics Letters A}
+      \field{number}{6}
+      \field{title}{Statistical properties of chaos in Chebyshev maps}
+      \field{volume}{105}
+      \field{year}{1984}
+      \field{pages}{263\bibrangedash 266}
+      \range{pages}{4}
+      \verb{doi}
+      \verb https://doi.org/10.1016/0375-9601(84)90993-9
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/0375960184909939
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/0375960184909939
+      \endverb
+    \endentry
+    \entry{logistic}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=46f392962803b157f2a2666260d8c593}{%
+           family={May},
+           familyi={M\bibinitperiod},
+           given={Robert\bibnamedelima M.},
+           giveni={R\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{46f392962803b157f2a2666260d8c593}
+      \strng{fullhash}{46f392962803b157f2a2666260d8c593}
+      \strng{fullhashraw}{46f392962803b157f2a2666260d8c593}
+      \strng{bibnamehash}{46f392962803b157f2a2666260d8c593}
+      \strng{authorbibnamehash}{46f392962803b157f2a2666260d8c593}
+      \strng{authornamehash}{46f392962803b157f2a2666260d8c593}
+      \strng{authorfullhash}{46f392962803b157f2a2666260d8c593}
+      \strng{authorfullhashraw}{46f392962803b157f2a2666260d8c593}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Nature}
+      \field{number}{5560}
+      \field{title}{Simple mathematical models with very complicated dynamics}
+      \field{volume}{261}
+      \field{year}{1976}
+      \field{pages}{459\bibrangedash 467}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1038/261459a0
+      \endverb
+    \endentry
+    \entry{sine}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=3bc4686bf9753b6082676f1f3fb8c527}{%
+           family={Lalescu},
+           familyi={L\bibinitperiod},
+           given={Cristian\bibnamedelima Constantin},
+           giveni={C\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \strng{namehash}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{fullhash}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{fullhashraw}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{bibnamehash}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{authorbibnamehash}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{authornamehash}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{authorfullhash}{3bc4686bf9753b6082676f1f3fb8c527}
+      \strng{authorfullhashraw}{3bc4686bf9753b6082676f1f3fb8c527}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{math.DS}
+      \field{journaltitle}{arXiv preprint arXiv:1011.6552}
+      \field{title}{Patterns in the sine map bifurcation diagram}
+      \field{year}{2010}
+    \endentry
+    \entry{tent}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{hash=3bb138d3ca80efa07baabefc1591e8ea}{%
+           family={Harten},
+           familyi={H\bibinitperiod},
+           given={Marijke},
+           giveni={M\bibinitperiod},
+           prefix={van},
+           prefixi={v\bibinitperiod}}}%
+      }
+      \list{institution}{2}{%
+        {Faculty of Science}%
+        {Engineering, University of Groningen}%
+      }
+      \strng{namehash}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{fullhash}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{fullhashraw}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{bibnamehash}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{authorbibnamehash}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{authornamehash}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{authorfullhash}{3bb138d3ca80efa07baabefc1591e8ea}
+      \strng{authorfullhashraw}{3bb138d3ca80efa07baabefc1591e8ea}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{The Dynamics of the One-Dimensional Tent Map Family and Quadratic Family}
+      \field{type}{Bachelor's thesis}
+      \field{year}{2018}
+      \verb{urlraw}
+      \verb https://fse.studenttheses.ub.rug.nl/17847/
+      \endverb
+      \verb{url}
+      \verb https://fse.studenttheses.ub.rug.nl/17847/
+      \endverb
+    \endentry
+    \entry{arnold}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=3c90ff8d364a5a582f42a929cef48db3}{%
+           family={Turan},
+           familyi={T\bibinitperiod},
+           given={Mehmet},
+           giveni={M\bibinitperiod}}}%
+        {{hash=da54e864bb63c9539b8666a2e45611be}{%
+           family={Gökçay},
+           familyi={G\bibinitperiod},
+           given={Erhan},
+           giveni={E\bibinitperiod}}}%
+        {{hash=46b190eafd5fd1c4da824a7f984ed92e}{%
+           family={Tora},
+           familyi={T\bibinitperiod},
+           given={Hakan},
+           giveni={H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{fullhash}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{fullhashraw}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{bibnamehash}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{authorbibnamehash}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{authornamehash}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{authorfullhash}{334936d47b694a96b4b37f9b5b9ff312}
+      \strng{authorfullhashraw}{334936d47b694a96b4b37f9b5b9ff312}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Multimedia Tools and Applications}
+      \field{title}{An unrestricted Arnold's cat map transformation}
+      \field{volume}{83}
+      \field{year}{2024}
+      \field{pages}{70921\bibrangedash 70935}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1007/s11042-024-18411-9
+      \endverb
+    \endentry
+    \entry{henon_and_standard}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=c6b186cdd6fc661bfb29ebbf3ba8d64b}{%
+           family={Ott},
+           familyi={O\bibinitperiod},
+           given={Edward},
+           giveni={E\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cambridge, UK}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{fullhash}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{fullhashraw}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{bibnamehash}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{authorbibnamehash}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{authornamehash}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{authorfullhash}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \strng{authorfullhashraw}{c6b186cdd6fc661bfb29ebbf3ba8d64b}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{isbn}{978-0521811967}
+      \field{title}{Chaos in Dynamical Systems}
+      \field{year}{2002}
+    \endentry
+    \entry{chen}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=c2465aadc98c418b040e810d4f8c1b79}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Guanrong},
+           giveni={G\bibinitperiod}}}%
+        {{hash=c6c339eff0dc26e0b2624ae7b7bf9ecb}{%
+           family={Ueta},
+           familyi={U\bibinitperiod},
+           given={Tetsushi},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{fullhash}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{fullhashraw}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{bibnamehash}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{authorbibnamehash}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{authornamehash}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{authorfullhash}{0d54d13ffd2639799396b032c92b1a87}
+      \strng{authorfullhashraw}{0d54d13ffd2639799396b032c92b1a87}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{International Journal of Bifurcation and Chaos - IJBC}
+      \field{month}{07}
+      \field{title}{Yet Another Chaotic Attractor}
+      \field{volume}{9}
+      \field{year}{1999}
+      \field{pages}{1465\bibrangedash 1466}
+      \range{pages}{2}
+      \verb{doi}
+      \verb 10.1142/S0218127499001024
+      \endverb
+    \endentry
+    \entry{lorenz}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=b3eeab11b971bbf5ed269c4f19465b91}{%
+           family={Lorenz},
+           familyi={L\bibinitperiod},
+           given={Edward\bibnamedelima N.},
+           giveni={E\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {American Meteorological Society}%
+      }
+      \strng{namehash}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{fullhash}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{fullhashraw}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{bibnamehash}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{authorbibnamehash}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{authornamehash}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{authorfullhash}{b3eeab11b971bbf5ed269c4f19465b91}
+      \strng{authorfullhashraw}{b3eeab11b971bbf5ed269c4f19465b91}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of the Atmospheric Sciences}
+      \field{number}{2}
+      \field{title}{Deterministic Nonperiodic Flow}
+      \field{volume}{20}
+      \field{year}{1963}
+      \field{pages}{130\bibrangedash 141}
+      \range{pages}{12}
+    \endentry
+    \entry{rossler}{misc}{}{}
+      \name{author}{2}{}{%
+        {{hash=acc7bd80f82fa2058ddebe1d476c7e3a}{%
+           family={Kuznetsov},
+           familyi={K\bibinitperiod},
+           given={N.\bibnamedelimi V.},
+           giveni={N\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=db71822d94a7910695dca809c5a5578b}{%
+           family={Mokaev},
+           familyi={M\bibinitperiod},
+           given={T.\bibnamedelimi N.},
+           giveni={T\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+      }
+      \strng{namehash}{13515060287f672b9be9ac6bdd58f567}
+      \strng{fullhash}{13515060287f672b9be9ac6bdd58f567}
+      \strng{fullhashraw}{13515060287f672b9be9ac6bdd58f567}
+      \strng{bibnamehash}{13515060287f672b9be9ac6bdd58f567}
+      \strng{authorbibnamehash}{13515060287f672b9be9ac6bdd58f567}
+      \strng{authornamehash}{13515060287f672b9be9ac6bdd58f567}
+      \strng{authorfullhash}{13515060287f672b9be9ac6bdd58f567}
+      \strng{authorfullhashraw}{13515060287f672b9be9ac6bdd58f567}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{nlin.CD}
+      \field{eprinttype}{arXiv}
+      \field{title}{A note on finite-time Lyapunov dimension of the Rossler attractor}
+      \field{year}{2018}
+      \verb{eprint}
+      \verb 1807.00235
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1807.00235
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1807.00235
+      \endverb
+    \endentry
+    \entry{attacks_book}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=07713b8c79fe78ffaf9ab728a5f3ce88}{%
+           family={Gonzalez},
+           familyi={G\bibinitperiod},
+           given={Rafael\bibnamedelima C.},
+           giveni={R\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=f7e4f4ce32d8e1ac04f7ee5eefcabe8f}{%
+           family={Woods},
+           familyi={W\bibinitperiod},
+           given={Richard\bibnamedelima E.},
+           giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York, NY}%
+      }
+      \list{publisher}{1}{%
+        {Pearson}%
+      }
+      \strng{namehash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{fullhash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{fullhashraw}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{bibnamehash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{authorbibnamehash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{authornamehash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{authorfullhash}{629c2754a63b62c1f205866b8ab085f9}
+      \strng{authorfullhashraw}{629c2754a63b62c1f205866b8ab085f9}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{4th}
+      \field{isbn}{978-0-13-335672-4}
+      \field{title}{Digital Image Processing}
+      \field{year}{2018}
+    \endentry
+    \entry{gaussian_and_speckle}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=100fb4413f58d6fa8416279e9058ccf3}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Jong-Sen},
+           giveni={J\bibinithyphendelim S\bibinitperiod}}}%
+      }
+      \strng{namehash}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{fullhash}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{fullhashraw}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{bibnamehash}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{authorbibnamehash}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{authornamehash}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{authorfullhash}{100fb4413f58d6fa8416279e9058ccf3}
+      \strng{authorfullhashraw}{100fb4413f58d6fa8416279e9058ccf3}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{IEEE Transactions on Pattern Analysis and Machine Intelligence}
+      \field{title}{Digital Image Enhancement and Noise Filtering by Use of Local Statistics}
+      \field{volume}{PAMI-2}
+      \field{year}{1980}
+      \field{pages}{165\bibrangedash 168}
+      \range{pages}{4}
+      \verb{urlraw}
+      \verb https://api.semanticscholar.org/CorpusID:9060120
+      \endverb
+      \verb{url}
+      \verb https://api.semanticscholar.org/CorpusID:9060120
+      \endverb
+    \endentry
+    \entry{sar_and_optic}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=3a8b82af134fb6bdaae57d392d6ae5cb}{%
+           family={{Off-Nadir}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{fullhash}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{fullhashraw}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{bibnamehash}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{authorbibnamehash}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{authornamehash}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{authorfullhash}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \strng{authorfullhashraw}{3a8b82af134fb6bdaae57d392d6ae5cb}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{SAR vs Optical: When to Use Which}
+      \field{urlday}{7}
+      \field{urlmonth}{6}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://offnadir-delta.com/blog/sar-vs-optical-when-to-use-which
+      \endverb
+      \verb{url}
+      \verb https://offnadir-delta.com/blog/sar-vs-optical-when-to-use-which
+      \endverb
+    \endentry
+    \entry{sentinel2}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=1f71b100224fb1b54ae14e751c4b40fa}{%
+           family={{European Space Agency}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Copernicus Data Space Ecosystem}%
+      }
+      \strng{namehash}{1f71b100224fb1b54ae14e751c4b40fa}
+      \strng{fullhash}{1f71b100224fb1b54ae14e751c4b40fa}
+      \strng{fullhashraw}{1f71b100224fb1b54ae14e751c4b40fa}
+      \strng{bibnamehash}{1f71b100224fb1b54ae14e751c4b40fa}
+      \strng{authorbibnamehash}{1f71b100224fb1b54ae14e751c4b40fa}
+      \strng{authornamehash}{1f71b100224fb1b54ae14e751c4b40fa}
+      \strng{authorfullhash}{1f71b100224fb1b54ae14e751c4b40fa}
+      \strng{authorfullhashraw}{1f71b100224fb1b54ae14e751c4b40fa}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://browser.dataspace.copernicus.eu/}}
+      \field{title}{Sentinel-2 {MSI} Level-1C Data}
+      \field{year}{2023}
+    \endentry
+    \entry{ssdd}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=46b39ee04c40fe1ef31d1ffbf9d370e1}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Tianwen},
+           giveni={T\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {GitHub}%
+      }
+      \strng{namehash}{46b39ee04c40fe1ef31d1ffbf9d370e1}
+      \strng{fullhash}{46b39ee04c40fe1ef31d1ffbf9d370e1}
+      \strng{fullhashraw}{46b39ee04c40fe1ef31d1ffbf9d370e1}
+      \strng{bibnamehash}{46b39ee04c40fe1ef31d1ffbf9d370e1}
+      \strng{authorbibnamehash}{46b39ee04c40fe1ef31d1ffbf9d370e1}
+      \strng{authornamehash}{46b39ee04c40fe1ef31d1ffbf9d370e1}
+      \strng{authorfullhash}{46b39ee04c40fe1ef31d1ffbf9d370e1}
+      \strng{authorfullhashraw}{46b39ee04c40fe1ef31d1ffbf9d370e1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://github.com/TianwenZhang0825/Official-SSDD}}
+      \field{title}{{Official-SSDD}: {SAR} Ship Detection Dataset}
+      \field{year}{2021}
+    \endentry
+    \entry{watermark_book}{book}{}{}
+      \name{author}{5}{}{%
+        {{hash=d2eb6afd8a260671f717305b2c9e688a}{%
+           family={Cox},
+           familyi={C\bibinitperiod},
+           given={Ingemar},
+           giveni={I\bibinitperiod}}}%
+        {{hash=03bc9e608b9401b81f565fece7e8ee8c}{%
+           family={Miller},
+           familyi={M\bibinitperiod},
+           given={Matthew},
+           giveni={M\bibinitperiod}}}%
+        {{hash=63b4c190045a9468a9a740b72a8128c1}{%
+           family={Bloom},
+           familyi={B\bibinitperiod},
+           given={Jeffrey},
+           giveni={J\bibinitperiod}}}%
+        {{hash=0b7ff038c1a27c940c01a4fd0cc68365}{%
+           family={Fridrich},
+           familyi={F\bibinitperiod},
+           given={Jessica},
+           giveni={J\bibinitperiod}}}%
+        {{hash=2e49fb654856efd6b3a84601e3174474}{%
+           family={Kalker},
+           familyi={K\bibinitperiod},
+           given={Ton},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{6d70e23f228d9c5e21260a40d7a10526}
+      \strng{fullhash}{578efc351bfaf142787a32fd98783e54}
+      \strng{fullhashraw}{578efc351bfaf142787a32fd98783e54}
+      \strng{bibnamehash}{6d70e23f228d9c5e21260a40d7a10526}
+      \strng{authorbibnamehash}{6d70e23f228d9c5e21260a40d7a10526}
+      \strng{authornamehash}{6d70e23f228d9c5e21260a40d7a10526}
+      \strng{authorfullhash}{578efc351bfaf142787a32fd98783e54}
+      \strng{authorfullhashraw}{578efc351bfaf142787a32fd98783e54}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Digital Watermarking and Steganography}
+      \field{month}{01}
+      \field{title}{Digital Watermarking and Steganography}
+      \field{year}{2007}
+      \verb{doi}
+      \verb 10.1016/B978-0-12-372585-1.X5001-3
+      \endverb
+    \endentry
+    \entry{watermark}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=0b7ff038c1a27c940c01a4fd0cc68365}{%
+           family={Fridrich},
+           familyi={F\bibinitperiod},
+           given={Jessica},
+           giveni={J\bibinitperiod}}}%
+        {{hash=fc51bff58ab51b5b547dede064993421}{%
+           family={Goljan},
+           familyi={G\bibinitperiod},
+           given={Miroslav},
+           giveni={M\bibinitperiod}}}%
+        {{hash=3943dbdcbcb6d6cc1861ad4c6102bea5}{%
+           family={Du},
+           familyi={D\bibinitperiod},
+           given={Rui},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{fullhash}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{fullhashraw}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{bibnamehash}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{authorbibnamehash}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{authornamehash}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{authorfullhash}{b67f8006dc29e2bb574e3667a1465aa6}
+      \strng{authorfullhashraw}{b67f8006dc29e2bb574e3667a1465aa6}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the 2001 Workshop on Multimedia and Security: New Challenges}
+      \field{month}{10}
+      \field{title}{Reliable Detection of LSB Steganography in Color and Grayscale Images}
+      \field{year}{2002}
+      \verb{doi}
+      \verb 10.1145/1232454.1232466
+      \endverb
+    \endentry
+    \entry{chaotic_advanced}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=c2465aadc98c418b040e810d4f8c1b79}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Guanrong},
+           giveni={G\bibinitperiod}}}%
+        {{hash=b0e5dec5d808a3701ed9ba8ee5a900e9}{%
+           family={Mao},
+           familyi={M\bibinitperiod},
+           given={Yaobin},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=547594eccd906c9d5f181a1431bd902d}{%
+           family={Chui},
+           familyi={C\bibinitperiod},
+           given={Charles\bibnamedelima K.},
+           giveni={C\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \strng{namehash}{856060c90cb8cf0321221a51891747bf}
+      \strng{fullhash}{856060c90cb8cf0321221a51891747bf}
+      \strng{fullhashraw}{856060c90cb8cf0321221a51891747bf}
+      \strng{bibnamehash}{856060c90cb8cf0321221a51891747bf}
+      \strng{authorbibnamehash}{856060c90cb8cf0321221a51891747bf}
+      \strng{authornamehash}{856060c90cb8cf0321221a51891747bf}
+      \strng{authorfullhash}{856060c90cb8cf0321221a51891747bf}
+      \strng{authorfullhashraw}{856060c90cb8cf0321221a51891747bf}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0960-0779}
+      \field{journaltitle}{Chaos, Solitons \& Fractals}
+      \field{number}{3}
+      \field{title}{A symmetric image encryption scheme based on 3D chaotic cat maps}
+      \field{volume}{21}
+      \field{year}{2004}
+      \field{pages}{749\bibrangedash 761}
+      \range{pages}{13}
+      \verb{doi}
+      \verb https://doi.org/10.1016/j.chaos.2003.12.022
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0960077903006672
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0960077903006672
+      \endverb
+    \endentry
+    \entry{advanced}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=5a6530f8ca72a1564fb1ea27b3000df1}{%
+           family={Alsafasfeh},
+           familyi={A\bibinitperiod},
+           given={Qais\bibnamedelima H.},
+           giveni={Q\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=00f2af71bd2e0006ce0220db2f5cf2cc}{%
+           family={Arfoa},
+           familyi={A\bibinitperiod},
+           given={Aouda\bibnamedelima A.},
+           giveni={A\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{67598b855fd153b29a3a23a9b9914060}
+      \strng{fullhash}{67598b855fd153b29a3a23a9b9914060}
+      \strng{fullhashraw}{67598b855fd153b29a3a23a9b9914060}
+      \strng{bibnamehash}{67598b855fd153b29a3a23a9b9914060}
+      \strng{authorbibnamehash}{67598b855fd153b29a3a23a9b9914060}
+      \strng{authornamehash}{67598b855fd153b29a3a23a9b9914060}
+      \strng{authorfullhash}{67598b855fd153b29a3a23a9b9914060}
+      \strng{authorfullhashraw}{67598b855fd153b29a3a23a9b9914060}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Signal and Information Processing}
+      \field{number}{3}
+      \field{title}{Image Encryption Based on the General Approach for Multiple Chaotic Systems}
+      \field{volume}{2}
+      \field{year}{2011}
+      \field{pages}{238\bibrangedash 244}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.4236/jsip.2011.23033
+      \endverb
+    \endentry
+    \entry{permutation}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=8480eab40863c6a359f603daf275da2f}{%
+           family={Volos},
+           familyi={V\bibinitperiod},
+           given={Ch.K.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=e6a2d7df7a541cd832b7fd146908af86}{%
+           family={Kyprianidis},
+           familyi={K\bibinitperiod},
+           given={I.M.},
+           giveni={I\bibinitperiod}}}%
+        {{hash=a01a19dd1f51bd0a93e652f432dbfde5}{%
+           family={Stouboulos},
+           familyi={S\bibinitperiod},
+           given={I.N.},
+           giveni={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{fullhash}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{fullhashraw}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{bibnamehash}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{authorbibnamehash}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{authornamehash}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{authorfullhash}{b2204d2b86e66f21677b2e5d03471816}
+      \strng{authorfullhashraw}{b2204d2b86e66f21677b2e5d03471816}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0165-1684}
+      \field{journaltitle}{Signal Processing}
+      \field{number}{5}
+      \field{title}{Image encryption process based on chaotic synchronization phenomena}
+      \field{volume}{93}
+      \field{year}{2013}
+      \field{pages}{1328\bibrangedash 1340}
+      \range{pages}{13}
+      \verb{doi}
+      \verb https://doi.org/10.1016/j.sigpro.2012.11.008
+      \endverb
+      \verb{urlraw}
+      \verb https://www.sciencedirect.com/science/article/pii/S0165168412004033
+      \endverb
+      \verb{url}
+      \verb https://www.sciencedirect.com/science/article/pii/S0165168412004033
+      \endverb
+      \keyw{True random bits generator,Chaos,Complete synchronization,Inverse π-lag synchronization,Nonlinear circuit,Encryption}
+    \endentry
+    \entry{fec_hamming}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=968cf20f5f546315b3e73b135d9fdc38}{%
+           family={Hamming},
+           familyi={H\bibinitperiod},
+           given={R.\bibnamedelimi W.},
+           giveni={R\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{fullhash}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{fullhashraw}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{bibnamehash}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{authorbibnamehash}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{authornamehash}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{authorfullhash}{968cf20f5f546315b3e73b135d9fdc38}
+      \strng{authorfullhashraw}{968cf20f5f546315b3e73b135d9fdc38}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Bell System Technical Journal}
+      \field{number}{2}
+      \field{title}{Error Detecting and Error Correcting Codes}
+      \field{volume}{29}
+      \field{year}{1950}
+      \field{pages}{147\bibrangedash 160}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1002/j.1538-7305.1950.tb00463.x
+      \endverb
+    \endentry
+    \entry{fec_book}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=8cfea5d29f39480671d614a516710914}{%
+           family={Lin},
+           familyi={L\bibinitperiod},
+           given={Shu},
+           giveni={S\bibinitperiod}}}%
+        {{hash=fb0b101d3c0ada1bce95893457a15edf}{%
+           family={Jr.},
+           familyi={J\bibinitperiod},
+           given={Daniel\bibnamedelimb J.\bibnamedelimi Costello},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Prentice Hall}%
+      }
+      \strng{namehash}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{fullhash}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{fullhashraw}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{bibnamehash}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{authorbibnamehash}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{authornamehash}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{authorfullhash}{0f21bf3099dd6ec5088348a34856fd78}
+      \strng{authorfullhashraw}{0f21bf3099dd6ec5088348a34856fd78}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-0-13-283796-5}
+      \field{series}{Prentice Hall computer applications in electrical engineering series}
+      \field{title}{Error control coding - fundamentals and applications.}
+      \field{year}{1983}
+      \field{pages}{I\bibrangedash XVI\bibrangessep 1\bibrangedash 603}
+      \range{pages}{619}
+      \keyw{dblp}
+    \endentry
+    \entry{ccsds_fec}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=47cbb6bb050264fe0e94e0645d6599ee}{%
+           family={{Consultative Committee for Space Data Systems (CCSDS)}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {CCSDS}%
+      }
+      \list{location}{1}{%
+        {Washington, D.C.}%
+      }
+      \strng{namehash}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{fullhash}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{fullhashraw}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{bibnamehash}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{authorbibnamehash}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{authornamehash}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{authorfullhash}{47cbb6bb050264fe0e94e0645d6599ee}
+      \strng{authorfullhashraw}{47cbb6bb050264fe0e94e0645d6599ee}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{CCSDS 131.0-B-6}
+      \field{title}{TM Synchronization and Channel Coding}
+      \field{type}{Recommendation for Space Data System Standards}
+      \field{year}{2023}
+    \endentry
+    \entry{dvbs2_fec}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=054f1b41a957508acac79bfa31362c3f}{%
+           family={{European Telecommunications Standards Institute (ETSI)}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {ETSI}%
+      }
+      \strng{namehash}{054f1b41a957508acac79bfa31362c3f}
+      \strng{fullhash}{054f1b41a957508acac79bfa31362c3f}
+      \strng{fullhashraw}{054f1b41a957508acac79bfa31362c3f}
+      \strng{bibnamehash}{054f1b41a957508acac79bfa31362c3f}
+      \strng{authorbibnamehash}{054f1b41a957508acac79bfa31362c3f}
+      \strng{authornamehash}{054f1b41a957508acac79bfa31362c3f}
+      \strng{authorfullhash}{054f1b41a957508acac79bfa31362c3f}
+      \strng{authorfullhashraw}{054f1b41a957508acac79bfa31362c3f}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{ETSI EN 302 307 V1.2.1}
+      \field{title}{Digital Video Broadcasting (DVB); Second generation framing structure, channel coding and modulation systems for Broadcasting, Interactive Services, News Gathering and other broadband satellite applications (DVB-S2)}
+      \field{type}{techreport}
+      \field{year}{2009}
+    \endentry
+    \entry{filter}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=521b7ba2f1d9e3165abcfe28ba282fc3}{%
+           family={Tomasi},
+           familyi={T\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=b1a76ca430b94671ef148dabfd0db82d}{%
+           family={Manduchi},
+           familyi={M\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{fullhash}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{fullhashraw}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{bibnamehash}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{authorbibnamehash}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{authornamehash}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{authorfullhash}{00a13255777af9aecdf3a7fdad0b3f87}
+      \strng{authorfullhashraw}{00a13255777af9aecdf3a7fdad0b3f87}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Sixth International Conference on Computer Vision (IEEE Cat. No.98CH36271)}
+      \field{title}{Bilateral filtering for gray and color images}
+      \field{year}{1998}
+      \field{pages}{839\bibrangedash 846}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/ICCV.1998.710815
+      \endverb
+      \keyw{Filtering;Color;Low pass filters;Photometry;Imaging phantoms;Pixel;Shape measurement;Smoothing methods;Computer science;Humans}
+    \endentry
+    \entry{aead_enc}{inbook}{}{}
+      \name{author}{2}{}{%
+        {{hash=06e2bb2f83d8b669b46db64431509301}{%
+           family={Bellare},
+           familyi={B\bibinitperiod},
+           given={Mihir},
+           giveni={M\bibinitperiod}}}%
+        {{hash=4c08f6be4f60f471a298b7cf5dc76212}{%
+           family={Namprempre},
+           familyi={N\bibinitperiod},
+           given={Chanathip},
+           giveni={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{fullhash}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{fullhashraw}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{bibnamehash}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{authorbibnamehash}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{authornamehash}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{authorfullhash}{37f7cada81cbe52ba43726b61f5ba678}
+      \strng{authorfullhashraw}{37f7cada81cbe52ba43726b61f5ba678}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-3-540-41404-9}
+      \field{journaltitle}{Journal of Cryptology}
+      \field{month}{10}
+      \field{title}{Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm}
+      \field{volume}{21}
+      \field{year}{2000}
+      \field{pages}{531\bibrangedash 545}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1007/3-540-44448-3_41
+      \endverb
+    \endentry
+    \entry{aead}{inproceedings}{}{}
+      \name{author}{1}{}{%
+        {{hash=2198941c13b8201b0e0d2127034bb263}{%
+           family={Rogaway},
+           familyi={R\bibinitperiod},
+           given={Phillip},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{2198941c13b8201b0e0d2127034bb263}
+      \strng{fullhash}{2198941c13b8201b0e0d2127034bb263}
+      \strng{fullhashraw}{2198941c13b8201b0e0d2127034bb263}
+      \strng{bibnamehash}{2198941c13b8201b0e0d2127034bb263}
+      \strng{authorbibnamehash}{2198941c13b8201b0e0d2127034bb263}
+      \strng{authornamehash}{2198941c13b8201b0e0d2127034bb263}
+      \strng{authorfullhash}{2198941c13b8201b0e0d2127034bb263}
+      \strng{authorfullhashraw}{2198941c13b8201b0e0d2127034bb263}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{11}
+      \field{title}{Authenticated-encryption with associated-data}
+      \field{year}{2002}
+      \field{pages}{98\bibrangedash 107}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1145/586110.586125
+      \endverb
+    \endentry
+    \entry{aead_nist}{report}{}{}
+      \list{institution}{2}{%
+        {National Institute of Standards}%
+        {Technology}%
+      }
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labeltitlesource}{title}
+      \field{month}{11}
+      \field{number}{NIST Special Publication 800-38D}
+      \field{title}{Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode ({GCM}) and {GMAC}}
+      \field{type}{techreport}
+      \field{year}{2007}
+      \verb{doi}
+      \verb 10.6028/NIST.SP.800-38D
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.6028/NIST.SP.800-38D
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.6028/NIST.SP.800-38D
+      \endverb
+    \endentry
+    \entry{inpainting}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=19b771970eaece21d127dcaa74530563}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Yao},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=449c7235d064866692e7b28f6e62990a}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Qin-Fan},
+           giveni={Q\bibinithyphendelim F\bibinitperiod}}}%
+      }
+      \strng{namehash}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{fullhash}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{fullhashraw}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{bibnamehash}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{authorbibnamehash}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{authornamehash}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{authorfullhash}{7c66629466559f9912fadabdfd74a8f3}
+      \strng{authorfullhashraw}{7c66629466559f9912fadabdfd74a8f3}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the IEEE}
+      \field{month}{5}
+      \field{number}{5}
+      \field{title}{Error control and concealment for video communication: A review}
+      \field{volume}{86}
+      \field{year}{1998}
+      \field{pages}{974\bibrangedash 997}
+      \range{pages}{24}
+      \verb{doi}
+      \verb 10.1109/5.664283
+      \endverb
+    \endentry
+    \entry{npcr_uaci}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=5054d8715f6746af9ed28c566f168046}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Yue},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{fullhash}{5054d8715f6746af9ed28c566f168046}
+      \strng{fullhashraw}{5054d8715f6746af9ed28c566f168046}
+      \strng{bibnamehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authorbibnamehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authornamehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authorfullhash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authorfullhashraw}{5054d8715f6746af9ed28c566f168046}
+      \field{extraname}{1}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Cyber Journals: Journal of Selected Areas in Telecommunications}
+      \field{month}{04}
+      \field{title}{NPCR and UACI Randomness Tests for Image Encryption}
+      \field{year}{2011}
+    \endentry
+    \entry{shannon}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=22e2130b8d96f93daba648ff62af869b}{%
+           family={Shannon},
+           familyi={S\bibinitperiod},
+           given={C.\bibnamedelimi E.},
+           giveni={C\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York, NY, USA}%
+      }
+      \list{publisher}{1}{%
+        {Association for Computing Machinery}%
+      }
+      \strng{namehash}{22e2130b8d96f93daba648ff62af869b}
+      \strng{fullhash}{22e2130b8d96f93daba648ff62af869b}
+      \strng{fullhashraw}{22e2130b8d96f93daba648ff62af869b}
+      \strng{bibnamehash}{22e2130b8d96f93daba648ff62af869b}
+      \strng{authorbibnamehash}{22e2130b8d96f93daba648ff62af869b}
+      \strng{authornamehash}{22e2130b8d96f93daba648ff62af869b}
+      \strng{authorfullhash}{22e2130b8d96f93daba648ff62af869b}
+      \strng{authorfullhashraw}{22e2130b8d96f93daba648ff62af869b}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1559-1662}
+      \field{journaltitle}{SIGMOBILE Mob. Comput. Commun. Rev.}
+      \field{month}{1}
+      \field{number}{1}
+      \field{title}{A mathematical theory of communication}
+      \field{volume}{5}
+      \field{year}{2001}
+      \field{pages}{3\bibrangedash 55}
+      \range{pages}{53}
+      \verb{doi}
+      \verb 10.1145/584091.584093
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1145/584091.584093
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1145/584091.584093
+      \endverb
+    \endentry
+    \entry{security}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=5054d8715f6746af9ed28c566f168046}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Yue},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{fullhash}{5054d8715f6746af9ed28c566f168046}
+      \strng{fullhashraw}{5054d8715f6746af9ed28c566f168046}
+      \strng{bibnamehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authorbibnamehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authornamehash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authorfullhash}{5054d8715f6746af9ed28c566f168046}
+      \strng{authorfullhashraw}{5054d8715f6746af9ed28c566f168046}
+      \field{extraname}{2}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Cyber Journals: Journal of Selected Areas in Telecommunications}
+      \field{month}{04}
+      \field{title}{NPCR and UACI Randomness Tests for Image Encryption}
+      \field{year}{2011}
+    \endentry
+    \entry{sac}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=d61a6c1ee7c3b43ebb151c5361cac0f4}{%
+           family={Webster},
+           familyi={W\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=246e1b9d509a223849acaaec454606da}{%
+           family={Tavares},
+           familyi={T\bibinitperiod},
+           given={Stafford},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{9c182ff93612d841e03fc443b37977dd}
+      \strng{fullhash}{9c182ff93612d841e03fc443b37977dd}
+      \strng{fullhashraw}{9c182ff93612d841e03fc443b37977dd}
+      \strng{bibnamehash}{9c182ff93612d841e03fc443b37977dd}
+      \strng{authorbibnamehash}{9c182ff93612d841e03fc443b37977dd}
+      \strng{authornamehash}{9c182ff93612d841e03fc443b37977dd}
+      \strng{authorfullhash}{9c182ff93612d841e03fc443b37977dd}
+      \strng{authorfullhashraw}{9c182ff93612d841e03fc443b37977dd}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-3-540-16463-0}
+      \field{month}{02}
+      \field{title}{On the design of S-Boxes}
+      \field{year}{1970}
+      \verb{doi}
+      \verb 10.1007/3-540-39799-X_41
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
