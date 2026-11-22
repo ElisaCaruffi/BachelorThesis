@@ -1,0 +1,9 @@
+\begin{abstract}
+
+Satellite downlinks transmit sensitive Earth observation imagery over open and noisy wireless channels, exposing optical and radar acquisitions to eavesdropping, tampering, and channel-induced degradation. This thesis investigates a secure end-to-end communication framework for Low Earth Orbit satellite downlinks, combining dual frequency-and-spatial watermarking, key-dependent chaotic permutation, and dynamic chaos-derived AES substitution across ten one-dimensional, two-dimensional, and three-dimensional chaotic systems.
+
+To evaluate transmission resilience across complementary remote sensing modalities, the framework is tested on optical imagery from Sentinel-2 under additive Gaussian and impulsive salt and pepper noise, as well as Synthetic Aperture Radar imagery from the SAR Ship Detection Dataset under multiplicative speckle noise. Two distinct defensive pipelines are designed and compared. The first pipeline integrates extended Hamming forward error correction, matrix interleaving, cipher feedback encryption, and adaptive post-decryption spatial filtering. The second pipeline adopts authenticated encryption with per-tile message authentication codes, isolating unverified blocks prior to decryption and reconstructing missing regions through local and global spatial inpainting.
+
+Experimental results across all ten chaotic maps show that visual recovery and watermark survival remain consistent regardless of map dimensionality, confirming that end-to-end resilience depends primarily on channel coding, authentication granularity, and spatial restoration. Overall, tiled authenticated encryption with inpainting achieves higher global fidelity and lower watermark bit error rates under baseline channel perturbations, whereas forward error correction with adaptive filtering preserves continuous structural restoration without discarding entire blocks under severe degradation.
+
+\end{abstract}
