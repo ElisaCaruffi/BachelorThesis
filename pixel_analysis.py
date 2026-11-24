@@ -54,13 +54,10 @@ def load_sample_images(limit=10):
 
 def compute_adjacent_correlation(img, num_samples=3000):
     img_f = img.astype(np.float64)
-
     x1 = img_f[:, :-1].flatten()
     x2 = img_f[:, 1:].flatten()
-
     y1 = img_f[:-1, :].flatten()
     y2 = img_f[1:, :].flatten()
-
     d1 = img_f[:-1, :-1].flatten()
     d2 = img_f[1:, 1:].flatten()
 
@@ -175,7 +172,7 @@ def main():
 
     im = None
     for idx, (att_name, att_fn) in enumerate(attack_configs.items()):
-        # --- PIPELINE 1 (FEC + Spatial Filter) ---
+        # p1
         c_arr, orig_shape = engine.encrypt_image(test_img)
         c_bytes = c_arr.tobytes()
 
@@ -193,7 +190,7 @@ def main():
         dec_p1 = engine.decrypt_image(c_rec_arr, orig_shape)
         final_p1 = filters.median_defense(dec_p1)
 
-        # --- PIPELINE 2 (AEAD + Inpainting) ---
+        # p2
         aead = TiledAEAD(key, sbox, 16)
         tiles, full_shape = aead.encrypt_and_tag(test_img)
 

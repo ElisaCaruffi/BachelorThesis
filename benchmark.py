@@ -260,7 +260,7 @@ def main():
         all_results["pipeline_1_fec"][attack_key] = {}
         all_results["pipeline_2_aead"][attack_key] = {}
 
-    # Preparazione dei task da eseguire in parallelo (3 attacchi x 10 mappe = 30 task)
+    # Preparazione dei task da eseguire in parallelo
     tasks = []
     for attack_key, att_cfg in ATTACK_CONFIGS.items():
         dataset = loaded_datasets[attack_key]

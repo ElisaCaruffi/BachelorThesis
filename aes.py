@@ -107,9 +107,9 @@ class AES:
         while len(key_columns) < (self.n_rounds + 1) * 4:
             word = list(key_columns[-1])
             if len(key_columns) % iteration_size == 0:
-                word.append(word.pop(0))                # RotWord
-                word = [self.s_box[b] for b in word]       # SubWord
-                word[0] ^= k_round[i]                     # XOR Rcon
+                word.append(word.pop(0))               
+                word = [self.s_box[b] for b in word]      
+                word[0] ^= k_round[i]                    
                 i += 1
             word = [a ^ b for a, b in zip(word, key_columns[-iteration_size])]
             key_columns.append(word)
@@ -181,7 +181,6 @@ class AES:
         raw = flat.tobytes()
         orig_shape = img_array.shape        
         
-        # Usa l'IV fisso se passato (per i test), altrimenti genera un IV casuale
         iv = fixed_iv if fixed_iv is not None else os.urandom(16)
         
         pad_len = 16 - (len(raw) % 16)
@@ -198,7 +197,6 @@ class AES:
         """Decifra un'immagine cifrata in CFB estraendo l'IV dalla testa dell'array."""
         raw_payload = cipher_array.flatten().tobytes()
         
-        # Estrai l'IV (primi 16 byte) e il ciphertext vero e proprio
         iv = raw_payload[:16]
         ciphertext = raw_payload[16:]
         
@@ -213,7 +211,6 @@ class AES:
             valid_bytes = out[:expected_bytes]
             return numpy.frombuffer(valid_bytes, dtype=numpy.uint8).reshape(shape_to_restore)        
         
-        # Gestione del padding se non viene passata la shape
         pad_len = out[-1]
         if 1 <= pad_len <= 16:
             valid_bytes = out[:-pad_len]

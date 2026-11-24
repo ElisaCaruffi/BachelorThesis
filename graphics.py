@@ -46,7 +46,7 @@ def annotate_bars(ax, bars, fmt="{:.1f}", fontsize=7.5):
 
 width = 0.35
 
-# 1. DETAILED TRIPLE HISTOGRAMS (PSNR, MSE, BER): one figure per pipeline and attack
+# DETAILED TRIPLE HISTOGRAMS
 for att in attacks:
     for pipe_key, pipe_name, pipe_data in [
         ("p1", "Pipeline 1 (FEC)", p1),
@@ -90,7 +90,7 @@ for att in attacks:
         plt.savefig(f"{SUMMARY_IMG_DIR}/istogramma_dettaglio_triplo_{pipe_key}_{att}.png")
         plt.close()
 
-# 2. COMPARATIVE HISTOGRAM: Mean PSNR across attacks
+# COMPARATIVE HISTOGRAM
 psnr_p1_att = [np.mean([clean_val(p1[a][m]["psnr"]) for m in maps]) for a in attacks]
 psnr_p2_att = [np.mean([clean_val(p2[a][m]["psnr"]) for m in maps]) for a in attacks]
 
@@ -112,7 +112,7 @@ plt.tight_layout()
 plt.savefig(f"{SUMMARY_IMG_DIR}/confronto_pipeline_per_attacco.png")
 plt.close()
 
-# 3. GLOBAL METRICS HISTOGRAM
+# GLOBAL METRICS HISTOGRAM
 tot_psnr_p1 = np.mean([clean_val(p1[a][m]["psnr"]) for a in attacks for m in maps])
 tot_psnr_p2 = np.mean([clean_val(p2[a][m]["psnr"]) for a in attacks for m in maps])
 tot_ber_p1 = np.mean([clean_val(p1[a][m]["ber"]) for a in attacks for m in maps])

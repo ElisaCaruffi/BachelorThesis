@@ -80,25 +80,24 @@ def run_complete_pipeline():
         print(f"\nElaborazione dell'immagine: {img_name} (Attacco: {attack_name})")
         prefix = base_name
 
-        # 1. Caricamento e conversione in scala di grigi a 8 bit
         raw_arr = plt.imread(img_path)
         img_gray = _to_gray_uint8(raw_arr)
         h, w = img_gray.shape
         plt.imsave(os.path.join(output_dir, f"{prefix}_00_original.png"), img_gray, cmap="gray")
 
-        # 2. Watermark Doppio (Robust + Fragile)
+        # watermark
         wm = DualWatermark(10.0)
         n_bits = max(1, (h // 8) * (w // 8))
         payload_bits = np.ones(n_bits, dtype=np.uint8)
         img_dual = wm.embed_dual(img_gray, payload_bits)
         plt.imsave(os.path.join(output_dir, f"{prefix}_01_watermark_duale.png"), img_dual, cmap="gray")
 
-        # 3. Permutazione Caotica
+        # permutazione
         adv = ChaoticAdvancedCrypto()
         img_scrambled, perm_idx = adv.chaotic_permute(img_dual, 12345)
         plt.imsave(os.path.join(output_dir, f"{prefix}_02_permutazione_caotica.png"), img_scrambled, cmap="gray")
 
-        # 4. Cifratura AES con S-Box caotica dinamica
+        # cifratura
         sbox = logistic_map(x0=0.354123, r=3.9999)
         key = secrets.token_bytes(16)
         engine = AES(key, sbox)
@@ -108,9 +107,7 @@ def run_complete_pipeline():
         c_vis = _fit_to_shape(np.frombuffer(c_bytes, dtype=np.uint8), (h, w), img_gray)
         plt.imsave(os.path.join(output_dir, f"{prefix}_03_cifratura_aes.png"), c_vis, cmap="gray")
 
-        # =====================================================================
-        # PIPELINE 1: FEC + Interleaving + Canale Attaccato + Filtri
-        # =====================================================================
+        # p1
         fec = NativeSatFEC(32)
         tx_fec = fec.encode(c_bytes)
         tx_stream, orig_len, pad_len = fec.interleave(tx_fec)
@@ -145,9 +142,7 @@ def run_complete_pipeline():
 
         plt.imsave(os.path.join(output_dir, f"{prefix}_pipe1_06_filtri_ristorati.png"), final_p1, cmap="gray")
 
-        # =====================================================================
-        # PIPELINE 2: AEAD + Inpainting
-        # =====================================================================
+        # p2
         aead = TiledAEAD(key, sbox, 16)
         tiles, full_shape = aead.encrypt_and_tag(img_scrambled)
 

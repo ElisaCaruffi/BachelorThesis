@@ -93,9 +93,7 @@ def main():
                 img_wm = wm.embed_dual(img, payload_bits)
                 img_scrambled, perm_idx = adv.chaotic_permute(img_wm, 12345)
 
-                # ----------------------------------------------------
-                # PIPELINE 1 (FEC + Spatial Filter)
-                # ----------------------------------------------------
+                # p1
                 c_arr, orig_shape = engine.encrypt_image(img_scrambled)
                 c_bytes = c_arr.tobytes()
 
@@ -124,9 +122,7 @@ def main():
                     ber_p1 = 50.0
                 p1_ber_scores.append(ber_p1)
 
-                # ----------------------------------------------------
-                # PIPELINE 2 (AEAD + Inpainting)
-                # ----------------------------------------------------
+                # p2
                 aead = TiledAEAD(key, sbox, 16)
                 tiles, full_shape = aead.encrypt_and_tag(img_scrambled)
 
@@ -164,7 +160,7 @@ def main():
         results[att_name]["p1_ber"] = p1_ber_l
         results[att_name]["p2_ber"] = p2_ber_l
 
-    # --- 1. PSNR BREAKING CURVES ---
+    # psnr
     print("\nGenerating PSNR breaking curves (breaking_curves_psnr.png)...")
     fig, axes = plt.subplots(3, 2, figsize=(12.5, 14.5), dpi=120)
     fig.suptitle("Breaking Curves: Mean PSNR Degradation Across Noise Intensity p", fontsize=14, y=0.98)
@@ -193,7 +189,7 @@ def main():
     plt.savefig(f"{STRESS_DIR}/breaking_curves_psnr.png")
     plt.close()
 
-    # --- 2. BER BREAKING CURVES ---
+    # ber
     print("Generating BER breaking curves (breaking_curves_ber.png)...")
     fig, axes = plt.subplots(3, 2, figsize=(12.5, 14.5), dpi=120)
     fig.suptitle("Breaking Curves: Watermark Bit Error Rate Across Noise Intensity p", fontsize=14, y=0.98)
