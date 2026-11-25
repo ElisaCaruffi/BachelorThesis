@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  25 NOV 2026 15:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.8)  25 NOV 2026 16:00
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1184,44 +1184,44 @@ File: ./img/../../risultati_complessivi/process/ssdd_02_permutazione_caotica.png
 <use ./img/../../risultati_complessivi/process/ssdd_02_permutazione_caotica.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/ssdd_02_permutazione_caotica.png  used on input line 259.
 (pdftex.def)             Requested size: 190.07831pt x 117.146pt.
- [20] [21] [22 <./img/../../risultati_complessivi/process/sentinel_02_permutazione_caotica.png> <./img/../../risultati_complessivi/process/ssdd_02_permutazione_caotica.png>]
-<./img/../../risultati_complessivi/process/sentinel_03_cifratura_aes.png, id=347, 46.2528pt x 46.2528pt>
+ [20] [21] [22 <./img/../../risultati_complessivi/process/sentinel_02_permutazione_caotica.png> <./img/../../risultati_complessivi/process/ssdd_02_permutazione_caotica.png>] [23]
+<./img/../../risultati_complessivi/process/sentinel_03_cifratura_aes.png, id=354, 46.2528pt x 46.2528pt>
 File: ./img/../../risultati_complessivi/process/sentinel_03_cifratura_aes.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/sentinel_03_cifratura_aes.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/sentinel_03_cifratura_aes.png  used on input line 351.
 (pdftex.def)             Requested size: 190.07831pt x 190.08868pt.
-<./img/../../risultati_complessivi/process/ssdd_03_cifratura_aes.png, id=348, 363.5181pt x 224.037pt>
+<./img/../../risultati_complessivi/process/ssdd_03_cifratura_aes.png, id=355, 363.5181pt x 224.037pt>
 File: ./img/../../risultati_complessivi/process/ssdd_03_cifratura_aes.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/ssdd_03_cifratura_aes.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/ssdd_03_cifratura_aes.png  used on input line 358.
 (pdftex.def)             Requested size: 190.07831pt x 117.146pt.
- [23] [24 <./img/../../risultati_complessivi/process/sentinel_03_cifratura_aes.png> <./img/../../risultati_complessivi/process/ssdd_03_cifratura_aes.png>] [25] [26]
-<./img/../../risultati_complessivi/process/sentinel_pipe1_04_fec.png, id=383, 46.2528pt x 46.2528pt>
+ [24 <./img/../../risultati_complessivi/process/sentinel_03_cifratura_aes.png> <./img/../../risultati_complessivi/process/ssdd_03_cifratura_aes.png>] [25] [26]
+<./img/../../risultati_complessivi/process/sentinel_pipe1_04_fec.png, id=384, 46.2528pt x 46.2528pt>
 File: ./img/../../risultati_complessivi/process/sentinel_pipe1_04_fec.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/sentinel_pipe1_04_fec.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/sentinel_pipe1_04_fec.png  used on input line 429.
 (pdftex.def)             Requested size: 190.07831pt x 190.08868pt.
-<./img/../../risultati_complessivi/process/ssdd_pipe1_04_fec.png, id=384, 363.5181pt x 224.037pt>
+<./img/../../risultati_complessivi/process/ssdd_pipe1_04_fec.png, id=385, 363.5181pt x 224.037pt>
 File: ./img/../../risultati_complessivi/process/ssdd_pipe1_04_fec.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/ssdd_pipe1_04_fec.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/ssdd_pipe1_04_fec.png  used on input line 436.
 (pdftex.def)             Requested size: 190.07831pt x 117.146pt.
-<./img/../../risultati_complessivi/process/sentinel_pipe1_attacked_channel.png, id=389, 46.2528pt x 46.2528pt>
+<./img/../../risultati_complessivi/process/sentinel_pipe1_attacked_channel.png, id=390, 46.2528pt x 46.2528pt>
 File: ./img/../../risultati_complessivi/process/sentinel_pipe1_attacked_channel.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/sentinel_pipe1_attacked_channel.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/sentinel_pipe1_attacked_channel.png  used on input line 450.
 (pdftex.def)             Requested size: 190.07831pt x 190.08868pt.
-<./img/../../risultati_complessivi/process/ssdd_pipe1_attacked_channel.png, id=390, 363.5181pt x 224.037pt>
+<./img/../../risultati_complessivi/process/ssdd_pipe1_attacked_channel.png, id=391, 363.5181pt x 224.037pt>
 File: ./img/../../risultati_complessivi/process/ssdd_pipe1_attacked_channel.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/ssdd_pipe1_attacked_channel.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/ssdd_pipe1_attacked_channel.png  used on input line 457.
 (pdftex.def)             Requested size: 190.07831pt x 117.146pt.
-<./img/../../risultati_complessivi/process/sentinel_pipe1_05_subito_decifrata.png, id=391, 46.2528pt x 46.2528pt>
+<./img/../../risultati_complessivi/process/sentinel_pipe1_05_subito_decifrata.png, id=392, 46.2528pt x 46.2528pt>
 File: ./img/../../risultati_complessivi/process/sentinel_pipe1_05_subito_decifrata.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/sentinel_pipe1_05_subito_decifrata.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/sentinel_pipe1_05_subito_decifrata.png  used on input line 467.
 (pdftex.def)             Requested size: 190.07831pt x 190.08868pt.
-<./img/../../risultati_complessivi/process/ssdd_pipe1_05_subito_decifrata.png, id=392, 363.5181pt x 224.037pt>
+<./img/../../risultati_complessivi/process/ssdd_pipe1_05_subito_decifrata.png, id=393, 363.5181pt x 224.037pt>
 File: ./img/../../risultati_complessivi/process/ssdd_pipe1_05_subito_decifrata.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/ssdd_pipe1_05_subito_decifrata.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/ssdd_pipe1_05_subito_decifrata.png  used on input line 474.
@@ -1238,43 +1238,43 @@ File: ./img/../../risultati_complessivi/process/ssdd_pipe1_06_filtri_ristorati.p
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/ssdd_pipe1_06_filtri_ristorati.png  used on input line 545.
 (pdftex.def)             Requested size: 190.07831pt x 117.146pt.
  [31 <./img/../../risultati_complessivi/process/sentinel_pipe1_06_filtri_ristorati.png> <./img/../../risultati_complessivi/process/ssdd_pipe1_06_filtri_ristorati.png>]
-<./img/../../risultati_complessivi/process/sentinel_pipe2_04_aead.png, id=441, 46.2528pt x 46.2528pt>
+<./img/../../risultati_complessivi/process/sentinel_pipe2_04_aead.png, id=442, 46.2528pt x 46.2528pt>
 File: ./img/../../risultati_complessivi/process/sentinel_pipe2_04_aead.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/sentinel_pipe2_04_aead.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/sentinel_pipe2_04_aead.png  used on input line 633.
 (pdftex.def)             Requested size: 190.07831pt x 190.08868pt.
-<./img/../../risultati_complessivi/process/ssdd_pipe2_04_aead.png, id=442, 363.5181pt x 224.037pt>
+<./img/../../risultati_complessivi/process/ssdd_pipe2_04_aead.png, id=443, 363.5181pt x 224.037pt>
 File: ./img/../../risultati_complessivi/process/ssdd_pipe2_04_aead.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/ssdd_pipe2_04_aead.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/ssdd_pipe2_04_aead.png  used on input line 640.
 (pdftex.def)             Requested size: 190.07831pt x 117.146pt.
-<./img/../../risultati_complessivi/process/sentinel_pipe2_attacked_channel.png, id=447, 46.2528pt x 46.2528pt>
+<./img/../../risultati_complessivi/process/sentinel_pipe2_attacked_channel.png, id=448, 46.2528pt x 46.2528pt>
 File: ./img/../../risultati_complessivi/process/sentinel_pipe2_attacked_channel.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/sentinel_pipe2_attacked_channel.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/sentinel_pipe2_attacked_channel.png  used on input line 654.
 (pdftex.def)             Requested size: 190.07831pt x 190.08868pt.
-<./img/../../risultati_complessivi/process/ssdd_pipe2_attacked_channel.png, id=448, 363.5181pt x 224.037pt>
+<./img/../../risultati_complessivi/process/ssdd_pipe2_attacked_channel.png, id=449, 363.5181pt x 224.037pt>
 File: ./img/../../risultati_complessivi/process/ssdd_pipe2_attacked_channel.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/ssdd_pipe2_attacked_channel.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/ssdd_pipe2_attacked_channel.png  used on input line 661.
 (pdftex.def)             Requested size: 190.07831pt x 117.146pt.
-<./img/../../risultati_complessivi/process/sentinel_pipe2_05_subito_decifrata.png, id=449, 46.2528pt x 46.2528pt>
+<./img/../../risultati_complessivi/process/sentinel_pipe2_05_subito_decifrata.png, id=450, 46.2528pt x 46.2528pt>
 File: ./img/../../risultati_complessivi/process/sentinel_pipe2_05_subito_decifrata.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/sentinel_pipe2_05_subito_decifrata.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/sentinel_pipe2_05_subito_decifrata.png  used on input line 671.
 (pdftex.def)             Requested size: 190.07831pt x 190.08868pt.
-<./img/../../risultati_complessivi/process/ssdd_pipe2_05_subito_decifrata.png, id=450, 363.5181pt x 224.037pt>
+<./img/../../risultati_complessivi/process/ssdd_pipe2_05_subito_decifrata.png, id=451, 363.5181pt x 224.037pt>
 File: ./img/../../risultati_complessivi/process/ssdd_pipe2_05_subito_decifrata.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/ssdd_pipe2_05_subito_decifrata.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/ssdd_pipe2_05_subito_decifrata.png  used on input line 678.
 (pdftex.def)             Requested size: 190.07831pt x 117.146pt.
  [32] [33] [34 <./img/../../risultati_complessivi/process/sentinel_pipe2_04_aead.png> <./img/../../risultati_complessivi/process/ssdd_pipe2_04_aead.png> <./img/../../risultati_complessivi/process/sentinel_pipe2_attacked_channel.png> <./img/../../risultati_complessivi/process/ssdd_pipe2_attacked_channel.png>] [35 <./img/../../risultati_complessivi/process/sentinel_pipe2_05_subito_decifrata.png> <./img/../../risultati_complessivi/process/ssdd_pipe2_05_subito_decifrata.png>]
-<./img/../../risultati_complessivi/process/sentinel_pipe2_06_inpainting.png, id=487, 46.2528pt x 46.2528pt>
+<./img/../../risultati_complessivi/process/sentinel_pipe2_06_inpainting.png, id=490, 46.2528pt x 46.2528pt>
 File: ./img/../../risultati_complessivi/process/sentinel_pipe2_06_inpainting.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/sentinel_pipe2_06_inpainting.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/sentinel_pipe2_06_inpainting.png  used on input line 714.
 (pdftex.def)             Requested size: 190.07831pt x 190.08868pt.
-<./img/../../risultati_complessivi/process/ssdd_pipe2_06_inpainting.png, id=488, 363.5181pt x 224.037pt>
+<./img/../../risultati_complessivi/process/ssdd_pipe2_06_inpainting.png, id=491, 363.5181pt x 224.037pt>
 File: ./img/../../risultati_complessivi/process/ssdd_pipe2_06_inpainting.png Graphic file (type png)
 <use ./img/../../risultati_complessivi/process/ssdd_pipe2_06_inpainting.png>
 Package pdftex.def Info: ./img/../../risultati_complessivi/process/ssdd_pipe2_06_inpainting.png  used on input line 721.
@@ -1406,15 +1406,15 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 35175 strings out of 467871
- 689894 string characters out of 5418376
+ 35177 strings out of 467871
+ 689918 string characters out of 5418376
  1522458 words of memory out of 5000000
  62971 multiletter control sequences out of 15000+600000
- 738298 words of font info for 246 fonts, out of 8000000 for 9000
+ 738392 words of font info for 247 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,13n,131p,1471b,1631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss17.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/elisa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (66 pages, 6489846 bytes).
+Output written on main.pdf (66 pages, 6490602 bytes).
 PDF statistics:
  1011 PDF objects out of 1200 (max. 8388607)
  198 named destinations out of 1000 (max. 500000)
