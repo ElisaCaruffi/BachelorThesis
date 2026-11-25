@@ -27,7 +27,7 @@
 \contentsline {section}{\numberline {3.4}Pipeline 2}{31}{section.3.4}%
 \contentsline {subsection}{\numberline {3.4.1}Tiled AEAD \& HMAC}{32}{subsection.3.4.1}%
 \contentsline {subsection}{\numberline {3.4.2}Inpainting}{32}{subsection.3.4.2}%
-\contentsline {chapter}{\numberline {4}Security and cryptographic properties}{37}{chapter.4}%
+\contentsline {chapter}{\numberline {4}Evaluation of security and cryptographic properties}{37}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Metrics}{37}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Plaintext sensibility}{40}{section.4.2}%
 \contentsline {subsection}{\numberline {4.2.1}NPCR and UACI}{40}{subsection.4.2.1}%
@@ -35,14 +35,16 @@
 \contentsline {section}{\numberline {4.3}Key sensibility}{42}{section.4.3}%
 \contentsline {subsection}{\numberline {4.3.1}NPCR and UACI}{42}{subsection.4.3.1}%
 \contentsline {section}{\numberline {4.4}SAC on S-Boxes}{42}{section.4.4}%
-\contentsline {chapter}{\numberline {5}Data analysis}{44}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Spacial correlation between pixels}{44}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Heatmaps}{45}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Noise comparison between pipelines}{45}{subsection.5.2.1}%
-\contentsline {chapter}{\numberline {6}Performance and noise immunity}{47}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Performance Degradation Curves}{47}{section.6.1}%
-\contentsline {subsection}{\numberline {6.1.1}Breakpoint analysis}{47}{subsection.6.1.1}%
-\contentsline {section}{\numberline {6.2}Computational Complexity}{50}{section.6.2}%
-\contentsline {chapter}{\numberline {7}Conclusions}{51}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Results summary}{51}{section.7.1}%
+\contentsline {section}{\numberline {4.5}Experimental results across pipelines and attacks}{43}{section.4.5}%
+\contentsline {chapter}{\numberline {5}Data analysis}{48}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Spacial correlation between pixels}{48}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Heatmaps}{49}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Noise comparison between pipelines}{49}{subsection.5.2.1}%
+\contentsline {chapter}{\numberline {6}Performance and noise immunity}{51}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Performance Degradation Curves}{51}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Breakpoint analysis}{51}{subsection.6.1.1}%
+\contentsline {section}{\numberline {6.2}Computational Complexity}{54}{section.6.2}%
+\contentsline {chapter}{\numberline {7}Conclusions}{55}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Main findings and summary}{55}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Future work}{56}{section.7.2}%
 \contentsline {chapter}{Bibliography}{58}{chapter*.30}%

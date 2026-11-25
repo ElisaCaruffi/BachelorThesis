@@ -1,4 +1,4 @@
-\chapter{Security and cryptographic properties}
+\chapter{Evaluation of security and cryptographic properties}
 
 This chapter presents an evaluation of the security architecture and its cryptographic properties. To establish formal resilience against sophisticated cryptanalytic attacks, symmetric encryption systems must exhibit high sensitivity to plaintext variations and master key modifications, alongside robust statistical randomness and distortion tolerance. The subsequent sections formalize the quantitative metrics utilized to assess confusion, diffusion, and information entropy, followed by analyses of plaintext and key sensitivity, and the strict avalanche criteria of the dynamically generated S-Boxes.
 
@@ -134,3 +134,51 @@ In the security evaluation script, ten chaotic maps across one-dimensional, two-
     \caption{Comparison of SAC values between different S-Boxes.}
     \label{fig:sec3}
 \end{figure}
+
+\section{Experimental results across pipelines and attacks}
+
+To complement the cryptographic analysis, this section evaluates end-to-end reconstruction quality and watermark integrity across both transmission pipelines under baseline channel perturbations, comparing their visual and quantitative behavior across all ten chaotic maps.
+
+Figure \ref{fig:res1} summarizes the mean PSNR achieved by the two pipelines across the three evaluated channel perturbations. Under baseline low-intensity disturbances, the second pipeline consistently outperforms the first pipeline across every attack category. Specifically, for multiplicative speckle noise, the first pipeline attains a mean PSNR of roughly $20.6\text{ dB}$ whereas the second pipeline reaches about $23.5\text{ dB}$. Under additive Gaussian noise, mean PSNR rises from approximately $21.1\text{ dB}$ in the first pipeline to roughly $25.8\text{ dB}$ in the second pipeline. The largest margin emerges under impulsive salt and pepper noise, where the first pipeline records about $35.8\text{ dB}$ while the second pipeline reaches roughly $42.6\text{ dB}$, because localized tile verification isolates corrupted blocks without spreading errors across intact regions.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{../../risultati_complessivi/visual_summary/confronto_pipeline_per_attacco.png}
+    \caption{Mean PSNR in different pipelines for each attack.}
+    \label{fig:res1}
+\end{figure}
+
+Figure \ref{fig:res2} aggregates the global mean quality and integrity metrics across all tested chaotic maps and attack scenarios. Across the overall benchmark, the first pipeline yields a global mean PSNR of roughly $25.8\text{ dB}$, a global mean MSE of approximately $424$, and a global mean watermark BER near $30.7\%$. Conversely, the second pipeline achieves a higher global mean PSNR of about $30.6\text{ dB}$, lowers the global mean MSE to roughly $249$, and reduces the global mean watermark BER to around $14.3\%$. Together with the stress-test degradation curves discussed earlier, these results confirm a clear operational complementarity: the second pipeline delivers superior visual fidelity and watermark survival under low-intensity channel disturbances, whereas the first pipeline provides smoother degradation and higher structural resilience when channel noise intensifies toward severe stress regimes.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{../../risultati_complessivi/visual_summary/istogramma_metriche_globali.png}
+    \caption{Global mean metrics.}
+    \label{fig:res2}
+\end{figure}
+
+Figure \ref{fig:s1m} and figure \ref{fig:s1g} illustrate the detailed metrics and visual progression of the first pipeline under multiplicative speckle noise on the SAR dataset across all ten chaotic maps. PSNR, MSE, and watermark BER remain virtually uniform across every chaotic substitution box, indicating that overall reconstruction quality and watermark survival are governed primarily by channel decoding and adaptive Lee filtering rather than by the specific map chosen for key-dependent substitution. The visual stages confirm that chaotic permutation and encryption conceal all radar target structures into uniform noise-like textures before transmission, whereas the recovered column restores the main ship and coastal contours across all rows, leaving only mild smoothing typical of adaptive speckle suppression.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{../../risultati_complessivi/visual_summary/istogramma_dettaglio_triplo_p1_speckle.png}
+    \caption{Metrics for speckle attack in pipeline 1 for each map.}
+    \label{fig:s1m}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{../../risultati_complessivi/visual_summary/p1_speckle_summary_10x5.png}
+    \caption{Display of the process for the speckle attack in pipeline 1 for each map.}
+    \label{fig:s1g}
+\end{figure}
+
+Under impulsive salt and pepper disturbances on the Sentinel-2 dataset, the first pipeline achieves markedly higher reconstruction fidelity and lower watermark bit error rates across all ten chaotic maps compared with the speckle scenario. Because impulsive corruption affects isolated bytes sparsely across the interleaved stream, forward error correction resolves most single-bit errors while median filtering eliminates residual isolated outlier pixels without blurring river boundaries. Visually, the recovered column across all rows closely matches the original plaintext scene, confirming consistent restoration regardless of the selected chaotic substitution box.
+
+Under additive Gaussian noise on the Sentinel-2 dataset, the first pipeline exhibits uniform quality and watermark metrics across all ten chaotic maps, confirming once again that system behavior depends on channel decoding and spatial restoration rather than on the specific substitution box. Because continuous Gaussian perturbations spread small errors across a dense fraction of transmitted bytes, multi-bit corruptions within individual Hamming codewords exceed single-bit correction limits and trigger localized block errors after cipher feedback decryption. In the recovered column, the underlying river geometry remains clearly recognizable across every map, although isolated bright and dark point artifacts persist where residual decryption errors survive bilateral filtering.
+
+Under multiplicative speckle noise on the SAR dataset, the second pipeline maintains consistent quality and watermark error rates across all ten chaotic maps, showing that authenticated tile verification and regional inpainting behave stably regardless of the underlying chaotic substitution box. Because speckle perturbations alter pixel values across numerous tiles, failed authentication tags discard affected tiles and replace them through local or global mean estimation rather than continuous spatial filtering. In the recovered visual sequence, major radar structures and bright scatterers remain identifiable across every row, while discarded tiles appear as smoother regional patches where local texture detail is averaged out.
+
+Under impulsive salt and pepper noise on the Sentinel-2 dataset, the second pipeline attains its strongest overall performance across all ten chaotic maps, maintaining identical reconstruction fidelity and watermark survival regardless of the chosen substitution box. Because sparse impulsive hits corrupt only a small fraction of transmitted tiles, the message authentication check discards the few affected blocks while leaving the vast majority of the image intact and bit-exact after decryption, allowing local tile inpainting to fill the isolated gaps seamlessly without disturbing fine river details.
+
+Under additive Gaussian noise on the Sentinel-2 dataset, the second pipeline maintains consistent quality and watermark survival metrics across all ten chaotic maps, avoiding the isolated salt-and-pepper decryption spikes observed in the first pipeline because unverified tiles are cleanly rejected prior to decryption. In the recovered column, authenticated tiles preserve crisp scene boundaries without impulsive point artifacts, while discarded tiles are reconstructed via spatial mean inpainting; when additive perturbations affect a high proportion of tiles, as visible in the bottom rows of the visual summary, local neighborhoods contain fewer valid samples and the restoration relies increasingly on the global image mean, producing a smoother, lower-contrast reconstruction while preserving overall structural coherence.
